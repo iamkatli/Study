@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生字卡</title>
+<meta name="claude:search" content="A mobile vocabulary flashcard app for English exam preparation (PTE, IELTS). Browse and search words with IPA, Chinese meanings and examples, filter by source, level and topic, listen to pronunciation, flip flashcards and practise dictation. Deep blue cards with pink highlights, like a pocket dictionary app.">
+<meta name="theme-color" content="#0a2540">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f8fc,#06182b);--card:light-dark(#fff,#0f2e4d);--ink:light-dark(#0a2540,#eef6ff);--mute:light-dark(#53677d,#9fb6cc);--line:light-dark(#d9e4ee,#1d4266);--sea:#0a2540;--sky:#8fd3ff;--pink:#ff5c8a;--ok:#1f9d6b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:12px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.ipa{font-family:"Doulos SIL","Charis SIL","Noto Sans","Segoe UI",system-ui,sans-serif}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sea);color:#fff;padding:14px 16px 0;position:sticky;top:0;z-index:5}
+header .row{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto}
+header h1{font-size:22px;font-weight:700;margin:0;flex:1;letter-spacing:-.01em}
+header h1 b{color:var(--pink)}
+nav{display:flex;max-width:760px;margin:8px auto 0}
+nav button{flex:1;color:#b9cde0;border-radius:0;border-bottom:3px solid transparent;font-weight:600}
+nav button[aria-selected=true]{color:#fff;border-color:var(--pink)}
+.count{font-size:13px;color:var(--sky)}
+main{max-width:760px;margin:0 auto;padding:14px 16px 90px}
+</style>
+<header>
+  <div class="row"><h1>生字卡 <b>·</b> <span id="hdrCount" class="count"></span></h1></div>
+  <nav role="tablist">
+    <button role="tab" data-view="list" aria-selected="true">瀏覽</button>
+    <button role="tab" data-view="cards" aria-selected="false">字卡</button>
+    <button role="tab" data-view="dict" aria-selected="false">聽寫</button>
+    <button role="tab" data-view="set" aria-selected="false">設定</button>
+  </nav>
+</header>
+
+<style>
+.search{display:flex;gap:8px;margin-bottom:10px}
+.search input{flex:1;font-size:16px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.fbtn{padding:0 14px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.fbtn[aria-expanded=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.filters{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.filters h3{font-size:13px;color:var(--mute);margin:10px 0 6px;font-weight:600}
+.filters h3:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+.chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.chip small{opacity:.7;margin-left:4px}
+.tree{display:grid;gap:6px;justify-items:start}
+.tree>div,.lvl>div{width:100%}
+.tree .lvl{display:flex;flex-wrap:wrap;gap:6px;padding-left:14px;border-left:2px solid var(--line);margin-left:8px;align-items:flex-start}
+.active{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;font-size:14px;color:var(--mute)}
+.clear{color:var(--pink);font-weight:600;min-height:36px;padding:0 6px}
+.list{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
+.item .w{font-size:19px;font-weight:700}
+.item .p{color:var(--mute);font-size:14px}
+.item .z{grid-column:1/-1;font-size:15px}
+.item .flag{font-size:12px;color:var(--pink);font-weight:700;align-self:start}
+.empty{color:var(--mute);text-align:center;padding:30px 0}
+</style>
+<main>
+<section id="v-list">
+  <div class="search">
+    <input id="q" type="search" placeholder="搜尋單字、中文或標籤…" autocomplete="off" aria-label="搜尋">
+    <button class="fbtn" id="fToggle" aria-expanded="false">篩選</button>
+  </div>
+  <div class="filters hide" id="filters">
+    <h3>來源</h3><div class="tree" id="fSrc"></div>
+    <h3>難度（AI 估計）</h3><div class="chips" id="fCefr"></div>
+    <h3>主題</h3><div class="chips" id="fTopic"></div>
+    <h3>我的標籤</h3><div class="chips" id="fMine"></div>
+  </div>
+  <div class="active" id="active"></div>
+  <div class="list" id="list"></div>
+</section>
+
+<style>
+.deck{display:grid;gap:12px}
+.dtop{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute);gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{min-height:36px;padding:0 12px;font-size:14px;border-radius:9px}
+.seg button[aria-pressed=true]{background:var(--sea);color:#fff}
+.flash{background:var(--sea);color:#fff;border-radius:20px;min-height:46vh;display:grid;place-items:center;text-align:center;padding:24px;width:100%}
+.flash .big{font-size:clamp(34px,10vw,52px);font-weight:700;line-height:1.05;letter-spacing:-.02em}
+.flash .hint{color:var(--sky);font-size:14px;margin-top:14px}
+.flash .ear{font-size:56px}
+.back{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.judge{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.judge button{font-weight:700;font-size:17px;min-height:52px}
+.bad{background:color-mix(in srgb,var(--pink) 16%,var(--card));color:var(--pink);border:1px solid var(--pink)}
+.good{background:color-mix(in srgb,var(--ok) 16%,var(--card));color:var(--ok);border:1px solid var(--ok)}
+</style>
+<section id="v-cards" class="hide">
+  <div class="deck">
+    <div class="dtop">
+      <span id="cPos"></span>
+      <span class="seg" id="cMode">
+        <button data-m="see" aria-pressed="true">看字</button>
+        <button data-m="hear" aria-pressed="false">只聽</button>
+      </span>
+      <span class="seg"><button id="cShuffle" aria-pressed="false">隨機</button></span>
+    </div>
+    <button class="flash" id="cFront"></button>
+    <div class="back hide" id="cBack"></div>
+    <div class="judge"><button class="bad" id="cBad">不熟</button><button class="good" id="cGood">已會</button></div>
+    <p class="empty" id="cNote">字卡使用「瀏覽」頁的篩選結果。</p>
+  </div>
+</section>
+
+<style>
+.dict{display:grid;gap:12px}
+.dplay{display:flex;gap:10px}
+.dplay button{flex:1;background:var(--sea);color:#fff;font-weight:700;font-size:17px;min-height:64px;border-radius:16px}
+.dplay button.slow{flex:none;padding:0 18px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+#dIn{font-size:20px;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);width:100%;text-align:center}
+.res{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.diff{font-size:22px;font-weight:700;letter-spacing:.02em;word-break:break-word}
+.diff .x{color:var(--pink);text-decoration:underline wavy}
+.diff .m{color:var(--pink);background:color-mix(in srgb,var(--pink) 18%,transparent);border-radius:3px}
+.score{color:var(--mute);font-size:14px}
+.primary{background:var(--pink);color:#fff;font-weight:700;font-size:17px;min-height:52px;width:100%}
+</style>
+<section id="v-dict" class="hide">
+  <div class="dict">
+    <div class="dtop"><span id="dPos"></span><span class="score" id="dScore"></span></div>
+    <div class="dplay"><button id="dPlay">🔊 播放</button><button class="slow" id="dSlow">慢速</button></div>
+    <input id="dIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="聽到甚麼就打甚麼" aria-label="聽寫答案">
+    <button class="primary" id="dCheck">檢查</button>
+    <div class="res hide" id="dRes"></div>
+    <p class="empty" id="dNote">聽寫使用「瀏覽」頁的篩選結果。拼錯的字會自動加上「易錯」標籤。</p>
+  </div>
+</section>
+
+<style>
+.set{display:grid;gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.box h2{font-size:18px;margin:0 0 10px}
+.box p{margin:6px 0;color:var(--mute);font-size:14px}
+.field{display:grid;gap:4px;margin:10px 0}
+.field label{font-size:14px;font-weight:600}
+.field select,.field input[type=range]{width:100%}
+.field select{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+.btn{background:var(--sea);color:#fff;font-weight:600;padding:0 16px}
+.btn.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.log{font-size:14px;white-space:pre-wrap;color:var(--ink)}
+</style>
+<section id="v-set" class="hide">
+  <div class="set">
+    <div class="box">
+      <h2>發音</h2>
+      <div class="field"><label for="sAcc">口音</label>
+        <select id="sAcc"><option value="en-GB">英式 UK</option><option value="en-US">美式 US</option><option value="en-AU">澳洲 AU</option></select></div>
+      <div class="field"><label for="sVoice">語音（手機內建）</label><select id="sVoice"></select></div>
+      <div class="field"><label for="sRate">正常速度：<span id="sRateV"></span></label><input id="sRate" type="range" min="0.6" max="1.2" step="0.05"></div>
+      <div class="btns"><button class="btn" id="sTest">試聽</button></div>
+      <p>iPhone：設定 › 輔助使用 › 朗讀內容 › 聲音，可下載「增強版」英文語音，音質會更好。</p>
+    </div>
+    <div class="box">
+      <h2>加入新字</h2>
+      <p>把其他 AI 產生的 JSON 檔匯入。相同的字會自動合併，來源標籤全部保留。</p>
+      <div class="btns">
+        <button class="btn" id="sImpBtn">選擇 JSON 檔</button>
+        <button class="btn ghost" id="sPasteBtn">貼上 JSON</button>
+      </div>
+      <input type="file" id="sImp" accept=".json,application/json" multiple class="hide">
+      <textarea id="sPaste" class="hide" rows="6" style="width:100%;margin-top:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:10px;font:14px/1.4 ui-monospace,monospace" placeholder="在這裡貼上 JSON，然後按「匯入」"></textarea>
+      <div class="btns hide" id="sPasteGo" style="margin-top:8px"><button class="btn" id="sPasteImp">匯入</button></div>
+      <p class="log" id="sLog"></p>
+    </div>
+    <div class="box">
+      <h2>資料</h2>
+      <p id="sStats"></p>
+      <div class="btns">
+        <button class="btn ghost" id="sExport">複製我的學習紀錄</button>
+        <button class="btn ghost" id="sClearImp">刪除匯入的字</button>
+        <button class="btn ghost" id="sReset">重設學習紀錄</button>
+      </div>
+      <p>學習紀錄和匯入的字都存在這部手機的瀏覽器裡，換手機或清除瀏覽器資料就會消失，請定期用「複製」備份。</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.sheet{position:fixed;inset:0;background:rgb(0 0 0/.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:var(--bg);width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px 30px}
+.shead{display:flex;align-items:flex-start;gap:10px}
+.shead h2{flex:1;margin:0;font-size:32px;line-height:1.1;letter-spacing:-.02em}
+.x{font-size:24px;width:44px}
+.sents{font-size:22px;line-height:1.35}
+.ipas{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.say{display:inline-flex;align-items:center;gap:6px;background:var(--sea);color:#fff;padding:0 14px;font-weight:600}
+.say.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.say .ipa{font-weight:400}
+.sense{border-top:1px solid var(--line);padding:12px 0}
+.pos{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--pink);border-radius:6px;padding:1px 8px;margin-right:6px}
+.zh{font-size:18px;font-weight:600}
+.def{color:var(--mute);margin:4px 0}
+.ex{display:flex;gap:8px;align-items:flex-start;margin-top:6px}
+.ex button{min-height:36px;min-width:36px;background:var(--card);border:1px solid var(--line);border-radius:10px;flex:none}
+.ex span{font-style:italic}
+.exz{color:var(--mute);font-size:14px;margin-left:44px}
+.tip{border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px}
+.tip.pr{background:color-mix(in srgb,var(--sky) 22%,var(--card))}
+.tip.sp{background:color-mix(in srgb,var(--pink) 14%,var(--card))}
+.tip b{display:block;font-size:12px;color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--card)}
+.mine{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.rec{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.rec .btns button{flex:1}
+.links{display:grid;gap:8px;margin-top:14px}
+a.cam{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--pink);font-weight:600;text-decoration:none}
+.edit{margin-top:14px;font-size:14px}
+.edit summary{cursor:pointer;color:var(--mute);min-height:36px;padding-top:8px}
+.edit input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:16px;margin:4px 0 8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:30;font-size:15px;max-width:90vw}
+</style>
+<div class="sheet hide" id="sheet" role="dialog" aria-modal="true"><div id="sheetBody"></div></div>
+<div class="toast hide" id="toast"></div>
+
+<script src="../shared/speech.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const MINE=['易錯','要重溫','已掌握'];
+const CEFR=['A1','A2','B1','B2','C1','C2'];
+let base=[], words=[], state=LS.get('vocab.state',{}), prefs={acc:'en-GB',voice:'',rate:0.95};
+let sel={src:new Set(),cefr:new Set(),topic:new Set(),mine:new Set()}, query='';
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hide'),2200)}
+
+/* ---------- data ---------- */
+const canonMap={},segMap={};
+const SECTIONS={listening:'Listening',reading:'Reading',writing:'Writing',speaking:'Speaking',basic:'Basic',essay:'Essay'};
+const CODES=new Set(['PTE','IELTS','RA','RS','DI','RL','ASQ','RTS','SGD','SWT','WE','FIB','FIBRW','FIBR','FIBL','RO','RMCM','RMCS','SST','LMCM','LMCS','HCS','SMW','HIW','WFD']);
+function normTag(t){
+  let s=String(t||'').trim().replace(/\s*-\s*/g,'-').replace(/\s+/g,' ');
+  if(!s)return '';
+  const k=s.toLowerCase();
+  if(!canonMap[k])canonMap[k]=s.split('-').map(p=>{const l=p.toLowerCase();if(/^[a-z]{1,4}$/i.test(p)||CODES.has(p.toUpperCase()))return p.toUpperCase();if(SECTIONS[l])return SECTIONS[l];return segMap[l]||(segMap[l]=p)}).join('-');
+  return canonMap[k];
+}
+const key=w=>String(w.word||'').trim().toLowerCase();
+function merge(lists){
+  const m=new Map();
+  for(const list of lists)for(const raw of list){
+    if(!raw||!raw.word)continue;
+    const k=key(raw); const w=JSON.parse(JSON.stringify(raw));
+    w.word=String(w.word).trim(); w.sources=[...new Set((w.sources||[]).map(normTag).filter(Boolean))];
+    w.topics=w.topics||[];
+    if(!m.has(k)){m.set(k,w);continue}
+    const o=m.get(k);
+    o.sources=[...new Set([...o.sources,...w.sources])];
+    o.topics=[...new Set([...(o.topics||[]),...w.topics])];
+    if(w.questions)o.questions=[...new Set([...(o.questions||[]),...w.questions])];
+    if(!(o.senses&&o.senses.length)&&w.senses)o.senses=w.senses;
+    for(const f of ['cefr','pron_tip','spelling_trap','zh','key_words'])if(!o[f]&&w[f])o[f]=w[f];
+  }
+  return [...m.values()];
+}
+function rebuild(){
+  words=merge([base,LS.get('vocab.imported',[])]);
+  for(const w of words){
+    const s=state[key(w)];
+    if(s&&s.src)w.sources=s.src.map(normTag).filter(Boolean);
+    if(s&&s.cefr)w.cefr=s.cefr;
+  }
+  $('#hdrCount').textContent=words.length+' 字';
+  resetDecks(); buildFilters(); render();
+}
+const st=w=>state[key(w)]||(state[key(w)]={tags:[]});
+const save=()=>LS.set('vocab.state',state);
+function toggleMine(w,t){const s=st(w);s.tags=s.tags||[];const i=s.tags.indexOf(t);i<0?s.tags.push(t):s.tags.splice(i,1);
+  if(t==='已掌握'&&i<0)s.tags=s.tags.filter(x=>x!=='易錯');save()}
+const hasMine=(w,t)=>(state[key(w)]?.tags||[]).includes(t);
+
+/* ---------- filters ---------- */
+function srcTree(){
+  const root={};
+  for(const w of words)for(const t of w.sources){let n=root;const parts=t.split('-');parts.forEach((p,i)=>{const path=parts.slice(0,i+1).join('-');n[p]=n[p]||{path,kids:{},exact:0};if(i===parts.length-1)n[p].exact++;n=n[p].kids})}
+  return root;
+}
+const matchSrc=(w,p)=>p.endsWith('#exact')?w.sources.includes(p.slice(0,-6)):w.sources.some(t=>t===p||t.startsWith(p+'-'));
+function chip(group,val,label,n){return `<button class="chip" data-g="${group}" data-v="${esc(val)}" aria-pressed="${sel[group].has(val)}">${esc(label)}${n!=null?`<small>${n}</small>`:''}</button>`}
+function buildFilters(){
+  const cnt=f=>words.filter(f).length;
+  const walk=(node)=>Object.values(node).map(n=>{
+    const kids=Object.keys(n.kids).length;
+    let h=chip('src',n.path,n.path.split('-').pop(),cnt(w=>matchSrc(w,n.path)));
+    if(kids){let inner=walk(n.kids);if(n.exact)inner+=chip('src',n.path+'#exact','(未分類)',cnt(w=>w.sources.includes(n.path)));h=`<div>${h}<div class="lvl" style="margin-top:6px">${inner}</div></div>`}
+    return h;
+  }).join('');
+  $('#fSrc').innerHTML=walk(srcTree())||'<span class="empty">沒有來源標籤</span>';
+  $('#fCefr').innerHTML=CEFR.map(c=>{const n=cnt(w=>w.cefr===c);return n?chip('cefr',c,c,n):''}).join('');
+  const tops=[...new Set(words.flatMap(w=>w.topics||[]))].sort();
+  $('#fTopic').innerHTML=tops.map(t=>chip('topic',t,t,cnt(w=>(w.topics||[]).includes(t)))).join('');
+  $('#fMine').innerHTML=MINE.map(t=>chip('mine',t,t,cnt(w=>hasMine(w,t)))).join('');
+}
+function filtered(){
+  const q=query.trim().toLowerCase();
+  return words.filter(w=>{
+    if(sel.src.size&&![...sel.src].some(p=>matchSrc(w,p)))return false;
+    if(sel.cefr.size&&!sel.cefr.has(w.cefr))return false;
+    if(sel.topic.size&&!(w.topics||[]).some(t=>sel.topic.has(t)))return false;
+    if(sel.mine.size&&![...sel.mine].some(t=>hasMine(w,t)))return false;
+    if(q){const hay=[w.word,w.zh,...(w.senses||[]).map(s=>s.zh),...w.sources,...(w.topics||[])].join(' ').toLowerCase();if(!hay.includes(q))return false}
+    return true;
+  });
+}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const g=b.dataset.g,v=b.dataset.v;sel[g].has(v)?sel[g].delete(v):sel[g].add(v);b.setAttribute('aria-pressed',sel[g].has(v));resetDecks();render()});
+$('#fToggle').onclick=e=>{const f=$('#filters');f.classList.toggle('hide');e.currentTarget.setAttribute('aria-expanded',!f.classList.contains('hide'))};
+$('#q').addEventListener('input',e=>{query=e.target.value;resetDecks();render()});
+
+/* ---------- list ---------- */
+const firstIpa=w=>{const s=(w.senses||[])[0];if(!s)return '';return prefs.acc==='en-US'?s.ipa_us||s.ipa_uk:s.ipa_uk||s.ipa_us};
+const firstZh=w=>w.zh||(w.senses||[]).map(s=>s.zh).join('；');
+function render(){
+  const fl=filtered();
+  const act=[...sel.src].map(p=>p.replace('#exact','（未分類）')).concat([...sel.cefr],[...sel.topic],[...sel.mine]);
+  $('#active').innerHTML=(act.length||query)?`<span>${fl.length} 個結果</span>${act.map(a=>`<span class="tag">${esc(a)}</span>`).join('')}<button class="clear" id="clr">清除篩選</button>`:'';
+  const c=$('#clr');if(c)c.onclick=()=>{for(const g in sel)sel[g].clear();query='';$('#q').value='';resetDecks();buildFilters();render()};
+  $('#list').innerHTML=fl.length?fl.map(w=>`<button class="item" data-k="${esc(key(w))}"><span class="w">${esc(w.word)}</span>${hasMine(w,'易錯')?'<span class="flag">易錯</span>':hasMine(w,'已掌握')?'<span class="flag" style="color:var(--ok)">✓</span>':'<span></span>'}<span class="p ipa">${esc(firstIpa(w))}${w.cefr?' · '+esc(w.cefr):''}</span><span></span><span class="z">${esc(firstZh(w))}</span></button>`).join(''):'<p class="empty">沒有符合的字</p>';
+}
+const resetDecks=()=>{deck=null;dq=null};
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.item');if(b)openWord(words.find(w=>key(w)===b.dataset.k))});
+
+/* ---------- speech (shared/speech.js) ---------- */
+const SP=()=>window.StudySpeech||null;
+function loadVoices(){
+  const list=SP()?SP().voices(prefs.acc):[];
+  $('#sVoice').innerHTML='<option value="">自動選擇</option>'+list.map(v=>`<option value="${esc(v.name)}" ${v.name===prefs.voice?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('');
+}
+function say(text,slow,accent){
+  const sp=SP();
+  if(!sp||!sp.supported){toast('這個瀏覽器不支援朗讀');return}
+  sp.speak(text,{accent:accent||prefs.acc,rate:slow?Math.max(.45,prefs.rate*.6):prefs.rate});
+}
+
+/* ---------- word sheet ---------- */
+let rec=null, recUrl=null;
+function openWord(w,fromHash){
+  if(!w)return;
+  if(!fromHash&&location.hash!==wordHash(w)){try{history.pushState(null,'',wordHash(w));pushedHash=true}catch(e){}}
+  const s=st(w), isS=w.type==='sentence';
+  const ipaBtn=(sn)=>`<button class="say" data-say="${esc(w.word)}">🔊 <span class="ipa">UK ${esc(sn.ipa_uk||'')}</span></button><button class="say alt" data-say="${esc(w.word)}" data-acc="en-US">🔊 <span class="ipa">US ${esc(sn.ipa_us||'')}</span></button>`;
+  const ipaSet=[...new Set((w.senses||[]).map(x=>x.ipa_uk+'|'+x.ipa_us))];
+  let h=`<div class="shead"><h2 class="${isS?'sents':''}">${esc(w.word)}</h2><button class="x" id="shX" aria-label="關閉">✕</button></div>`;
+  if(isS){
+    h+=`<div class="ipas"><button class="say" data-say="${esc(w.word)}">🔊 播放</button><button class="say alt" data-say="${esc(w.word)}" data-slow="1">🐢 慢速</button></div><p class="zh">${esc(w.zh)}</p>`;
+    if(w.key_words&&w.key_words.length)h+=`<div class="sense">${w.key_words.map(k=>`<div class="ex"><button data-say="${esc(k.word)}" aria-label="播放">🔊</button><span style="font-style:normal"><b>${esc(k.word)}</b> <span class="ipa" style="color:var(--mute)">${esc(k.ipa_uk||'')}</span> ${esc(k.zh||'')}</span></div>`).join('')}</div>`;
+  }else{
+    if(ipaSet.length<=1&&w.senses&&w.senses[0])h+=`<div class="ipas">${ipaBtn(w.senses[0])}<button class="say alt" data-say="${esc(w.word)}" data-slow="1">🐢 慢速</button></div>`;
+    else h+=`<p class="def">⚠ 這個字的不同詞性讀音不同，請看下面各詞性的音標。手機語音只能讀出其中一種。</p>`;
+    for(const sn of w.senses||[]){
+      h+=`<div class="sense"><span class="pos">${esc(sn.pos)}</span><span class="zh">${esc(sn.zh)}</span>`;
+      if(ipaSet.length>1)h+=`<div class="ipas">${ipaBtn(sn)}</div>`;
+      h+=`<p class="def">${esc(sn.definition)}</p>`;
+      if(sn.example)h+=`<div class="ex"><button data-say="${esc(sn.example)}" aria-label="播放例句">🔊</button><span>${esc(sn.example)}</span></div><div class="exz">${esc(sn.example_zh)}</div>`;
+      h+=`</div>`;
+    }
+  }
+  if(w.pron_tip)h+=`<div class="tip pr"><b>發音提示</b>${esc(w.pron_tip)}</div>`;
+  if(w.spelling_trap)h+=`<div class="tip sp"><b>拼寫陷阱</b>${esc(w.spelling_trap)}</div>`;
+  h+=`<div class="rec"><b>錄音對照</b><p class="def" id="recMsg">先聽標準讀音，再錄自己的讀音比較。</p><div class="btns"><button class="btn ghost" data-say="${esc(w.word)}">🔊 標準</button><button class="btn" id="recBtn">🎤 錄音</button><button class="btn ghost hide" id="recPlay">▶ 我的錄音</button></div></div>`;
+  h+=`<div class="mine">${MINE.map(t=>`<button class="chip" data-mine="${t}" aria-pressed="${hasMine(w,t)}">${t}</button>`).join('')}</div>`;
+  h+=`<div class="meta">${w.sources.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${w.cefr?`<span class="tag">約 ${esc(w.cefr)}</span>`:''}${(w.topics||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`;
+  if(w.questions&&w.questions.length)h+=`<div class="meta"><span class="tag" style="border:0;background:none;padding-left:0">出現在題目：</span>${w.questions.map(q=>`<span class="tag">${esc(q)}</span>`).join('')}</div>`;
+  if(!isS){const cw=encodeURIComponent(w.word.toLowerCase().replace(/\s+/g,'-'));
+    h+=`<div class="links"><a class="cam" href="https://dictionary.cambridge.org/pronunciation/english/${cw}" target="_blank" rel="noopener">🔈 Cambridge 讀音拆分（真人發音）↗</a><a class="cam" href="https://dictionary.cambridge.org/dictionary/english/${cw}" target="_blank" rel="noopener">📖 Cambridge 字典 ↗</a></div>`}
+  h+=`<details class="edit"><summary>修改來源 / 難度</summary><label>來源（用逗號分隔）<input id="eSrc" value="${esc(w.sources.join(', '))}"></label><label>難度<input id="eCefr" value="${esc(w.cefr||'')}" placeholder="A1–C2"></label><button class="btn" id="eSave">儲存</button></details>`;
+  $('#sheetBody').innerHTML=h; $('#sheet').classList.remove('hide');
+  $('#shX').onclick=()=>closeSheet();
+  $('#sheetBody').onclick=e=>{
+    const b=e.target.closest('[data-say]');
+    if(b){say(b.dataset.say,!!b.dataset.slow,b.dataset.acc);return}
+    const m=e.target.closest('[data-mine]');
+    if(m){toggleMine(w,m.dataset.mine);$$('[data-mine]').forEach(x=>x.setAttribute('aria-pressed',hasMine(w,x.dataset.mine)));buildFilters();render()}
+  };
+  $('#eSave').onclick=()=>{const s=st(w);s.src=$('#eSrc').value.split(',').map(normTag).filter(Boolean);s.cefr=$('#eCefr').value.trim().toUpperCase()||undefined;save();rebuild();closeSheet();toast('已儲存')};
+  $('#recBtn').onclick=()=>toggleRec();
+  $('#recPlay').onclick=()=>{if(recUrl)new Audio(recUrl).play().catch(()=>{})};
+}
+let pushedHash=false;
+const wordHash=w=>'#word-'+encodeURIComponent(key(w));
+function closeSheet(fromHash){
+  $('#sheet').classList.add('hide');if(rec&&rec.state==='recording')rec.stop();
+  if(fromHash)return;
+  if(location.hash.startsWith('#word-')){
+    if(pushedHash){pushedHash=false;history.back()}
+    else{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  }
+}
+function routeHash(){
+  const h=location.hash;
+  if(h.startsWith('#word-')){
+    let k='';try{k=decodeURIComponent(h.slice(6)).trim().toLowerCase()}catch(e){}
+    const w=words.find(x=>key(x)===k);
+    if(w){openWord(w,true)}else if(words.length){toast('找不到這個字：'+k)}
+  }else if(!$('#sheet').classList.contains('hide')){pushedHash=false;closeSheet(true)}
+}
+window.addEventListener('hashchange',routeHash);
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').classList.contains('hide'))closeSheet()});
+async function toggleRec(){
+  const btn=$('#recBtn'),msg=$('#recMsg');
+  if(rec&&rec.state==='recording'){rec.stop();return}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const chunks=[];rec=new MediaRecorder(stream);
+    rec.ondataavailable=e=>chunks.push(e.data);
+    rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(recUrl)URL.revokeObjectURL(recUrl);recUrl=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));btn.textContent='🎤 重錄';$('#recPlay').classList.remove('hide');msg.textContent='按「標準」和「我的錄音」輪流聽，比較重音和尾音。';new Audio(recUrl).play().catch(()=>{})};
+    rec.start();btn.textContent='⏹ 停止';msg.textContent='錄音中… 讀完按停止（最長 5 秒）';
+    setTimeout(()=>{if(rec&&rec.state==='recording')rec.stop()},5000);
+  }catch(e){msg.textContent='無法使用麥克風。請在瀏覽器允許麥克風權限（在 Claude 預覽頁面內不能錄音，請用 GitHub Pages 版本）。'}
+}
+
+/* ---------- flashcards ---------- */
+let deck=null, di=0, cmode='see', shuffle=false, flipped=false;
+function getDeck(){if(!deck){deck=filtered().slice();if(shuffle)deck.sort(()=>Math.random()-.5);di=0}return deck}
+function showCard(){
+  const d=getDeck();flipped=false;$('#cBack').classList.add('hide');
+  if(!d.length){$('#cFront').innerHTML='<span>沒有字卡</span>';$('#cPos').textContent='';return}
+  di=(di+d.length)%d.length;const w=d[di];
+  $('#cPos').textContent=`${di+1} / ${d.length}`;
+  $('#cFront').innerHTML=cmode==='see'?`<div><div class="big">${esc(w.word)}</div><div class="hint">點一下翻面</div></div>`:`<div><div class="ear">🔊</div><div class="hint">再點一下聽多次 · 長按翻面</div></div>`;
+  if(cmode==='hear')say(w.word);
+}
+function flip(){
+  const w=getDeck()[di];if(!w)return;flipped=true;
+  const sn=(w.senses||[])[0]||{};
+  $('#cBack').innerHTML=`<div class="shead"><h2 class="${w.type==='sentence'?'sents':''}">${esc(w.word)}</h2></div><div class="ipas"><button class="say" data-say="${esc(w.word)}">🔊 <span class="ipa">${esc(prefs.acc==='en-US'?sn.ipa_us||'':sn.ipa_uk||'')}</span></button><button class="say alt" id="cMore">詳細</button></div><p class="zh">${esc(firstZh(w))}</p>${sn.example?`<div class="ex"><button data-say="${esc(sn.example)}">🔊</button><span>${esc(sn.example)}</span></div>`:''}`;
+  $('#cBack').classList.remove('hide');say(w.word);
+  $('#cMore').onclick=()=>openWord(w);
+}
+$('#cBack').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+let pressT;
+$('#cFront').addEventListener('pointerdown',()=>{pressT=setTimeout(()=>{pressT=null;flip()},500)});
+$('#cFront').addEventListener('pointerup',()=>{if(pressT){clearTimeout(pressT);pressT=null;const w=getDeck()[di];if(!w)return;if(cmode==='hear'&&!flipped)say(w.word);else flip()}});
+$('#cFront').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+function judge(ok){const w=getDeck()[di];if(!w)return;const s=st(w);s.tags=s.tags||[];
+  if(ok){s.seen=(s.seen||0)+1}else{if(!s.tags.includes('要重溫'))s.tags.push('要重溫');s.tags=s.tags.filter(t=>t!=='已掌握')}
+  save();di++;showCard()}
+$('#cBad').onclick=()=>judge(false);$('#cGood').onclick=()=>judge(true);
+$('#cMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;cmode=b.dataset.m;$$('#cMode button').forEach(x=>x.setAttribute('aria-pressed',x===b));showCard()};
+$('#cShuffle').onclick=e=>{shuffle=!shuffle;e.currentTarget.setAttribute('aria-pressed',shuffle);deck=null;showCard()};
+
+/* ---------- dictation ---------- */
+let dq=null, dj=0, dok=0, dn=0, dDone=false;
+function dDeck(){if(!dq){dq=filtered().slice().sort(()=>Math.random()-.5);dj=0;dok=0;dn=0}return dq}
+function dShow(){const d=dDeck();dDone=false;$('#dRes').classList.add('hide');$('#dIn').value='';$('#dCheck').textContent='檢查';
+  $('#dPos').textContent=d.length?`${dj+1} / ${d.length}`:'沒有題目';$('#dScore').textContent=dn?`答對 ${dok} / ${dn}`:''}
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+function diffHtml(ans,got){
+  // character-level LCS highlight on the correct answer
+  const a=ans,b=got.toLowerCase(),A=a.toLowerCase();const n=A.length,m=b.length;
+  const L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=A[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  let i=0,j=0,out='';
+  while(i<n){if(j<m&&A[i]===b[j]){out+=esc(a[i]);i++;j++}else if(j<m&&L[i][j+1]>=L[i+1][j]){j++}else{out+=`<span class="m">${esc(a[i])}</span>`;i++}}
+  return out;
+}
+$('#dPlay').onclick=()=>{const w=dDeck()[dj];if(w)say(w.word)};
+$('#dSlow').onclick=()=>{const w=dDeck()[dj];if(w)say(w.word,true)};
+function dCheck(){
+  const d=dDeck(),w=d[dj];if(!w)return;
+  if(dDone){dj=(dj+1)%d.length;dShow();say(d[dj].word);return}
+  const got=$('#dIn').value;if(!got.trim()){say(w.word);return}
+  const ok=norm(got)===norm(w.word);dn++;if(ok)dok++;
+  const s=st(w);s.tags=s.tags||[];
+  if(!ok){s.miss=(s.miss||0)+1;if(!s.tags.includes('易錯'))s.tags.push('易錯')}
+  save();
+  $('#dRes').innerHTML=`<p class="score">${ok?'✅ 正確':'❌ 正確答案（紅色是你漏寫或寫錯的地方）'}</p><div class="diff">${diffHtml(w.word,got)}</div>${ok?'':`<p class="score">你寫：${esc(got)}</p>`}<p class="zh" style="margin-top:8px">${esc(firstZh(w))} <span class="ipa" style="color:var(--mute);font-weight:400">${esc(firstIpa(w))}</span></p>${w.spelling_trap?`<div class="tip sp"><b>拼寫陷阱</b>${esc(w.spelling_trap)}</div>`:''}`;
+  $('#dRes').classList.remove('hide');dDone=true;$('#dCheck').textContent='下一題';$('#dScore').textContent=`答對 ${dok} / ${dn}`;
+}
+$('#dCheck').onclick=dCheck;$('#dIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();dCheck()}});
+
+/* ---------- settings ---------- */
+function syncSettings(){$('#sAcc').value=prefs.acc;$('#sRate').value=prefs.rate;$('#sRateV').textContent=prefs.rate+'x';loadVoices()}
+const savePrefs=()=>{if(SP())prefs=SP().setPrefs(prefs);else LS.set('study.speech',prefs)};
+$('#sAcc').onchange=e=>{prefs.acc=e.target.value;prefs.voice='';savePrefs();loadVoices();render()};
+$('#sVoice').onchange=e=>{prefs.voice=e.target.value;savePrefs()};
+$('#sRate').oninput=e=>{prefs.rate=+e.target.value;$('#sRateV').textContent=prefs.rate+'x';savePrefs()};
+$('#sTest').onclick=()=>say('sustainable. Wildlife conservation requires international cooperation.');
+function importText(txt,name){
+  let arr;try{arr=JSON.parse(txt.trim().replace(/^```(json)?|```$/g,'').replace(/\n本批共.*$/s,''))}catch(e){return `${name}：不是有效的 JSON（${e.message}）`}
+  if(!Array.isArray(arr))arr=[arr];
+  const ok=arr.filter(w=>w&&w.word);
+  const before=new Set(words.map(key));
+  const imp=LS.get('vocab.imported',[]);imp.push(...ok);LS.set('vocab.imported',imp);
+  rebuild();
+  const added=ok.filter(w=>!before.has(key(w))).length;
+  return `${name}：讀到 ${ok.length} 項，新增 ${added} 個字，合併 ${ok.length-added} 個已有的字。`;
+}
+$('#sImpBtn').onclick=()=>$('#sImp').click();
+$('#sImp').onchange=async e=>{const out=[];for(const f of e.target.files)out.push(importText(await f.text(),f.name));$('#sLog').textContent=out.join('\n');e.target.value='';stats()};
+$('#sPasteBtn').onclick=()=>{$('#sPaste').classList.toggle('hide');$('#sPasteGo').classList.toggle('hide')};
+$('#sPasteImp').onclick=()=>{$('#sLog').textContent=importText($('#sPaste').value,'貼上的內容');$('#sPaste').value='';stats()};
+$('#sExport').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify({state,imported:LS.get('vocab.imported',[])}));toast('已複製，可貼到備忘錄保存')}catch(e){toast('無法複製')}};
+$('#sClearImp').onclick=()=>{if($('#sClearImp').dataset.c){LS.set('vocab.imported',[]);rebuild();stats();toast('已刪除匯入的字');delete $('#sClearImp').dataset.c;$('#sClearImp').textContent='刪除匯入的字'}else{$('#sClearImp').dataset.c=1;$('#sClearImp').textContent='再按一次確認刪除'}};
+$('#sReset').onclick=()=>{if($('#sReset').dataset.c){state={};save();rebuild();stats();toast('已重設');delete $('#sReset').dataset.c;$('#sReset').textContent='重設學習紀錄'}else{$('#sReset').dataset.c=1;$('#sReset').textContent='再按一次確認重設'}};
+function stats(){const n=t=>words.filter(w=>hasMine(w,t)).length;$('#sStats').textContent=`共 ${words.length} 個字（內建 ${base.length}，匯入 ${LS.get('vocab.imported',[]).length} 項）· 易錯 ${n('易錯')} · 要重溫 ${n('要重溫')} · 已掌握 ${n('已掌握')}`}
+
+/* ---------- tabs ---------- */
+function go(v){$$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.view===v));['list','cards','dict','set'].forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));
+  if(v==='cards')showCard();if(v==='dict')dShow();if(v==='set'){syncSettings();stats()}window.scrollTo(0,0)}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.view)};
+
+/* ---------- start ---------- */
+fetch('words.json').then(r=>r.json()).then(d=>{base=Array.isArray(d)?d:[];rebuild();routeHash()}).catch(()=>{base=[];rebuild();$('#list').innerHTML='<p class="empty">讀取 words.json 失敗</p>'});
+function speechReady(){if(SP()){prefs=SP().prefs();SP().onVoices(loadVoices)}syncSettings();render()}
+if(SP())speechReady();else{const sc=document.createElement('script');sc.src='shared/speech.js';sc.onload=speechReady;sc.onerror=speechReady;document.head.appendChild(sc)}
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>

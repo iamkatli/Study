@@ -1,0 +1,236 @@
+# 生字卡（vocab/）：技術說明
+
+> 這份文件說明 Study 專案中 `vocab/` 生字卡的資料格式、儲存鍵和對外介面。PTE app（`pte/`）和其他協作者請以本文件為準。整合的分工見 PTE 方的〈給生字卡 AI〉文件。
+
+---
+
+## 1. 使用者與需求
+
+- **使用者**：準備英語考試（目前主要是 PTE，也有 IELTS 和 C2 資料），母語是粵語，用繁體中文。
+- **核心需求**
+  - 在手機上隨時溫習，出門或在家都可以用。
+  - **日常使用要完全免費**：不呼叫任何付費 API，也不在每次使用時消耗 AI 額度。只有開發和修改時才用到 AI。
+  - 每個字要像字典一樣，有音標、讀音、解釋和例句。
+  - 可以隨時加入新字。
+  - 可以按來源（考試、部分、題型）、難度和主題篩選。
+  - 最終目標：**逐個音標的發音糾錯**，例如指出 think 讀成了 /sɪŋk/，錯在 /θ/。
+- **分工**：單字內容（音標、解釋、例句）由使用者交給其他 AI 產生 JSON；Claude 負責 app 程式。
+
+## 2. 技術架構
+
+- **純靜態網頁（PWA）**：沒有後端、API 金鑰和建置步驟。
+- **位置**：repo `iamkatli/Study` 的 `vocab/` 資料夾，經 GitHub Pages 發布，網址為 `https://iamkatli.github.io/Study/vocab/`。
+
+| 檔案 | 作用 |
+|---|---|
+| `vocab/index.html` | 整個 app（HTML、CSS、JS），沒有使用框架 |
+| `vocab/words.json` | 內建單字，只放單字，不放考試題目原文（見第 11 點） |
+| `vocab/manifest.json`、圖示 | 加到主畫面，`start_url` 為 `./` |
+| `vocab/sw.js` | Service worker，範圍是 `vocab/`。採 network-first 策略，並且**只會處理名稱以 `vocab-` 開頭的快取**，不會清除 PTE 的快取 |
+| `shared/speech.js` | 共用朗讀模組 `StudySpeech`，見第 7 點 |
+
+- **Claude 預覽版**：沙盒環境，不能用麥克風，也不能連外。如果載入 `../shared/speech.js` 失敗，app 會改為載入 `shared/speech.js`，只是為了讓預覽版能運作，與 GitHub Pages 無關。
+
+## 3. 單字資料格式（words.json）
+
+JSON 陣列，每一項是一個單字、片語或句子。
+
+### 3.1 單字或片語（`type: "word"` 或 `"phrase"`）
+
+```json
+{
+  "word": "record",
+  "type": "word",
+  "sources": ["PTE-Listening-FIB", "PTE-Basic"],
+  "list_no": 12,
+  "cefr": "B1",
+  "topics": ["education", "media"],
+  "senses": [
+    {
+      "pos": "noun",
+      "ipa_uk": "/ˈrek.ɔːd/",
+      "ipa_us": "/ˈrek.ɚd/",
+      "zh": "紀錄；唱片",
+      "definition": "information stored so it can be looked at later",
+      "example": "Please keep a record of your expenses.",
+      "example_zh": "請記錄你的開支。"
+    },
+    {
+      "pos": "verb",
+      "ipa_uk": "/rɪˈkɔːd/",
+      "ipa_us": "/rɪˈkɔːrd/",
+      "zh": "記錄；錄音",
+      "definition": "to store sounds or information so they can be used later",
+      "example": "The lecture will be recorded.",
+      "example_zh": "這堂課會被錄下來。"
+    }
+  ],
+  "pron_tip": "名詞重音在前，動詞重音在後",
+  "spelling_trap": ""
+}
+```
+
+### 3.2 句子（`type: "sentence"`，例如 PTE 的 WFD、RS）
+
+```json
+{
+  "word": "The university library has extended its opening hours.",
+  "type": "sentence",
+  "sources": ["PTE-Listening-WFD"],
+  "list_no": 3,
+  "cefr": "B2",
+  "topics": ["education"],
+  "zh": "大學圖書館延長了開放時間。",
+  "key_words": [{ "word": "extended", "ipa_uk": "/ɪkˈsten.dɪd/", "zh": "延長" }],
+  "pron_tip": "extended 的 -ed 讀 /ɪd/",
+  "spelling_trap": "library 中間有 r，常漏寫"
+}
+```
+
+### 3.3 欄位規則
+
+| 欄位 | 誰決定 | 說明 |
+|---|---|---|
+| `sources` | **使用者** | 資料的來源，AI 不可以自行猜測或增加 |
+| `cefr` | AI 估計 | A1–C2，app 顯示為「約 B2」，使用者可以修改 |
+| `topics` | AI 判斷 | 固定選項：education, environment, health, science, technology, business, society, culture, travel, media, daily-life, academic |
+| `pron_tip` | AI | 針對粵語母語者常見的發音錯誤 |
+| `spelling_trap` | AI | 聽寫時容易拼錯的地方 |
+
+- 如果同一個字不同詞性的讀音不同（例如 record、present），`senses` 必須分開列出各自的 IPA。app 偵測到這種情況時會提示使用者，因為手機語音只能讀出其中一種。
+
+## 4. 來源標籤命名規則
+
+- 格式：**`考試-部分-題型`**，用連字號分隔，可以寫一至三層。
+- **PTE 題型代碼對照**（PTE app 加字時使用）：
+
+| PTE 題型代碼 | 來源標籤 |
+|---|---|
+| RA, RS, DI, RL, ASQ, RTS, SGD | `PTE-Speaking-<代碼>` |
+| SWT, WE | `PTE-Writing-SWT`、`PTE-Writing-Essay` |
+| FIBRW | `PTE-Reading-FIBRW` |
+| FIBR | `PTE-Reading-FIBR` |
+| RO, RMCM, RMCS | `PTE-Reading-<代碼>` |
+| FIBL | `PTE-Listening-FIB`（沿用既有寫法） |
+| SST, LMCM, LMCS, HCS, SMW, HIW, WFD | `PTE-Listening-<代碼>` |
+
+- **決定：Reading 的兩種 FIB 分開標示。**`FIBRW` 和 `FIBR` 是兩個不同的題型，所以用 `PTE-Reading-FIBRW` 和 `PTE-Reading-FIBR`。要同時看兩者時，選上層的 `PTE-Reading` 即可。**不使用** `PTE-Reading-FIB`。
+- **其他標籤**：`PTE-Basic`（PTE 必讀生字）、`PTE`、`IELTS`、`IELTS-Listening`、`C2` 等。
+- **正規化**（匯入時自動處理）
+  - 去掉空格，例如 `PTE - Speaking - rs` 會變成 `PTE-Speaking-RS`。
+  - 1–4 個字母的段落，以及已知的題型代碼（包括 FIBRW、RMCM 等），一律轉成大寫。
+  - Listening、Reading、Writing、Speaking、Basic、Essay 統一首字母大寫。
+  - 其他段落不分大小寫，一律採用第一次出現的寫法。
+- **樹狀篩選**：選 `PTE` 包括所有 `PTE-…`；只標上層名稱的字放在「(未分類)」節點。同一組內的條件是 OR，不同組之間是 AND。
+
+## 5. 資料合併
+
+- **單字鍵值**：`word.trim().toLowerCase()`
+- **合併時機**：內建的 `words.json` 和使用者匯入的資料，在 app 執行時按鍵值合併。
+  - `sources` 和 `topics`：取聯集
+  - `senses`、`cefr`、`pron_tip`、`spelling_trap`、`zh`、`key_words`：保留第一個有值的版本
+- **匯入方式**：在設定頁上傳 JSON 檔，或直接貼上 JSON。程式會自動移除 ``` 程式碼標記，以及另一個 AI 輸出結尾的「本批共 X 項」。
+
+## 6. 本機儲存
+
+同一個 GitHub Pages 網域下的頁面共用 localStorage。生字卡**只使用**下表的鍵：
+
+| 鍵 | 內容 | 誰會寫入 |
+|---|---|---|
+| `vocab.state` | `{ "<單字鍵值>": { tags: ["易錯","要重溫","已掌握"], src?: [...], cefr?: "B2", seen?: n, miss?: n } }` | 生字卡；PTE app 只可在 `tags` 加入「易錯」 |
+| `vocab.imported` | 匯入的原始資料陣列，格式與 words.json 相同 | 生字卡；PTE app 只可在陣列末尾加入新項目 |
+| `study.speech` | `{ acc, voice, rate }`，兩個 app 共用的朗讀設定 | 經 `StudySpeech.setPrefs()` 寫入 |
+| `vocab.prefs` | **已停用**。第一次讀取時會自動搬到 `study.speech`，之後不再寫入 | — |
+
+- **單字鍵值** = `word.trim().toLowerCase()`
+- `src`、`cefr`：使用者手動修改的值，會覆蓋原始資料。
+- 標籤規則：聽寫答錯 → 加上「易錯」，`miss` 加 1；字卡按「不熟」 → 加上「要重溫」並移除「已掌握」；按「已會」 → `seen` 加 1；手動標「已掌握」 → 移除「易錯」。
+- **PTE app 寫入前請注意**：先讀取再寫回整個物件，不要覆蓋其他欄位。生字卡在每次操作時才寫入，而不是開啟頁面時就寫入，但如果兩個分頁同時開著，後寫入的一方會覆蓋前者。
+- 生字卡目前沒有使用 IndexedDB。如果以後要用，資料庫名稱會以 `vocab` 開頭。
+
+## 7. 已完成的功能與對外介面
+
+1. **瀏覽**：搜尋英文、中文和標籤；多組篩選（來源樹、難度、主題、我的標籤）。
+2. **單字詳情**：英式和美式 🔊、慢速、例句朗讀、發音提示、拼寫陷阱；錄音對照（MediaRecorder 最多 5 秒，只能播放比較，沒有自動分析）；我的標籤；修改來源和難度；連到 Cambridge 讀音拆分和 Cambridge 字典。
+3. **字卡**：「看字」和「只聽」模式，可隨機排序，有「不熟」和「已會」按鈕。
+4. **聽寫**：逐個字母比對（LCS），用紅色標出錯誤。
+5. **設定**：口音、語音、語速；匯入 JSON；備份；刪除匯入資料；重設。
+6. **題目連結**：單字可以加上 `questions: ["WFD-1234", "FIBL-283"]` 欄位，詳情頁會顯示「出現在題目：…」。合併時會取聯集。目前只顯示文字，等 PTE app 提供網址格式後再改成連結。
+7. **網址路由**：`vocab/#word-<encodeURIComponent(鍵值)>` 會直接打開該字的詳情，例如 `vocab/#word-record`。
+   - 打開詳情時會 push 一個 hash，手機的「返回」就是關閉詳情。
+   - 找不到該字時會顯示提示，不會報錯。
+
+### `shared/speech.js`（StudySpeech）
+
+```js
+// <script src="../shared/speech.js"></script>
+StudySpeech.speak(text, { rate, accent, voice })  // Promise<boolean>：讀完為 true，被停止、失敗或不支援為 false
+StudySpeech.stop()
+StudySpeech.voices(accent)          // [{ name, lang, local }]，沒有該口音時回傳全部英文語音
+StudySpeech.prefs()                 // { acc, voice, rate }，讀取 study.speech（首次會從 vocab.prefs 搬過來）
+StudySpeech.setPrefs({ acc, voice, rate })
+StudySpeech.onVoices(cb)            // 語音清單載入或改變時呼叫
+StudySpeech.supported               // boolean
+```
+
+- **長文字**會切成每段最多約 220 字元：先按句子切，句子太長再按字詞切。每段讀完才讀下一段。另有保險計時器，避免某些引擎不觸發 `end` 事件時卡住。
+- `speak()` 開始前不會等待（await）任何東西，所以可以直接在點擊事件裡呼叫（iOS 要求朗讀必須由使用者操作觸發）。
+- 呼叫新的 `speak()` 會先停止目前的朗讀，舊的 Promise 會以 `false` 結束。
+- 指定的 `voice` 必須和 `accent` 相符才會使用，否則自動選擇該口音的最佳語音（優先選名稱含 enhanced、premium、natural 或 neural 的語音）。
+
+## 8. 已知限制
+
+- 手機內建語音的音質會因手機型號而不同。同字不同音的字（heteronym）只能讀出一種讀音。
+- 學習紀錄只存在單一裝置。換手機或清除瀏覽器資料後就會消失，需要手動備份。
+- 單字資料由 AI 產生，音標偶爾會有錯，例如重音位置。使用者應該用 Cambridge 連結抽查。
+
+## 9. 下一階段計劃（尚未實作）
+
+1. `shared/recorder.js`：把 MediaRecorder 錄音和回放抽出來共用，PTE 第三階段會用到。
+2. **高音質語音**：在手機瀏覽器內運行開源 TTS 模型，並保留內建語音作為後備。
+3. **發音糾錯實驗**：在 `pron-experiment` 分支進行（例如在瀏覽器內運行 wav2vec2 phoneme 模型）。確定可行後再放進 `shared/`。
+
+## 10. 與 PTE app 的分工（已確定）
+
+- 同一個 repo，以資料夾分開：`vocab/`、`pte/`、`shared/`。
+- **生字卡是唯一的單字資料來源**。PTE app 讀取生字卡的資料，篩選 `sources` 以 `PTE` 開頭的字。
+- PTE app 用的 localStorage 鍵是 `pte.v1.*`，IndexedDB 資料庫是 `pte`。
+- 暫時不做同步，用匯出和匯入來備份。
+
+## 11. 版權
+
+repo 和網站都是公開的。`words.json` **只放單字**，不放考試題目原文（例如完整的 WFD 句子、閱讀文章）。句子類資料要用 app 內的匯入功能，存在使用者的手機上。
+
+## 附錄：給內容產生 AI 的指示（目前版本）
+
+```
+【本批來源】：PTE-Listening-WFD
+（換成這份資料的來源；多個來源用逗號分隔）
+
+請把以下內容整理成 JSON 陣列，用於英語考試字卡 app。每項一個物件：
+
+共通欄位：
+- word：原文（單字、片語或整句）
+- type："word"、"phrase" 或 "sentence"
+- sources：填入【本批來源】列出的全部來源（陣列），不可自行增加或猜測
+- list_no：原資料的編號，沒有就填 null
+- cefr：CEFR 等級（A1–C2），整句以整體難度判斷
+- topics：1–3 個英文主題標籤，從以下選用：
+  education, environment, health, science, technology, business,
+  society, culture, travel, media, daily-life, academic
+- pron_tip：給粵語母語者的發音提示，沒有就留空 ""
+- spelling_trap：聽寫時容易拼錯的地方，沒有就留空 ""
+
+type 為 word 或 phrase 時，加上 senses 陣列，每個常用詞性一項：
+  pos、ipa_uk、ipa_us（標準 IPA，含重音符號 ˈ 和音節點 .）、
+  zh（繁體中文）、definition（簡單英文定義）、
+  example（貼近考試情境的短例句）、example_zh
+  不同詞性讀音不同時（如 record、present），必須分開列出各自的 IPA。
+
+type 為 sentence 時，不用 senses，改為：
+  zh（整句繁中翻譯）、
+  key_words（句中較難或易讀錯的字，每項有 word、ipa_uk、zh）
+
+只輸出 JSON，不要其他文字。每次處理 50 項，我說「繼續」再處理下一批。
+完成每批後，最後一行另外寫：「本批共 X 項」。
+```

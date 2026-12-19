@@ -1,0 +1,1499 @@
+[
+  {
+    "word": "canyon",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB"
+    ],
+    "list_no": 1,
+    "cefr": "B2",
+    "topics": [
+      "environment",
+      "travel"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/ˈkæn.jən/",
+        "ipa_us": "/ˈkæn.jən/",
+        "zh": "峽谷",
+        "definition": "a deep valley with steep rock sides and often a river flowing through it",
+        "example": "The river has carved a deep canyon through the plateau.",
+        "example_zh": "這條河在高原上沖刷出一道深邃的峽谷。"
+      }
+    ],
+    "pron_tip": "注意第二音節有半母音 /j/（讀如 nyən），不要漏讀成 kan-on",
+    "spelling_trap": "結尾是 -yon，容易誤拼成 -ion"
+  },
+  {
+    "word": "sustainable",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD"
+    ],
+    "list_no": 2,
+    "cefr": "B2",
+    "topics": [
+      "environment",
+      "business",
+      "academic"
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "ipa_uk": "/səˈsteɪ.nə.bəl/",
+        "ipa_us": "/səˈsteɪ.nə.bəl/",
+        "zh": "可持續的；環保的",
+        "definition": "able to continue over a period of time without harming the environment",
+        "example": "Cities are investing heavily in sustainable energy sources.",
+        "example_zh": "各城市正大力投資可持續能源。"
+      }
+    ],
+    "pron_tip": "重音在第二音節 ˈsteɪ，第一音節弱讀為 /sə/",
+    "spelling_trap": "字尾是 -able 而不是 -ible；中間保留完整的 stain"
+  },
+  {
+    "word": "disorder",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Basic"
+    ],
+    "list_no": 3,
+    "cefr": "B2",
+    "topics": [
+      "health",
+      "science",
+      "society"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/dɪˈsɔː.dər/",
+        "ipa_us": "/dɪˈsɔːr.dɚ/",
+        "zh": "失調；紊亂；疾病",
+        "definition": "an illness of the mind or body, or a state of confusion",
+        "example": "Sleep disorders can severely affect academic performance.",
+        "example_zh": "睡眠失調會嚴重影響學業表現。"
+      }
+    ],
+    "pron_tip": "重音在第二音節 ˈsɔː(r)，連讀時 s 音會歸入第二音節",
+    "spelling_trap": "字首 dis- 只有一個 s，不要雙寫"
+  },
+  {
+    "word": "depth",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB"
+    ],
+    "list_no": 4,
+    "cefr": "B1",
+    "topics": [
+      "science",
+      "environment"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/depθ/",
+        "ipa_us": "/depθ/",
+        "zh": "深度；深處",
+        "definition": "the distance down from the top surface of something to the bottom",
+        "example": "Researchers measured the depth of the ocean floor.",
+        "example_zh": "研究人員測量了海床的深度。"
+      }
+    ],
+    "pron_tip": "字尾有清音子音群 /pθ/，咬舌送氣發出 /θ/，避免只讀 /dep/ 或把 /θ/ 讀成 /f/",
+    "spelling_trap": "由 deep 演變而來，但拼寫只有一個 e，且 p 後面接 th"
+  },
+  {
+    "word": "explore",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 5,
+    "cefr": "B1",
+    "topics": [
+      "academic",
+      "science",
+      "travel"
+    ],
+    "senses": [
+      {
+        "pos": "verb",
+        "ipa_uk": "/ɪkˈsplɔːr/",
+        "ipa_us": "/ɪkˈsplɔːr/",
+        "zh": "探索；探討",
+        "definition": "to travel around an area or examine a subject in detail",
+        "example": "This chapter will explore the causes of climate change.",
+        "example_zh": "本章將探討氣候變化的成因。"
+      }
+    ],
+    "pron_tip": "重音在第二音節 ˈsplɔː(r)，注意 /spl/ 子音群不要拆開加母音",
+    "spelling_trap": ""
+  },
+  {
+    "word": "conservation",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Basic"
+    ],
+    "list_no": 6,
+    "cefr": "B2",
+    "topics": [
+      "environment",
+      "science"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/ˌkɒn.səˈveɪ.ʃən/",
+        "ipa_us": "/ˌkɑːn.sɚˈveɪ.ʃən/",
+        "zh": "保護；保育；節約",
+        "definition": "the protection of plants, animals, and natural areas",
+        "example": "Wildlife conservation requires international cooperation.",
+        "example_zh": "野生動物保育需要國際合作。"
+      }
+    ],
+    "pron_tip": "注意第三音節的 /v/ 要上齒輕咬下唇震動，切勿讀成 /w/；且勿與 conversation 混淆",
+    "spelling_trap": "容易與 conversation（對話）拼混：conservation 是 con-serv-ation（來自 serve），conversation 是 con-vers-ation"
+  },
+  {
+    "word": "university",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD"
+    ],
+    "list_no": 7,
+    "cefr": "A1",
+    "topics": [
+      "education",
+      "academic"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/ˌjuː.nɪˈvɜː.sə.ti/",
+        "ipa_us": "/ˌjuː.nəˈvɝː.sə.t̬i/",
+        "zh": "大學",
+        "definition": "an institution at the highest level of education where degrees are awarded",
+        "example": "She was awarded a scholarship to study at the university.",
+        "example_zh": "她獲得了在該大學就讀的獎學金。"
+      }
+    ],
+    "pron_tip": "重音在第三音節 ˈvɜː(r)，/v/ 音需咬唇震動",
+    "spelling_trap": "結尾是 -sity（單個 s），不是 -city"
+  },
+  {
+    "word": "agricultural",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD"
+    ],
+    "list_no": 8,
+    "cefr": "B2",
+    "topics": [
+      "environment",
+      "business",
+      "science"
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "ipa_uk": "/ˌæɡ.rɪˈkʌl.tʃər.əl/",
+        "ipa_us": "/ˌæɡ.rəˈkʌl.tʃɚ.əl/",
+        "zh": "農業的",
+        "definition": "relating to farming and growing crops or raising animals",
+        "example": "Modern agricultural practices have increased crop yields.",
+        "example_zh": "現代農業技術提高了農作物產量。"
+      }
+    ],
+    "pron_tip": "重音在第三音節 ˈkʌl，注意不要把重音錯放在第一音節",
+    "spelling_trap": "中間是 agri-（以 i 結尾），字尾是 -tural"
+  },
+  {
+    "word": "industrial",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 9,
+    "cefr": "B2",
+    "topics": [
+      "business",
+      "technology",
+      "society"
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "ipa_uk": "/ɪnˈdʌs.tri.əl/",
+        "ipa_us": "/ɪnˈdʌs.tri.əl/",
+        "zh": "工業的；產業的",
+        "definition": "connected with industry and manufacturing goods in factories",
+        "example": "The Industrial Revolution transformed global economies.",
+        "example_zh": "工業革命改變了全球經濟。"
+      }
+    ],
+    "pron_tip": "重音在第二音節 ˈdʌs，字尾 -trial 讀作 /tri.əl/",
+    "spelling_trap": "結尾是 -trial，注意 r 在 i 之前"
+  },
+  {
+    "word": "critical",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 10,
+    "cefr": "B2",
+    "topics": [
+      "academic",
+      "education"
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "ipa_uk": "/ˈkrɪt.ɪ.kəl/",
+        "ipa_us": "/ˈkrɪt̬.ɪ.kəl/",
+        "zh": "關鍵的；批判性的；危急的",
+        "definition": "extremely important, or expressing disapproval and judgment",
+        "example": "Critical thinking is essential for academic writing.",
+        "example_zh": "批判性思維對學術寫作至關重要。"
+      }
+    ],
+    "pron_tip": "重音在第一音節 ˈkrɪt，字尾 -cal 的暗 /l/ 舌尖需抵住上齒齦",
+    "spelling_trap": "字尾是 -cal，不要誤拼成 -cle"
+  },
+  {
+    "word": "innovation",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD"
+    ],
+    "list_no": 11,
+    "cefr": "B2",
+    "topics": [
+      "technology",
+      "business",
+      "science"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/ˌɪn.əˈveɪ.ʃən/",
+        "ipa_us": "/ˌɪn.əˈveɪ.ʃən/",
+        "zh": "創新；新方法",
+        "definition": "a new idea, method, or invention",
+        "example": "Technological innovation drives long-term economic growth.",
+        "example_zh": "科技創新推動長遠的經濟增長。"
+      }
+    ],
+    "pron_tip": "重音在第三音節 ˈveɪ，注意 /v/ 音要咬唇震動",
+    "spelling_trap": "字首有雙寫的 nn（inno-），聽寫時極易漏寫一個 n"
+  },
+  {
+    "word": "core",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 12,
+    "cefr": "B2",
+    "topics": [
+      "academic",
+      "education",
+      "science"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/kɔːr/",
+        "ipa_us": "/kɔːr/",
+        "zh": "核心；果心",
+        "definition": "the central or most important part of something",
+        "example": "The course covers the core principles of economics.",
+        "example_zh": "這門課程涵蓋經濟學的核心原則。"
+      },
+      {
+        "pos": "adjective",
+        "ipa_uk": "/kɔːr/",
+        "ipa_us": "/kɔːr/",
+        "zh": "核心的；基礎的",
+        "definition": "most important or basic",
+        "example": "Mathematics is a core subject in the curriculum.",
+        "example_zh": "數學是課程中的核心科目。"
+      }
+    ],
+    "pron_tip": "",
+    "spelling_trap": "與 corps（軍團）同音，聽力語境中多為 core"
+  },
+  {
+    "word": "technique",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 13,
+    "cefr": "B1",
+    "topics": [
+      "science",
+      "technology",
+      "academic"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/tekˈniːk/",
+        "ipa_us": "/tekˈniːk/",
+        "zh": "技巧；技術；手法",
+        "definition": "a particular way of doing something, especially one requiring skill",
+        "example": "Scientists developed a new technique for analyzing DNA.",
+        "example_zh": "科學家開發了一種分析 DNA 的新技術。"
+      }
+    ],
+    "pron_tip": "重音在第二音節 ˈniːk，母音為長音 /iː/",
+    "spelling_trap": "字中有不發音的 h（tech-），結尾為法語拼法 -que"
+  },
+  {
+    "word": "electric",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 14,
+    "cefr": "A2",
+    "topics": [
+      "technology",
+      "environment",
+      "daily-life"
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "ipa_uk": "/ɪˈlek.trɪk/",
+        "ipa_us": "/ɪˈlek.trɪk/",
+        "zh": "電的；電動的",
+        "definition": "powered by or producing electricity",
+        "example": "Demand for electric vehicles has risen sharply.",
+        "example_zh": "電動車的需求急劇上升。"
+      }
+    ],
+    "pron_tip": "重音在第二音節 ˈlek，注意 /l/ 與 /r/ 的區分（lek-trik）",
+    "spelling_trap": "結尾是 -ic，注意不要與 electrical 混淆"
+  },
+  {
+    "word": "species",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 15,
+    "cefr": "B2",
+    "topics": [
+      "science",
+      "environment"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/ˈspiː.ʃiːz/",
+        "ipa_us": "/ˈspiː.ʃiːz/",
+        "zh": "物種",
+        "definition": "a group of similar animals or plants that can breed together",
+        "example": "Many marine species are threatened by plastic pollution.",
+        "example_zh": "許多海洋物種受到塑膠污染的威脅。"
+      }
+    ],
+    "pron_tip": "字尾是濁音 /z/，第二音節可讀 /ʃiːz/ 或 /siːz/，重音在第一音節",
+    "spelling_trap": "單複數同形，字尾已有 s（-cies），複數不可再加 es"
+  },
+  {
+    "word": "company",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD"
+    ],
+    "list_no": 16,
+    "cefr": "A1",
+    "topics": [
+      "business",
+      "daily-life"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/ˈkʌm.pə.ni/",
+        "ipa_us": "/ˈkʌm.pə.ni/",
+        "zh": "公司；陪伴",
+        "definition": "a business organization that sells goods or services",
+        "example": "The company announced its annual financial results yesterday.",
+        "example_zh": "該公司昨天公布了年度財務業績。"
+      }
+    ],
+    "pron_tip": "第一個母音 o 讀作短音 /ʌ/（同 come），不是 /ɒ/",
+    "spelling_trap": ""
+  },
+  {
+    "word": "financial",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 17,
+    "cefr": "B1",
+    "topics": [
+      "business",
+      "education"
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "ipa_uk": "/faɪˈnæn.ʃəl/",
+        "ipa_us": "/faɪˈnæn.ʃəl/",
+        "zh": "財務的；金融的",
+        "definition": "relating to money or how money is managed",
+        "example": "Students can apply for financial support from the university.",
+        "example_zh": "學生可以向大學申請經濟資助。"
+      }
+    ],
+    "pron_tip": "重音在第二音節 ˈnæn，第一音節可讀 /faɪ/ 或 /fə/",
+    "spelling_trap": "字尾是 -cial 而不是 -tial"
+  },
+  {
+    "word": "odd",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Basic"
+    ],
+    "list_no": 18,
+    "cefr": "B1",
+    "topics": [
+      "daily-life",
+      "science"
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "ipa_uk": "/ɒd/",
+        "ipa_us": "/ɑːd/",
+        "zh": "奇怪的；奇數的",
+        "definition": "strange or unexpected, or of numbers not divisible by two",
+        "example": "Researchers noticed an odd pattern in the data.",
+        "example_zh": "研究人員在數據中注意到一個奇怪的模式。"
+      }
+    ],
+    "pron_tip": "字尾 /d/ 需清晰收尾，粵語母語者易吞掉尾音",
+    "spelling_trap": "結尾是雙寫的 dd"
+  },
+  {
+    "word": "biological",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB"
+    ],
+    "list_no": 19,
+    "cefr": "B2",
+    "topics": [
+      "science",
+      "environment",
+      "health"
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "ipa_uk": "/ˌbaɪ.əˈlɒdʒ.ɪ.kəl/",
+        "ipa_us": "/ˌbaɪ.əˈlɑː.dʒɪ.kəl/",
+        "zh": "生物學的；生物的",
+        "definition": "connected with the processes of living things",
+        "example": "Biological diversity is vital for ecosystem stability.",
+        "example_zh": "生物多樣性對生態系統的穩定至關重要。"
+      }
+    ],
+    "pron_tip": "重音在第三音節 ˈlɒdʒ / ˈlɑː，第一音節為雙母音 /baɪ/",
+    "spelling_trap": "中間是 bio-（有 o），字尾是 -cal"
+  },
+  {
+    "word": "observe",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 20,
+    "cefr": "B2",
+    "topics": [
+      "science",
+      "academic"
+    ],
+    "senses": [
+      {
+        "pos": "verb",
+        "ipa_uk": "/əbˈzɜːv/",
+        "ipa_us": "/əbˈzɝːv/",
+        "zh": "觀察；遵守",
+        "definition": "to watch carefully the way something happens",
+        "example": "Students must observe the experiment and record their findings.",
+        "example_zh": "學生必須觀察實驗並記錄他們的發現。"
+      }
+    ],
+    "pron_tip": "中間的 s 讀作濁音 /z/，字尾 /v/ 要咬下唇震動，不要讀成 /f/ 或 /w/",
+    "spelling_trap": "中間是 s 而不是 z（ob-serve）"
+  },
+  {
+    "word": "glimpse",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Basic"
+    ],
+    "list_no": 21,
+    "cefr": "C1",
+    "topics": [
+      "science",
+      "daily-life"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/ɡlɪmps/",
+        "ipa_us": "/ɡlɪmps/",
+        "zh": "一瞥；短暫的感受",
+        "definition": "a quick look at someone or something",
+        "example": "The telescope offers a rare glimpse into distant galaxies.",
+        "example_zh": "這台望遠鏡讓我們得以罕見地一窺遙遠星系。"
+      },
+      {
+        "pos": "verb",
+        "ipa_uk": "/ɡlɪmps/",
+        "ipa_us": "/ɡlɪmps/",
+        "zh": "瞥見",
+        "definition": "to see something or someone for a very short time",
+        "example": "Tourists rarely glimpse the elusive snow leopard.",
+        "example_zh": "遊客很少能瞥見行蹤隱秘的雪豹。"
+      }
+    ],
+    "pron_tip": "字尾 /mps/ 需完整發出，避免漏掉 /p/ 或 /s/",
+    "spelling_trap": "字尾有不發音的 e，且 p 後接 se（-mpse）"
+  },
+  {
+    "word": "alternative",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Basic"
+    ],
+    "list_no": 22,
+    "cefr": "B2",
+    "topics": [
+      "environment",
+      "technology",
+      "daily-life"
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "ipa_uk": "/ɒlˈtɜː.nə.tɪv/",
+        "ipa_us": "/ɑːlˈtɝː.nə.t̬ɪv/",
+        "zh": "替代的；另類的",
+        "definition": "different from the usual or traditional way",
+        "example": "Wind and solar power are clean alternative energy sources.",
+        "example_zh": "風能和太陽能是潔淨的替代能源。"
+      },
+      {
+        "pos": "noun",
+        "ipa_uk": "/ɒlˈtɜː.nə.tɪv/",
+        "ipa_us": "/ɑːlˈtɝː.nə.t̬ɪv/",
+        "zh": "替代方案；選擇",
+        "definition": "something you can choose to do or use instead of something else",
+        "example": "Public transport provides a cheaper alternative to driving.",
+        "example_zh": "公共交通提供了比開車更便宜的替代選擇。"
+      }
+    ],
+    "pron_tip": "重音在第二音節 ˈtɜː(r)，字尾 /v/ 要咬唇震動",
+    "spelling_trap": "字首是 al-（不是 all-），中間為 -terna-"
+  },
+  {
+    "word": "struggle",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD"
+    ],
+    "list_no": 23,
+    "cefr": "B2",
+    "topics": [
+      "education",
+      "society",
+      "daily-life"
+    ],
+    "senses": [
+      {
+        "pos": "verb",
+        "ipa_uk": "/ˈstrʌɡ.əl/",
+        "ipa_us": "/ˈstrʌɡ.əl/",
+        "zh": "掙扎；努力；艱難應對",
+        "definition": "to experience difficulty and make a very great effort",
+        "example": "Many international students struggle with academic writing at first.",
+        "example_zh": "許多國際學生起初在學術寫作上感到吃力。"
+      },
+      {
+        "pos": "noun",
+        "ipa_uk": "/ˈstrʌɡ.əl/",
+        "ipa_us": "/ˈstrʌɡ.əl/",
+        "zh": "鬥爭；難事",
+        "definition": "a very difficult task or a fight",
+        "example": "The struggle for clean water continues in arid regions.",
+        "example_zh": "乾旱地區爭取潔淨水源的努力仍在繼續。"
+      }
+    ],
+    "pron_tip": "母音是短音 /ʌ/，字尾 -gle 需有舌尖抵齒齦的 /l/ 音",
+    "spelling_trap": "中間有雙寫的 gg（struggle）"
+  },
+  {
+    "word": "potential",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 24,
+    "cefr": "B2",
+    "topics": [
+      "science",
+      "technology",
+      "business"
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "ipa_uk": "/pəˈten.ʃəl/",
+        "ipa_us": "/pəˈten.ʃəl/",
+        "zh": "潛在的；可能的",
+        "definition": "possible when the necessary conditions exist",
+        "example": "Scientists are evaluating the potential risks of the new drug.",
+        "example_zh": "科學家正在評估這種新藥的潛在風險。"
+      },
+      {
+        "pos": "noun",
+        "ipa_uk": "/pəˈten.ʃəl/",
+        "ipa_us": "/pəˈten.ʃəl/",
+        "zh": "潛力；可能性",
+        "definition": "someone's or something's ability to develop or succeed",
+        "example": "Artificial intelligence has the potential to transform healthcare.",
+        "example_zh": "人工智能有潛力改變醫療保健行業。"
+      }
+    ],
+    "pron_tip": "重音在第二音節 ˈten，第一音節弱讀為 /pə/",
+    "spelling_trap": "字尾是 -tial 而不是 -cial"
+  },
+  {
+    "word": "association",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 25,
+    "cefr": "B2",
+    "topics": [
+      "academic",
+      "health",
+      "society"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/əˌsəʊ.siˈeɪ.ʃən/",
+        "ipa_us": "/əˌsoʊ.siˈeɪ.ʃən/",
+        "zh": "協會；關聯；聯繫",
+        "definition": "an official group of people with the same interest, or a connection",
+        "example": "Studies found a strong association between diet and heart health.",
+        "example_zh": "研究發現飲食與心臟健康之間存在密切關聯。"
+      }
+    ],
+    "pron_tip": "重音在第四音節 ˈeɪ，注意 ci 讀作 /si/ 或 /ʃi/",
+    "spelling_trap": "字首有雙寫的 ss（asso-），中間是 ci（-ciation）"
+  },
+  {
+    "word": "poverty",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 26,
+    "cefr": "B2",
+    "topics": [
+      "society",
+      "education"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/ˈpɒv.ə.ti/",
+        "ipa_us": "/ˈpɑː.vɚ.t̬i/",
+        "zh": "貧窮；缺乏",
+        "definition": "the condition of being extremely poor",
+        "example": "Education plays a key role in reducing global poverty.",
+        "example_zh": "教育在減少全球貧困方面發揮著關鍵作用。"
+      }
+    ],
+    "pron_tip": "重音在第一音節，注意中間 /v/ 要上齒輕咬下唇震動，切勿讀成 /w/",
+    "spelling_trap": "中間是 -ver- 而不是 -vor-"
+  },
+  {
+    "word": "strategy",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 27,
+    "cefr": "B2",
+    "topics": [
+      "business",
+      "academic"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/ˈstræt.ə.dʒi/",
+        "ipa_us": "/ˈstræt̬.ə.dʒi/",
+        "zh": "策略；戰略",
+        "definition": "a detailed plan for achieving success in a situation",
+        "example": "The company adopted a new marketing strategy this year.",
+        "example_zh": "該公司今年採取了新的市場營銷策略。"
+      }
+    ],
+    "pron_tip": "重音在第一音節 ˈstræt，第二音節弱讀為 /ə/，不要讀成 /i/",
+    "spelling_trap": "中間的母音是 e（stra-te-gy），不是 a 或 i"
+  },
+  {
+    "word": "management",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 28,
+    "cefr": "B1",
+    "topics": [
+      "business",
+      "education"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/ˈmæn.ɪdʒ.mənt/",
+        "ipa_us": "/ˈmæn.ɪdʒ.mənt/",
+        "zh": "管理；管理層",
+        "definition": "the control and organization of something",
+        "example": "Effective time management is crucial during exam preparation.",
+        "example_zh": "在備考期間，有效的時間管理至關重要。"
+      }
+    ],
+    "pron_tip": "重音在第一音節 ˈmæn，第二音節讀 /ɪdʒ/，不是 /eɪdʒ/",
+    "spelling_trap": "保留動詞 manage 結尾的 e 再加 -ment（management）"
+  },
+  {
+    "word": "preparation",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 29,
+    "cefr": "B1",
+    "topics": [
+      "education",
+      "academic"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/ˌprep.əˈreɪ.ʃən/",
+        "ipa_us": "/ˌprep.əˈreɪ.ʃən/",
+        "zh": "準備；預備",
+        "definition": "the things that you do to get ready for something",
+        "example": "Thorough preparation is the key to passing the exam.",
+        "example_zh": "充分的準備是通過考試的關鍵。"
+      }
+    ],
+    "pron_tip": "重音在第三音節 ˈreɪ，第一音節短音 /prep/（不同於 prepare 的 /prɪ/）",
+    "spelling_trap": "第二音節是 a（prep-a-ration），不是 e（不要照著 prepare 拼成 prepere-）"
+  },
+  {
+    "word": "breed",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Basic"
+    ],
+    "list_no": 30,
+    "cefr": "B2",
+    "topics": [
+      "science",
+      "environment"
+    ],
+    "senses": [
+      {
+        "pos": "verb",
+        "ipa_uk": "/briːd/",
+        "ipa_us": "/briːd/",
+        "zh": "繁殖；飼養",
+        "definition": "to keep animals for the purpose of producing young, or for animals to reproduce",
+        "example": "Many seabirds return to the same island every year to breed.",
+        "example_zh": "許多海鳥每年都會回到同一個島嶼繁殖。"
+      },
+      {
+        "pos": "noun",
+        "ipa_uk": "/briːd/",
+        "ipa_us": "/briːd/",
+        "zh": "品種",
+        "definition": "a particular type of animal within a species",
+        "example": "This breed of sheep is well adapted to cold climates.",
+        "example_zh": "這個品種的綿羊非常適應寒冷氣候。"
+      }
+    ],
+    "pron_tip": "長母音 /iː/，字尾濁音 /d/ 需清晰並拉長前面的母音",
+    "spelling_trap": "雙寫 ee，過去式與過去分詞為 bred（單個 e）"
+  },
+  {
+    "word": "radical",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Basic"
+    ],
+    "list_no": 31,
+    "cefr": "C1",
+    "topics": [
+      "society",
+      "academic"
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "ipa_uk": "/ˈræd.ɪ.kəl/",
+        "ipa_us": "/ˈræd.ɪ.kəl/",
+        "zh": "根本的；徹底的；激進的",
+        "definition": "believing or expressing the belief that there should be great or extreme change",
+        "example": "The proposal suggests a radical reform of the tax system.",
+        "example_zh": "該提案建議對稅制進行徹底改革。"
+      }
+    ],
+    "pron_tip": "重音在第一音節 ˈræd，字尾 -cal 需帶暗 /l/ 音",
+    "spelling_trap": "字尾是 -cal，不是 -cle"
+  },
+  {
+    "word": "measure",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 32,
+    "cefr": "B1",
+    "topics": [
+      "science",
+      "environment",
+      "society"
+    ],
+    "senses": [
+      {
+        "pos": "verb",
+        "ipa_uk": "/ˈmeʒ.ər/",
+        "ipa_us": "/ˈmeʒ.ɚ/",
+        "zh": "測量；衡量",
+        "definition": "to discover the exact size or amount of something",
+        "example": "Scientists use satellites to measure sea level rise.",
+        "example_zh": "科學家利用衛星測量海平面上升。"
+      },
+      {
+        "pos": "noun",
+        "ipa_uk": "/ˈmeʒ.ər/",
+        "ipa_us": "/ˈmeʒ.ɚ/",
+        "zh": "措施；尺度",
+        "definition": "an official action that is done in order to achieve a particular aim",
+        "example": "The government introduced strict measures to curb pollution.",
+        "example_zh": "政府出台了嚴格措施以遏制污染。"
+      }
+    ],
+    "pron_tip": "中間的 s 讀濁音 /ʒ/（聲帶震動），第一音節為短音 /e/，不是 /iː/",
+    "spelling_trap": "字母組合 ea 在此發短音 /e/（mea-sure），容易漏掉 a"
+  },
+  {
+    "word": "powerful",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Basic"
+    ],
+    "list_no": 33,
+    "cefr": "B1",
+    "topics": [
+      "technology",
+      "science"
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "ipa_uk": "/ˈpaʊə.fəl/",
+        "ipa_us": "/ˈpaʊ.ɚ.fəl/",
+        "zh": "強大的；有影響力的",
+        "definition": "having a lot of strength, control, or influence",
+        "example": "Supercomputers are powerful tools for climate modeling.",
+        "example_zh": "超級電腦是進行氣候模擬的強大工具。"
+      }
+    ],
+    "pron_tip": "重音在第一音節 ˈpaʊ，字尾 -ful 弱讀為 /fəl/",
+    "spelling_trap": "字尾 -ful 只有一個 l（不是 full）"
+  },
+  {
+    "word": "generator",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Basic"
+    ],
+    "list_no": 34,
+    "cefr": "B2",
+    "topics": [
+      "technology",
+      "science"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/ˈdʒen.ə.reɪ.tər/",
+        "ipa_us": "/ˈdʒen.ə.reɪ.t̬ɚ/",
+        "zh": "發電機；產生器",
+        "definition": "a machine that produces electricity",
+        "example": "The hospital relies on a backup generator during power outages.",
+        "example_zh": "醫院在停電期間依靠備用發電機供電。"
+      }
+    ],
+    "pron_tip": "重音在第一音節 ˈdʒen，第三音節為雙母音 /reɪ/",
+    "spelling_trap": "結尾是 -or 而不是 -er（generat-or）"
+  },
+  {
+    "word": "optimistic",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Basic"
+    ],
+    "list_no": 35,
+    "cefr": "B2",
+    "topics": [
+      "business",
+      "daily-life"
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "ipa_uk": "/ˌɒp.tɪˈmɪs.tɪk/",
+        "ipa_us": "/ˌɑːp.təˈmɪs.tɪk/",
+        "zh": "樂觀的",
+        "definition": "hopeful and confident about the future",
+        "example": "Economists remain optimistic about the recovery next quarter.",
+        "example_zh": "經濟學家對下季度的復甦保持樂觀。"
+      }
+    ],
+    "pron_tip": "重音在第三音節 ˈmɪs，注意不要重讀第一音節",
+    "spelling_trap": "中間是 -ti-（opti-mistic），結尾為 -ic"
+  },
+  {
+    "word": "puzzle",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Basic"
+    ],
+    "list_no": 36,
+    "cefr": "B1",
+    "topics": [
+      "science",
+      "academic"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/ˈpʌz.əl/",
+        "ipa_us": "/ˈpʌz.əl/",
+        "zh": "謎題；難題；拼圖",
+        "definition": "a situation that is difficult to understand, or a game testing intelligence",
+        "example": "How birds navigate over oceans remains a scientific puzzle.",
+        "example_zh": "鳥類如何在海洋上空導航仍然是一個科學謎題。"
+      },
+      {
+        "pos": "verb",
+        "ipa_uk": "/ˈpʌz.əl/",
+        "ipa_us": "/ˈpʌz.əl/",
+        "zh": "使困惑",
+        "definition": "to cause someone to feel confused because they cannot understand something",
+        "example": "The sudden drop in temperature puzzled meteorologists.",
+        "example_zh": "氣溫驟降令氣象學家感到困惑。"
+      }
+    ],
+    "pron_tip": "中間 z 為濁音 /z/，字尾 -le 舌尖抵上齒齦發出暗 /l/",
+    "spelling_trap": "中間有雙寫的 zz（puzzle）"
+  },
+  {
+    "word": "outward",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Basic"
+    ],
+    "list_no": 37,
+    "cefr": "C1",
+    "topics": [
+      "science",
+      "academic"
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "ipa_uk": "/ˈaʊt.wəd/",
+        "ipa_us": "/ˈaʊt.wɚd/",
+        "zh": "向外的；表面的",
+        "definition": "relating to how people or things seem to be, or directed toward the outside",
+        "example": "The planet showed no outward signs of volcanic activity.",
+        "example_zh": "這顆行星表面上沒有火山活動的跡象。"
+      },
+      {
+        "pos": "adverb",
+        "ipa_uk": "/ˈaʊt.wəd/",
+        "ipa_us": "/ˈaʊt.wɚd/",
+        "zh": "向外",
+        "definition": "away from a place or center",
+        "example": "Ripples spread outward across the surface of the pond.",
+        "example_zh": "漣漪在池塘表面向外擴散。"
+      }
+    ],
+    "pron_tip": "重音在第一音節 ˈaʊt，第二音節弱讀為 /wəd/",
+    "spelling_trap": "英式拼寫常加 s 作 outwards，聽寫時需留意是否有 /z/ 尾音"
+  },
+  {
+    "word": "signal",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Basic"
+    ],
+    "list_no": 38,
+    "cefr": "B1",
+    "topics": [
+      "technology",
+      "science",
+      "business"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/ˈsɪɡ.nəl/",
+        "ipa_us": "/ˈsɪɡ.nəl/",
+        "zh": "信號；標誌",
+        "definition": "an action, movement, or sound that gives information or a command",
+        "example": "The spacecraft transmitted a weak radio signal back to Earth.",
+        "example_zh": "太空船向地球傳回了一個微弱的無線電信號。"
+      },
+      {
+        "pos": "verb",
+        "ipa_uk": "/ˈsɪɡ.nəl/",
+        "ipa_us": "/ˈsɪɡ.nəl/",
+        "zh": "發信號；預示",
+        "definition": "to show that something exists or is likely to happen",
+        "example": "Rising inflation may signal an upcoming interest rate hike.",
+        "example_zh": "通脹上升可能預示著即將加息。"
+      }
+    ],
+    "pron_tip": "g 需發清脆的 /ɡ/ 音（sig-nal），不同於 sign 中 g 不發音",
+    "spelling_trap": "英式過去式/分詞雙寫 l（signalled），美式單寫 l（signaled）"
+  },
+  {
+    "word": "survive",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Basic"
+    ],
+    "list_no": 39,
+    "cefr": "B1",
+    "topics": [
+      "environment",
+      "science"
+    ],
+    "senses": [
+      {
+        "pos": "verb",
+        "ipa_uk": "/səˈvaɪv/",
+        "ipa_us": "/sɚˈvaɪv/",
+        "zh": "生存；倖存",
+        "definition": "to continue to live or exist, especially after danger or difficulty",
+        "example": "Only a few desert plants can survive without rain for months.",
+        "example_zh": "只有少數沙漠植物能在數月無雨的情況下生存。"
+      }
+    ],
+    "pron_tip": "兩個 /v/ 音（-vive）均需上齒輕咬下唇震動，切勿讀成 /w/",
+    "spelling_trap": "字首是 sur- 而不是 ser-"
+  },
+  {
+    "word": "specific",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 40,
+    "cefr": "B1",
+    "topics": [
+      "academic",
+      "science"
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "ipa_uk": "/spəˈsɪf.ɪk/",
+        "ipa_us": "/spəˈsɪf.ɪk/",
+        "zh": "具體的；特定的",
+        "definition": "relating to one thing and not others; clear and exact",
+        "example": "The research focuses on a specific region of the Amazon.",
+        "example_zh": "這項研究聚焦於亞馬遜的某個特定區域。"
+      }
+    ],
+    "pron_tip": "重音在第二音節 ˈsɪf，避免把第一音節讀成 /ekˈspɪ/",
+    "spelling_trap": "字首是 sp-（spe-cific），不要誤加 ex-"
+  },
+  {
+    "word": "evidence",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 41,
+    "cefr": "B1",
+    "topics": [
+      "academic",
+      "science",
+      "health"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/ˈev.ɪ.dəns/",
+        "ipa_us": "/ˈev.ə.dəns/",
+        "zh": "證據；跡象",
+        "definition": "facts or physical signs that help to prove something",
+        "example": "There is growing evidence that exercise improves memory.",
+        "example_zh": "越來越多證據表明運動能改善記憶力。"
+      }
+    ],
+    "pron_tip": "重音在第一音節 ˈev，/v/ 音需咬唇震動；不可數名詞，字尾無 s",
+    "spelling_trap": "字尾是 -ence 而不是 -ance（evid-ence）"
+  },
+  {
+    "word": "establish",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 42,
+    "cefr": "B2",
+    "topics": [
+      "academic",
+      "business",
+      "education"
+    ],
+    "senses": [
+      {
+        "pos": "verb",
+        "ipa_uk": "/ɪˈstæb.lɪʃ/",
+        "ipa_us": "/ɪˈstæb.lɪʃ/",
+        "zh": "建立；確立；證實",
+        "definition": "to start a company or organization, or to discover or prove facts",
+        "example": "The university plans to establish a new research center next year.",
+        "example_zh": "該大學計劃明年建立一個新的研究中心。"
+      }
+    ],
+    "pron_tip": "重音在第二音節 ˈstæb，第一音節讀 /ɪ/，不要讀成 /e/",
+    "spelling_trap": "字首是 e- 而不是 i-（e-stablish）"
+  },
+  {
+    "word": "propose",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 43,
+    "cefr": "B2",
+    "topics": [
+      "academic",
+      "science",
+      "business"
+    ],
+    "senses": [
+      {
+        "pos": "verb",
+        "ipa_uk": "/prəˈpəʊz/",
+        "ipa_us": "/prəˈpoʊz/",
+        "zh": "提議；建議；求婚",
+        "definition": "to offer or suggest a possible plan or action for other people to consider",
+        "example": "Scientists propose several theories to explain the extinction.",
+        "example_zh": "科學家提出了幾種理論來解釋這次滅絕。"
+      }
+    ],
+    "pron_tip": "重音在第二音節，字尾 s 讀作濁音 /z/，切勿讀成清音 /s/",
+    "spelling_trap": "第一音節是 pro-（不是 pre-），結尾為 -pose"
+  },
+  {
+    "word": "journal",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 44,
+    "cefr": "B2",
+    "topics": [
+      "academic",
+      "science",
+      "media"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/ˈdʒɜː.nəl/",
+        "ipa_us": "/ˈdʒɝː.nəl/",
+        "zh": "學術期刊；日記",
+        "definition": "a serious magazine or newspaper published regularly about a particular subject",
+        "example": "Her findings were published in a leading scientific journal.",
+        "example_zh": "她的研究結果發表在一份頂尖科學期刊上。"
+      }
+    ],
+    "pron_tip": "第一音節讀長音 /dʒɜː(r)/，第二音節弱讀為 /nəl/",
+    "spelling_trap": "開頭是 jour-（有不發音的 o），結尾為 -nal"
+  },
+  {
+    "word": "external",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 45,
+    "cefr": "B2",
+    "topics": [
+      "business",
+      "academic",
+      "science"
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "ipa_uk": "/ɪkˈstɜː.nəl/",
+        "ipa_us": "/ɪkˈstɝː.nəl/",
+        "zh": "外部的；外來的",
+        "definition": "of, on, or from the outside",
+        "example": "External factors can heavily influence business performance.",
+        "example_zh": "外部因素會嚴重影響企業表現。"
+      }
+    ],
+    "pron_tip": "重音在第二音節 ˈstɜː(r)",
+    "spelling_trap": "中間是 -ter-（ex-ter-nal），結尾為 -nal"
+  },
+  {
+    "word": "promote",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 46,
+    "cefr": "B1",
+    "topics": [
+      "environment",
+      "business",
+      "society"
+    ],
+    "senses": [
+      {
+        "pos": "verb",
+        "ipa_uk": "/prəˈməʊt/",
+        "ipa_us": "/prəˈmoʊt/",
+        "zh": "促進；推廣；晉升",
+        "definition": "to encourage people to like, buy, use, do, or support something",
+        "example": "The campaign aims to promote public awareness of recycling.",
+        "example_zh": "該活動旨在提高公眾的回收意識。"
+      }
+    ],
+    "pron_tip": "重音在第二音節，第一音節弱讀為 /prə/",
+    "spelling_trap": "字首是 pro- 而不是 pre-"
+  },
+  {
+    "word": "holistic",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB"
+    ],
+    "list_no": 47,
+    "cefr": "C1",
+    "topics": [
+      "health",
+      "academic",
+      "education"
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "ipa_uk": "/həʊˈlɪs.tɪk/",
+        "ipa_us": "/hoʊˈlɪs.tɪk/",
+        "zh": "整體的；全面的",
+        "definition": "dealing with or treating the whole of something and not just a part",
+        "example": "Doctors are adopting a more holistic approach to healthcare.",
+        "example_zh": "醫生們正採取更全面的醫療方法。"
+      }
+    ],
+    "pron_tip": "重音在第二音節 ˈlɪs，第一音節讀 /həʊ/ 或 /hɒ/",
+    "spelling_trap": "開頭是 hol-（單個 l），容易受 whole 影響誤加 w"
+  },
+  {
+    "word": "negative",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 48,
+    "cefr": "A2",
+    "topics": [
+      "environment",
+      "science",
+      "academic"
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "ipa_uk": "/ˈneɡ.ə.tɪv/",
+        "ipa_us": "/ˈneɡ.ə.t̬ɪv/",
+        "zh": "負面的；消極的；陰性的",
+        "definition": "bad or harmful, or expressing no or refusal",
+        "example": "Deforestation has a negative impact on local biodiversity.",
+        "example_zh": "砍伐森林對當地生物多樣性產生負面影響。"
+      },
+      {
+        "pos": "noun",
+        "ipa_uk": "/ˈneɡ.ə.tɪv/",
+        "ipa_us": "/ˈneɡ.ə.t̬ɪv/",
+        "zh": "否定；負面因素；底片",
+        "definition": "a negative quality, word, or result",
+        "example": "We need to weigh the positives against the negatives.",
+        "example_zh": "我們需要權衡利弊。"
+      }
+    ],
+    "pron_tip": "重音在第一音節 ˈneɡ，字尾 /v/ 要咬唇震動",
+    "spelling_trap": "中間的母音是 a（neg-a-tive），不是 e 或 i"
+  },
+  {
+    "word": "environment",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 49,
+    "cefr": "A2",
+    "topics": [
+      "environment",
+      "science",
+      "society"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/ɪnˈvaɪ.rən.mənt/",
+        "ipa_us": "/ɪnˈvaɪ.rən.mənt/",
+        "zh": "環境",
+        "definition": "the air, water, and land in or on which people, animals, and plants live",
+        "example": "Protecting the natural environment is a global priority.",
+        "example_zh": "保護自然環境是全球的首要任務。"
+      }
+    ],
+    "pron_tip": "重音在第二音節 ˈvaɪ，/v/ 音需咬唇震動；口語中 ron 中的 n 常弱化，但拼寫不可漏",
+    "spelling_trap": "極易漏寫 r 後面的 n（envi-ron-ment）"
+  },
+  {
+    "word": "resource",
+    "type": "word",
+    "sources": [
+      "PTE-Listening-FIB",
+      "PTE-Listening-WFD",
+      "PTE-Basic"
+    ],
+    "list_no": 50,
+    "cefr": "B1",
+    "topics": [
+      "environment",
+      "business",
+      "academic"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/rɪˈzɔːs/",
+        "ipa_us": "/ˈriː.sɔːrs/",
+        "zh": "資源；財力",
+        "definition": "a useful or valuable possession or quality of a country, organization, or person",
+        "example": "Freshwater is becoming an increasingly scarce resource.",
+        "example_zh": "淡水正成為一種日益稀缺的資源。"
+      }
+    ],
+    "pron_tip": "英音重音在後且 s 讀濁音 /z/（rɪˈzɔːs）；美音重音在前且 s 讀清音 /s/（ˈriːsɔːrs）",
+    "spelling_trap": "第一音節是 re-（單個 s），結尾為 -source"
+  }
+]
