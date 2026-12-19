@@ -1,0 +1,11 @@
+# 考試題目原文不可以 commit（repo 是公開的）
+*.pdf
+bank.json
+!pteex/sample/bank.json
+pte-data/
+sources/
+
+# 系統檔
+.DS_Store
+__pycache__/
+*.pyc

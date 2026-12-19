@@ -1,0 +1,1417 @@
+{
+ "schema_version": 1,
+ "sources": [
+  {
+   "id": "sample",
+   "file": "make_sample.py",
+   "pages": 0,
+   "extracted_at": null,
+   "sections": [
+    {
+     "part": null,
+     "header": "RA",
+     "code": "RA",
+     "count": 1
+    },
+    {
+     "part": null,
+     "header": "RS",
+     "code": "RS",
+     "count": 2
+    },
+    {
+     "part": null,
+     "header": "DI",
+     "code": "DI",
+     "count": 1
+    },
+    {
+     "part": null,
+     "header": "RL",
+     "code": "RL",
+     "count": 1
+    },
+    {
+     "part": null,
+     "header": "ASQ",
+     "code": "ASQ",
+     "count": 1
+    },
+    {
+     "part": null,
+     "header": "RTS",
+     "code": "RTS",
+     "count": 1
+    },
+    {
+     "part": null,
+     "header": "SGD",
+     "code": "SGD",
+     "count": 1
+    },
+    {
+     "part": null,
+     "header": "SWT",
+     "code": "SWT",
+     "count": 1
+    },
+    {
+     "part": null,
+     "header": "WE",
+     "code": "WE",
+     "count": 1
+    },
+    {
+     "part": null,
+     "header": "FIBRW",
+     "code": "FIBRW",
+     "count": 2
+    },
+    {
+     "part": null,
+     "header": "FIBR",
+     "code": "FIBR",
+     "count": 2
+    },
+    {
+     "part": null,
+     "header": "RO",
+     "code": "RO",
+     "count": 1
+    },
+    {
+     "part": null,
+     "header": "RMCM",
+     "code": "RMCM",
+     "count": 1
+    },
+    {
+     "part": null,
+     "header": "RMCS",
+     "code": "RMCS",
+     "count": 1
+    },
+    {
+     "part": null,
+     "header": "SST",
+     "code": "SST",
+     "count": 1
+    },
+    {
+     "part": null,
+     "header": "LMCM",
+     "code": "LMCM",
+     "count": 1
+    },
+    {
+     "part": null,
+     "header": "FIBL",
+     "code": "FIBL",
+     "count": 1
+    },
+    {
+     "part": null,
+     "header": "HCS",
+     "code": "HCS",
+     "count": 1
+    },
+    {
+     "part": null,
+     "header": "LMCS",
+     "code": "LMCS",
+     "count": 1
+    },
+    {
+     "part": null,
+     "header": "SMW",
+     "code": "SMW",
+     "count": 1
+    },
+    {
+     "part": null,
+     "header": "HIW",
+     "code": "HIW",
+     "count": 1
+    },
+    {
+     "part": null,
+     "header": "WFD",
+     "code": "WFD",
+     "count": 2
+    }
+   ],
+   "unknown_sections": [],
+   "period": "2000-01"
+  }
+ ],
+ "task_types": [
+  {
+   "code": "RA",
+   "section": "speaking",
+   "name": "Read Aloud",
+   "name_zh": "朗讀",
+   "answer_mode": "speak"
+  },
+  {
+   "code": "RS",
+   "section": "speaking",
+   "name": "Repeat Sentence",
+   "name_zh": "複述句子",
+   "answer_mode": "speak"
+  },
+  {
+   "code": "DI",
+   "section": "speaking",
+   "name": "Describe Image",
+   "name_zh": "描述圖片",
+   "answer_mode": "speak"
+  },
+  {
+   "code": "RL",
+   "section": "speaking",
+   "name": "Retell Lecture",
+   "name_zh": "複述講座",
+   "answer_mode": "speak"
+  },
+  {
+   "code": "ASQ",
+   "section": "speaking",
+   "name": "Answer Short Question",
+   "name_zh": "簡短回答",
+   "answer_mode": "short_text"
+  },
+  {
+   "code": "RTS",
+   "section": "speaking",
+   "name": "Respond to a Situation",
+   "name_zh": "情境回應",
+   "answer_mode": "speak"
+  },
+  {
+   "code": "SGD",
+   "section": "speaking",
+   "name": "Summarize Group Discussion",
+   "name_zh": "總結小組討論",
+   "answer_mode": "speak"
+  },
+  {
+   "code": "SWT",
+   "section": "writing",
+   "name": "Summarize Written Text",
+   "name_zh": "書面總結",
+   "answer_mode": "write"
+  },
+  {
+   "code": "WE",
+   "section": "writing",
+   "name": "Write Essay",
+   "name_zh": "寫作文",
+   "answer_mode": "write"
+  },
+  {
+   "code": "FIBRW",
+   "section": "reading",
+   "name": "Fill in the Blanks (Reading & Writing)",
+   "name_zh": "閱讀寫作填空",
+   "answer_mode": "blanks_select"
+  },
+  {
+   "code": "RMCM",
+   "section": "reading",
+   "name": "Multiple Choice (Multiple)",
+   "name_zh": "閱讀多選",
+   "answer_mode": "choice_multi"
+  },
+  {
+   "code": "RO",
+   "section": "reading",
+   "name": "Re-order Paragraphs",
+   "name_zh": "段落排序",
+   "answer_mode": "order"
+  },
+  {
+   "code": "FIBR",
+   "section": "reading",
+   "name": "Fill in the Blanks (Reading)",
+   "name_zh": "閱讀填空",
+   "answer_mode": "blanks_bank"
+  },
+  {
+   "code": "RMCS",
+   "section": "reading",
+   "name": "Multiple Choice (Single)",
+   "name_zh": "閱讀單選",
+   "answer_mode": "choice_single"
+  },
+  {
+   "code": "SST",
+   "section": "listening",
+   "name": "Summarize Spoken Text",
+   "name_zh": "聽力總結",
+   "answer_mode": "write"
+  },
+  {
+   "code": "LMCM",
+   "section": "listening",
+   "name": "Multiple Choice (Multiple)",
+   "name_zh": "聽力多選",
+   "answer_mode": "choice_multi"
+  },
+  {
+   "code": "FIBL",
+   "section": "listening",
+   "name": "Fill in the Blanks",
+   "name_zh": "聽力填空",
+   "answer_mode": "blanks_type"
+  },
+  {
+   "code": "HCS",
+   "section": "listening",
+   "name": "Highlight Correct Summary",
+   "name_zh": "選擇正確摘要",
+   "answer_mode": "choice_single"
+  },
+  {
+   "code": "LMCS",
+   "section": "listening",
+   "name": "Multiple Choice (Single)",
+   "name_zh": "聽力單選",
+   "answer_mode": "choice_single"
+  },
+  {
+   "code": "SMW",
+   "section": "listening",
+   "name": "Select Missing Word",
+   "name_zh": "選出缺失詞",
+   "answer_mode": "choice_single"
+  },
+  {
+   "code": "HIW",
+   "section": "listening",
+   "name": "Highlight Incorrect Words",
+   "name_zh": "找出錯詞",
+   "answer_mode": "highlight"
+  },
+  {
+   "code": "WFD",
+   "section": "listening",
+   "name": "Write From Dictation",
+   "name_zh": "聽寫句子",
+   "answer_mode": "dictation"
+  }
+ ],
+ "questions": [
+  {
+   "uid": "RA-90001",
+   "task": "RA",
+   "bank_id": 90001,
+   "title": "Urban Gardens",
+   "aliases": [],
+   "flags": [
+    "predicted"
+   ],
+   "content": {
+    "text": "Community gardens are appearing on rooftops and empty lots in many cities. Besides providing fresh vegetables, they give neighbours a reason to meet, share skills and take care of a space together."
+   },
+   "answer": {},
+   "notes": null,
+   "explanation": null,
+   "content_hash": "f8ed11234db5",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 1,
+     "page": 0,
+     "flags": [
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "RS-90001",
+   "task": "RS",
+   "bank_id": 90001,
+   "title": null,
+   "aliases": [],
+   "flags": [
+    "new_question",
+    "predicted"
+   ],
+   "content": {
+    "text": "The library will be closed for repairs until next Monday."
+   },
+   "answer": {
+    "text": "The library will be closed for repairs until next Monday."
+   },
+   "notes": null,
+   "explanation": null,
+   "content_hash": "87704946c97b",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 2,
+     "page": 0,
+     "flags": [
+      "new_question",
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "RS-90002",
+   "task": "RS",
+   "bank_id": 90002,
+   "title": null,
+   "aliases": [],
+   "flags": [
+    "incomplete",
+    "predicted"
+   ],
+   "content": {
+    "text": null
+   },
+   "answer": {
+    "text": null
+   },
+   "notes": "只記得句子講到 enrolment deadline",
+   "explanation": null,
+   "content_hash": "b3e6564bb68c",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 3,
+     "page": 0,
+     "flags": [
+      "incomplete",
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "DI-90001",
+   "task": "DI",
+   "bank_id": 90001,
+   "title": "Bike Use by Season",
+   "aliases": [],
+   "flags": [
+    "predicted"
+   ],
+   "content": {
+    "images": [
+     "sample_DI-90001.png"
+    ]
+   },
+   "answer": {
+    "sample": "The bar chart compares the number of bike trips in four seasons. Summer has the highest figure, at about ninety thousand trips, while winter has the lowest, at roughly thirty thousand. Overall, bike use rises with warmer weather."
+   },
+   "notes": null,
+   "explanation": null,
+   "content_hash": "25d707b2a042",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 4,
+     "page": 0,
+     "flags": [
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "RL-90001",
+   "task": "RL",
+   "bank_id": 90001,
+   "title": "Why Leaves Change Colour",
+   "aliases": [],
+   "flags": [
+    "predicted"
+   ],
+   "content": {
+    "transcript": "In autumn, trees stop producing chlorophyll, the green pigment that captures sunlight. As the green fades, yellow and orange pigments that were there all along become visible. Some trees also produce red pigments in response to bright days and cool nights."
+   },
+   "answer": {
+    "sample": "The lecture explained that leaves change colour in autumn because trees stop making chlorophyll, revealing yellow and orange pigments, while some trees also make red pigments."
+   },
+   "notes": null,
+   "explanation": null,
+   "content_hash": "20345c528a69",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 5,
+     "page": 0,
+     "flags": [
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "ASQ-90001",
+   "task": "ASQ",
+   "bank_id": 90001,
+   "title": null,
+   "aliases": [],
+   "flags": [
+    "predicted"
+   ],
+   "content": {
+    "question": "What do we call a person who designs buildings?"
+   },
+   "answer": {
+    "text": "An architect",
+    "accepted": [
+     "An architect",
+     "architect"
+    ]
+   },
+   "notes": null,
+   "explanation": null,
+   "content_hash": "df5416132ebe",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 6,
+     "page": 0,
+     "flags": [
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "RTS-90001",
+   "task": "RTS",
+   "bank_id": 90001,
+   "title": "Missed Group Meeting",
+   "aliases": [],
+   "flags": [
+    "new_question",
+    "predicted"
+   ],
+   "content": {
+    "situation": "You missed a group meeting for a class project because your train was delayed. Your teammate asks what happened. Respond to your teammate."
+   },
+   "answer": {},
+   "notes": null,
+   "explanation": null,
+   "content_hash": "4b6183e15bfe",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 7,
+     "page": 0,
+     "flags": [
+      "new_question",
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "SGD-90001",
+   "task": "SGD",
+   "bank_id": 90001,
+   "title": "Campus Parking",
+   "aliases": [],
+   "flags": [
+    "new_question",
+    "predicted"
+   ],
+   "content": {
+    "transcript": "Speaker A: I think we need more parking on campus. Speaker B: More parking would just encourage driving; better buses would help more students. Speaker C: Maybe both, with cheaper bus passes as a first step."
+   },
+   "answer": {},
+   "notes": null,
+   "explanation": null,
+   "content_hash": "9ddd49969f88",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 8,
+     "page": 0,
+     "flags": [
+      "new_question",
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "SWT-90001",
+   "task": "SWT",
+   "bank_id": 90001,
+   "title": "Four-Day Week",
+   "aliases": [],
+   "flags": [
+    "predicted"
+   ],
+   "content": {
+    "passage": "Several companies have trialled a four-day working week without reducing pay. Early results suggest that productivity stays the same or even improves, because staff are better rested and meetings become shorter. However, critics point out that the model may not suit every industry, particularly those that must offer services seven days a week."
+   },
+   "answer": {
+    "sample": "Trials of a four-day week without pay cuts show stable or higher productivity due to better-rested staff and shorter meetings, although critics argue it may not suit industries that operate every day."
+   },
+   "notes": null,
+   "explanation": null,
+   "content_hash": "66c9e90c2502",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 9,
+     "page": 0,
+     "flags": [
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "WE-90001",
+   "task": "WE",
+   "bank_id": 90001,
+   "title": "Online Learning",
+   "aliases": [],
+   "flags": [
+    "predicted"
+   ],
+   "content": {
+    "prompt": "Some people believe online courses will replace traditional classrooms. To what extent do you agree or disagree? Support your opinion with reasons and examples."
+   },
+   "answer": {},
+   "notes": null,
+   "explanation": "思路：先表明立場，再用兩個理由支持（例如彈性和成本），最後承認面授的社交價值。",
+   "content_hash": "fb27239a60dc",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 10,
+     "page": 0,
+     "flags": [
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "FIBRW-90001",
+   "task": "FIBRW",
+   "bank_id": 90001,
+   "title": "City Bees",
+   "aliases": [],
+   "flags": [
+    "predicted"
+   ],
+   "content": {
+    "passage": "Cities are becoming unexpected {{1}} for wild bees. Parks and gardens offer a wide {{2}} of flowers, and many rooftops are free {{3}} pesticides. Researchers {{4}} that some species now do better in town than in the countryside.",
+    "blanks": [
+     {
+      "id": 1,
+      "options": [
+       "havens",
+       "prisons",
+       "threats",
+       "markets"
+      ],
+      "answer": "havens"
+     },
+     {
+      "id": 2,
+      "options": [
+       "variety",
+       "shortage",
+       "lack",
+       "amount"
+      ],
+      "answer": "variety"
+     },
+     {
+      "id": 3,
+      "options": [
+       "from",
+       "of",
+       "with",
+       "by"
+      ],
+      "answer": "from"
+     },
+     {
+      "id": 4,
+      "options": [
+       "argue",
+       "deny",
+       "doubt",
+       "refuse"
+      ],
+      "answer": "argue"
+     }
+    ]
+   },
+   "answer": {},
+   "notes": null,
+   "explanation": "1. havens：避難所，符合「意想不到的好地方」。\n3. free from：固定搭配，表示「沒有」。",
+   "content_hash": "7a9e437d1207",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 11,
+     "page": 0,
+     "flags": [
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "FIBRW-90002",
+   "task": "FIBRW",
+   "bank_id": 90002,
+   "title": "Budget Meeting",
+   "aliases": [],
+   "flags": [
+    "new_prediction",
+    "predicted"
+   ],
+   "content": {
+    "passage": "The committee will meet next week {{1}} discuss the budget. {{2}} {{3}} the delays, the project is still expected to finish on time.",
+    "blanks": [
+     {
+      "id": 1,
+      "options": [
+       "in order to",
+       "so as",
+       "because of",
+       "as well"
+      ],
+      "answer": "in order to"
+     },
+     {
+      "id": 2,
+      "options": [
+       "In",
+       "Despite",
+       "Although",
+       "Because"
+      ],
+      "answer": "In"
+     },
+     {
+      "id": 3,
+      "options": [
+       "spite of",
+       "case of",
+       "front of",
+       "place of"
+      ],
+      "answer": "spite of"
+     }
+    ]
+   },
+   "answer": {},
+   "notes": null,
+   "explanation": "多字答案和相鄰空格的測試題。",
+   "content_hash": "27f427c3b7ed",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 12,
+     "page": 0,
+     "flags": [
+      "new_prediction",
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "RMCM-90001",
+   "task": "RMCM",
+   "bank_id": 90001,
+   "title": "Working from Home",
+   "aliases": [],
+   "flags": [
+    "predicted"
+   ],
+   "content": {
+    "passage": "Working from home removes the daily commute and can give employees more control over their schedules. On the other hand, some workers report feeling isolated, and managers sometimes find it harder to notice when a team member is struggling.",
+    "question": "According to the passage, which of the following are effects of working from home?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Employees save time travelling to work."
+     },
+     {
+      "key": "B",
+      "text": "Salaries usually increase."
+     },
+     {
+      "key": "C",
+      "text": "Some workers feel lonely."
+     },
+     {
+      "key": "D",
+      "text": "Managers always communicate better."
+     }
+    ]
+   },
+   "answer": {
+    "keys": [
+     "A",
+     "C"
+    ]
+   },
+   "notes": null,
+   "explanation": null,
+   "content_hash": "e823a5e07e68",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 16,
+     "page": 0,
+     "flags": [
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "RO-90001",
+   "task": "RO",
+   "bank_id": 90001,
+   "title": "The Town Library",
+   "aliases": [
+    "圖書館"
+   ],
+   "flags": [
+    "predicted"
+   ],
+   "content": {
+    "paragraphs": [
+     "The town library first opened in 1902 with just two hundred books.",
+     "Over the next fifty years, its collection grew to more than ten thousand volumes.",
+     "This growth eventually forced the council to plan a larger building.",
+     "The new library, completed in 1968, is still in use today."
+    ]
+   },
+   "answer": {
+    "order": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "notes": null,
+   "explanation": null,
+   "content_hash": "38cb73a83cb6",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 15,
+     "page": 0,
+     "flags": [
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "FIBR-90001",
+   "task": "FIBR",
+   "bank_id": 90001,
+   "title": "Sleep and Memory",
+   "aliases": [],
+   "flags": [
+    "predicted"
+   ],
+   "content": {
+    "passage": "During sleep, the brain {{1}} the events of the day and decides which memories to keep. People who are {{2}} of sleep often find it harder to {{3}} new information.",
+    "word_bank": [
+     "replays",
+     "deprived",
+     "absorb",
+     "ignores",
+     "rich",
+     "delay"
+    ],
+    "blanks": [
+     {
+      "id": 1,
+      "answer": "replays"
+     },
+     {
+      "id": 2,
+      "answer": "deprived"
+     },
+     {
+      "id": 3,
+      "answer": "absorb"
+     }
+    ]
+   },
+   "answer": {},
+   "notes": null,
+   "explanation": null,
+   "content_hash": "61f358a86bc5",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 13,
+     "page": 0,
+     "flags": [
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "FIBR-90002",
+   "task": "FIBR",
+   "bank_id": 90002,
+   "title": "History of Coffee",
+   "aliases": [],
+   "flags": [
+    "incomplete",
+    "predicted"
+   ],
+   "content": {
+    "passage": "",
+    "word_bank": [],
+    "blanks": []
+   },
+   "answer": {},
+   "notes": "只記得文章講咖啡如何傳入歐洲，答案有 spread、trade",
+   "explanation": null,
+   "content_hash": "ffe2e24f4d37",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 14,
+     "page": 0,
+     "flags": [
+      "incomplete",
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "RMCS-90001",
+   "task": "RMCS",
+   "bank_id": 90001,
+   "title": "Night Sky",
+   "aliases": [],
+   "flags": [
+    "predicted"
+   ],
+   "content": {
+    "passage": "Artificial light at night makes it difficult to see stars from most cities. Some towns now use shielded street lamps that point light downwards, which reduces glare while keeping roads safe.",
+    "question": "What is the main purpose of shielded street lamps?",
+    "options": [
+     {
+      "key": "A",
+      "text": "To make streets brighter"
+     },
+     {
+      "key": "B",
+      "text": "To reduce light going into the sky"
+     },
+     {
+      "key": "C",
+      "text": "To save money on electricity"
+     },
+     {
+      "key": "D",
+      "text": "To attract tourists"
+     }
+    ]
+   },
+   "answer": {
+    "keys": [
+     "B"
+    ]
+   },
+   "notes": null,
+   "explanation": null,
+   "content_hash": "42aae04f9407",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 17,
+     "page": 0,
+     "flags": [
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "SST-90001",
+   "task": "SST",
+   "bank_id": 90001,
+   "title": "Plastic Recycling",
+   "aliases": [],
+   "flags": [
+    "predicted"
+   ],
+   "content": {
+    "transcript": "Only a small share of plastic is actually recycled. Many items are made from mixed materials that are hard to separate, and recycled plastic is often more expensive than new plastic. Experts suggest designing products that use a single type of plastic."
+   },
+   "answer": {
+    "sample": "The speaker explains that little plastic is recycled because mixed materials are hard to separate and recycled plastic costs more, and suggests designing single-material products."
+   },
+   "notes": null,
+   "explanation": null,
+   "content_hash": "81e2edbe6354",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 18,
+     "page": 0,
+     "flags": [
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "LMCM-90001",
+   "task": "LMCM",
+   "bank_id": 90001,
+   "title": "Study Habits",
+   "aliases": [],
+   "flags": [
+    "predicted"
+   ],
+   "content": {
+    "transcript": "Students who space out their revision over several weeks tend to remember more than those who study everything the night before. Testing yourself, rather than simply re-reading notes, also improves long-term memory.",
+    "question": "Which study methods does the speaker recommend?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Spreading revision over time"
+     },
+     {
+      "key": "B",
+      "text": "Studying the night before"
+     },
+     {
+      "key": "C",
+      "text": "Testing yourself"
+     },
+     {
+      "key": "D",
+      "text": "Re-reading notes many times"
+     }
+    ]
+   },
+   "answer": {
+    "keys": [
+     "A",
+     "C"
+    ]
+   },
+   "notes": null,
+   "explanation": null,
+   "content_hash": "0d0e5a6a6ac9",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 19,
+     "page": 0,
+     "flags": [
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "FIBL-90001",
+   "task": "FIBL",
+   "bank_id": 90001,
+   "title": "Coastal Change",
+   "aliases": [],
+   "flags": [
+    "predicted"
+   ],
+   "content": {
+    "transcript": "Good morning everyone. Today we will look at how {{1}} change affects coastal {{2}}. Rising sea levels mean that many low-lying areas face more frequent {{3}}.",
+    "blanks": [
+     {
+      "id": 1,
+      "answer": "climate"
+     },
+     {
+      "id": 2,
+      "answer": "communities"
+     },
+     {
+      "id": 3,
+      "answer": "flooding"
+     }
+    ]
+   },
+   "answer": {},
+   "notes": null,
+   "explanation": null,
+   "content_hash": "d9a03be8be85",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 20,
+     "page": 0,
+     "flags": [
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "HCS-90001",
+   "task": "HCS",
+   "bank_id": 90001,
+   "title": "Bird Migration",
+   "aliases": [],
+   "flags": [
+    "predicted"
+   ],
+   "content": {
+    "transcript": "Many birds travel thousands of kilometres each year. Scientists believe they use the position of the sun, the stars and even the Earth's magnetic field to find their way.",
+    "question": "Which summary best matches the recording?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Birds navigate long distances using several natural signals, including the sun, stars and magnetic field."
+     },
+     {
+      "key": "B",
+      "text": "Birds only migrate short distances to find food."
+     },
+     {
+      "key": "C",
+      "text": "Scientists have proved that birds rely only on the stars."
+     }
+    ]
+   },
+   "answer": {
+    "keys": [
+     "A"
+    ]
+   },
+   "notes": null,
+   "explanation": null,
+   "content_hash": "e82650df3678",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 21,
+     "page": 0,
+     "flags": [
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "LMCS-90001",
+   "task": "LMCS",
+   "bank_id": 90001,
+   "title": "Museum Tour",
+   "aliases": [],
+   "flags": [
+    "predicted"
+   ],
+   "content": {
+    "transcript": "Please remember that photography is allowed in the main hall, but not in the special exhibition upstairs, where some of the paintings are on loan from other museums.",
+    "question": "Why is photography not allowed upstairs?",
+    "options": [
+     {
+      "key": "A",
+      "text": "The lighting is too dark."
+     },
+     {
+      "key": "B",
+      "text": "Some paintings belong to other museums."
+     },
+     {
+      "key": "C",
+      "text": "The hall is being repaired."
+     }
+    ]
+   },
+   "answer": {
+    "keys": [
+     "B"
+    ]
+   },
+   "notes": null,
+   "explanation": null,
+   "content_hash": "2ce5bfb8bfcf",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 22,
+     "page": 0,
+     "flags": [
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "SMW-90001",
+   "task": "SMW",
+   "bank_id": 90001,
+   "title": "Failed Experiment",
+   "aliases": [],
+   "flags": [
+    "predicted"
+   ],
+   "content": {
+    "transcript": "The samples were stored at the wrong temperature for two days, and that is why the experiment had to be",
+    "question": null,
+    "options": [
+     {
+      "key": "A",
+      "text": "repeated"
+     },
+     {
+      "key": "B",
+      "text": "published"
+     },
+     {
+      "key": "C",
+      "text": "celebrated"
+     }
+    ]
+   },
+   "answer": {
+    "keys": [
+     "A"
+    ]
+   },
+   "notes": null,
+   "explanation": null,
+   "content_hash": "1975942a6ae9",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 23,
+     "page": 0,
+     "flags": [
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "HIW-90001",
+   "task": "HIW",
+   "bank_id": 90001,
+   "title": "Local Museum",
+   "aliases": [],
+   "flags": [
+    "predicted"
+   ],
+   "content": {
+    "transcript": "The museum receives over a million [[1]] every year. Most of them come to see the ancient [[2]] collection, which was donated by a local family.",
+    "wrong_words": [
+     {
+      "id": 1,
+      "shown": "customers",
+      "correct": "visitors"
+     },
+     {
+      "id": 2,
+      "shown": "coin",
+      "correct": "pottery"
+     }
+    ]
+   },
+   "answer": {},
+   "notes": null,
+   "explanation": null,
+   "content_hash": "fa1fcb04eaad",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 24,
+     "page": 0,
+     "flags": [
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "WFD-90001",
+   "task": "WFD",
+   "bank_id": 90001,
+   "title": null,
+   "aliases": [],
+   "flags": [
+    "new_question",
+    "predicted"
+   ],
+   "content": {
+    "text": "Students must submit their assignments before the end of the week."
+   },
+   "answer": {
+    "text": "Students must submit their assignments before the end of the week."
+   },
+   "notes": null,
+   "explanation": null,
+   "content_hash": "6e0276018c7c",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 25,
+     "page": 0,
+     "flags": [
+      "new_question",
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  },
+  {
+   "uid": "WFD-90002",
+   "task": "WFD",
+   "bank_id": 90002,
+   "title": null,
+   "aliases": [],
+   "flags": [
+    "predicted"
+   ],
+   "content": {
+    "text": "The lecture has been moved to the main hall because of the students' feedback."
+   },
+   "answer": {
+    "text": "The lecture has been moved to the main hall because of the students' feedback."
+   },
+   "notes": null,
+   "explanation": null,
+   "content_hash": "721c802264da",
+   "seen_in": [
+    {
+     "source": "sample",
+     "number": 26,
+     "page": 0,
+     "flags": [
+      "predicted"
+     ]
+    }
+   ],
+   "first_seen": "sample",
+   "last_seen": "sample",
+   "history": [],
+   "in_latest": true
+  }
+ ],
+ "latest_source": "sample",
+ "updated_at": "2026-12-20T01:13:02"
+}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTE 練習室</title>
+<meta name="claude:search" content="A mobile-first PTE Academic practice app built from a monthly prediction question bank. You pick a reading or listening task such as Fill in the Blanks, Re-order Paragraphs, Highlight Incorrect Words or Write From Dictation, answer questions one by one, and get scored instantly with explanations. Progress, a wrong-answer book and favourites are kept on the device, with export and import for backup. Stone and black layout with a brick-red accent, like a study workbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#24211e);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#6b655e,#a49d94);--line:light-dark(#d4cfc8,#3a3530);--acc:#c8371e;--acc-ink:#fff;--ok:light-dark(#1d7347,#5cc48c);--ok-bg:light-dark(#dff1e6,#1d3527);--bad:light-dark(#b42e18,#ff8a6e);--bad-bg:light-dark(#fbe2dc,#3d211a);--sel:light-dark(#141210,#eeeae4);--sel-ink:light-dark(#fff,#171513)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{line-height:1.08;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.mute{color:var(--mute)}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.pri{background:var(--acc);color:var(--acc-ink)}
+.btn.sec{background:var(--panel);border:1.5px solid var(--line)}
+.btn[disabled]{opacity:.45;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{background:var(--ink);color:var(--bg);position:sticky;top:0;z-index:5}
+#top .wrap{display:flex;align-items:center;gap:10px;min-height:56px}
+#top h1{font-size:20px;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top .ico{min-width:44px;min-height:44px;font-size:22px;display:grid;place-items:center;color:inherit}
+#top .ico[hidden]{display:none}
+#top .count{font-size:14px;opacity:.75;white-space:nowrap}
+#star.on{color:#f3b23a}
+</style>
+<header id="top"><div class="wrap">
+  <button class="ico" id="back" hidden aria-label="返回">←</button>
+  <h1 id="ttl">PTE 練習室</h1>
+  <span class="count" id="cnt"></span>
+  <button class="ico" id="star" hidden aria-label="收藏">☆</button>
+</div></header>
+
+<style>
+#load{padding:48px 0;text-align:center}
+#load b{display:block;font-size:40px;line-height:1.05;font-weight:800;margin-bottom:10px}
+.hero{background:var(--acc);color:var(--acc-ink);padding:26px 0 22px}
+.hero h2{font-size:clamp(32px,9vw,46px);font-weight:800}
+.hero p{margin:8px 0 0;opacity:.9}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.kpi{background:rgba(0,0,0,.16);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:26px;line-height:1.1;font-weight:800}
+.kpi span{font-size:13px;opacity:.9}
+.quick{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.quick .btn{background:var(--bg);color:var(--ink);flex:1}
+.filters{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0 4px}
+.chipf{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--panel);font-size:15px}
+.chipf[aria-pressed=true]{background:var(--sel);color:var(--sel-ink);border-color:var(--sel)}
+.sec-h{font-size:22px;font-weight:800;margin:22px 0 10px;display:flex;align-items:baseline;gap:10px}
+.sec-h small{font-size:14px;font-weight:500;color:var(--mute)}
+.tasks{display:grid;gap:8px}
+.task{background:var(--panel);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;text-align:left;width:100%;border:1.5px solid transparent}
+.task:hover:not([disabled]){border-color:var(--line)}
+.task b{font-size:17px}
+.task .en{font-size:13px;color:var(--mute)}
+.task .num{grid-row:span 2;align-self:center;text-align:right;font-size:13px;color:var(--mute);line-height:1.3}
+.task .num strong{display:block;font-size:20px;color:var(--ink)}
+.task .bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}
+.task .bar i{display:block;height:100%;background:var(--ok)}
+.task[disabled]{opacity:.55;cursor:default}
+.task .soon{font-size:12px;font-weight:700;color:var(--acc)}
+.backup{background:var(--panel);border-radius:12px;padding:16px;margin:26px 0 40px}
+.backup h3{font-size:18px;margin-bottom:6px}
+.backup .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.backup textarea{width:100%;height:120px;margin-top:10px;font-size:13px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);padding:8px}
+.foot{font-size:13px;color:var(--mute);padding-bottom:40px}
+</style>
+<main id="app"><div class="wrap" id="load"><b>載入題庫中</b><span class="mute" id="loadp">0 MB</span></div></main>
+
+<style>
+.lhead{padding:14px 0 6px;display:grid;gap:10px}
+.search{width:100%;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);padding:0 14px;font-size:16px}
+.lbtns{display:flex;gap:10px}.lbtns .btn{flex:1}
+.rows{display:grid;gap:6px;padding:8px 0 40px}
+.qrow{background:var(--panel);border-radius:10px;padding:10px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;width:100%;min-height:52px}
+.qrow .id{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;min-width:3.2em}
+.qrow .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.bad{background:var(--bad-bg);color:var(--bad)}.pill.new{background:var(--acc);color:#fff}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+</style>
+
+<style>
+.prac{padding-top:14px;padding-bottom:120px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mute);margin-bottom:10px}
+.qtitle{font-size:24px;font-weight:800;margin:0 0 12px}
+.card{background:var(--panel);border-radius:12px;padding:16px}
+.passage{font-size:17px;line-height:1.9}
+.passage select,.passage input.ti{font-size:16px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);min-height:36px;padding:0 6px;max-width:100%}
+.passage input.ti{width:8.5em}
+.slot{display:inline-block;min-width:6.5em;min-height:34px;border-bottom:2px solid var(--ink);padding:0 6px;margin:0 2px;font-weight:700;text-align:center;vertical-align:baseline;border-radius:6px 6px 0 0}
+.slot.cur{background:var(--bad-bg);border-color:var(--acc)}
+.slot:empty::after{content:"＿";color:var(--mute)}
+.bank{position:sticky;bottom:0;background:var(--bg);padding:12px 0;display:flex;flex-wrap:wrap;gap:8px;border-top:1.5px solid var(--line);margin-top:12px}
+.wchip{min-height:42px;padding:0 14px;border-radius:99px;background:var(--panel);border:1.5px solid var(--line);font-weight:500}
+.wchip.used{opacity:.3;text-decoration:line-through}
+.ok-m{background:var(--ok-bg)!important;color:var(--ok)!important;border-color:var(--ok)!important}
+.bad-m{background:var(--bad-bg)!important;color:var(--bad)!important;border-color:var(--bad)!important}
+.fix{color:var(--ok);font-weight:700;font-size:15px;margin:0 4px}
+.w{border-radius:5px;padding:2px 1px;cursor:pointer}
+.w.on{background:var(--sel);color:var(--sel-ink)}
+.w.hit{background:var(--ok-bg);color:var(--ok);font-weight:700}
+.w.miss{outline:2px dashed var(--bad);outline-offset:1px}
+.w.false{background:var(--bad-bg);color:var(--bad);text-decoration:line-through}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;text-align:left;width:100%;padding:12px 14px;border-radius:10px;background:var(--panel);border:1.5px solid var(--line);min-height:48px}
+.opt .k{font-weight:800;width:1.6em;height:1.6em;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-size:14px}
+.opt[aria-pressed=true]{border-color:var(--sel);box-shadow:inset 0 0 0 1px var(--sel)}
+.opt[aria-pressed=true] .k{background:var(--sel);color:var(--sel-ink);border-color:var(--sel)}
+.ro{display:grid;gap:8px}
+.roi{background:var(--panel);border-radius:10px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;border:1.5px solid var(--line)}
+.roi .lt{font-weight:800;color:var(--acc);margin-right:6px}
+.roi .mv{display:grid;gap:6px}
+.roi .mv button{width:44px;height:40px;border-radius:8px;background:var(--bg);font-size:18px}
+.roi .mv button[disabled]{opacity:.25}
+.play{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.play .btn{min-width:120px}
+.play select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);padding:0 10px}
+textarea.dict{width:100%;min-height:110px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);padding:12px;font-size:17px;line-height:1.5}
+.result{margin-top:14px;border-radius:12px;padding:14px 16px;font-weight:700;font-size:18px}
+.result.ok{background:var(--ok-bg);color:var(--ok)}.result.bad{background:var(--bad-bg);color:var(--bad)}
+details.more{margin-top:12px;background:var(--panel);border-radius:12px;padding:12px 16px}
+details.more summary{cursor:pointer;font-weight:700;min-height:28px}
+details.more .body{white-space:pre-wrap;font-size:15px;margin-top:8px}
+.notes{border-left:4px solid var(--acc);padding:4px 0 4px 12px}
+.act{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1.5px solid var(--line);z-index:4;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.act .wrap{display:flex;gap:10px}.act .btn{flex:1}
+</style>
+
+<script src="app.js"></script>
+</body>
+</html>
