@@ -39,15 +39,28 @@
 | `pte.v1.settings` | localStorage | pte | 篩選條件、語速 |
 | `pte.v1.device` | localStorage | pte | 裝置 id（將來同步時用） |
 | `pte` | IndexedDB | pte | 匯入的題庫 |
-| `vocab.state`、`vocab.prefs`、`vocab.imported` | localStorage | vocab | 見 `vocab/HANDOFF.md` |
-| `study.speech` | localStorage | shared | 計劃中：兩個模組共用的口音、語音、語速設定 |
+| `vocab.state`、`vocab.imported` | localStorage | vocab | 學習紀錄、匯入的字，見 `vocab/HANDOFF.md` 第 6 點 |
+| `vocab.prefs` | localStorage | vocab | **已停用**：首次讀取時自動搬到 `study.speech`，之後不再寫入 |
+| `study.speech` | localStorage | shared | 兩個模組共用的口音、語音、語速設定 `{ acc, voice, rate }`，經 `shared/speech.js` 的 `StudySpeech.prefs()` 和 `setPrefs()` 讀寫 |
+| `vocab-*` | Cache Storage | vocab | `vocab/sw.js` 的離線快取；只會清除 `vocab-` 開頭的快取 |
 
 ## 模組之間的約定
 
 - **題目 id**（PTE）：`題型代碼-題號`，例如 `WFD-1234`、`FIBL-283`。題號是每個題型各自編號的，必須連同代碼一起用。題型代碼見 `pteex/SCHEMA.md`。
 - **來源標籤**（vocab）：`考試-部分-題型`，例如 `PTE-Listening-WFD`。PTE 題型代碼和來源標籤的對照表由生字卡方決定，並寫在這裡：
 
-  _（待生字卡方填寫：`PTE-Reading-FIB` 要不要分成 FIBRW 和 FIBR）_
+  | PTE 題型代碼 | 來源標籤 |
+  |---|---|
+  | RA, RS, DI, RL, ASQ, RTS, SGD | `PTE-Speaking-<代碼>` |
+  | SWT, WE | `PTE-Writing-SWT`、`PTE-Writing-Essay` |
+  | FIBRW, FIBR | `PTE-Reading-FIBRW`、`PTE-Reading-FIBR`（**分開標示**，不用 `PTE-Reading-FIB`；兩種一起看就選上層的 `PTE-Reading`） |
+  | RO, RMCM, RMCS | `PTE-Reading-<代碼>` |
+  | FIBL | `PTE-Listening-FIB`（沿用既有寫法） |
+  | SST, LMCM, LMCS, HCS, SMW, HIW, WFD | `PTE-Listening-<代碼>` |
+
+  其他標籤：`PTE-Basic`（PTE 必讀生字）、`PTE`、`IELTS`、`C2` 等。匯入時會自動統一大小寫和空格，詳見 `vocab/HANDOFF.md` 第 4 點。
 
 - **生字只存在 vocab**：PTE app 不複製生字，要用時讀取 vocab 的資料。
-- **跳轉**（計劃中）：`vocab/#word-<鍵值>` 直接打開某個字。
+- **跳轉**：`vocab/#word-<encodeURIComponent(鍵值)>` 直接打開某個字，鍵值是 `word.trim().toLowerCase()`，例如 `vocab/#word-record`。
+- **題目連結**：單字可以有 `questions: ["WFD-1234"]` 欄位，生字卡詳情頁會顯示。
+- **共用朗讀**：`shared/speech.js`（`StudySpeech`），介面見檔案開頭的註解，或 `vocab/HANDOFF.md` 第 7 點。

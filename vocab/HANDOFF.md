@@ -1,6 +1,6 @@
 # 生字卡（vocab/）：技術說明
 
-> 這份文件說明 Study 專案中 `vocab/` 生字卡的資料格式、儲存鍵和對外介面。PTE app（`pte/`）和其他協作者請以本文件為準。整合的分工見 PTE 方的〈給生字卡 AI〉文件。
+> 這份文件說明 Study 專案中 `vocab/` 生字卡的資料格式、儲存鍵和對外介面。PTE app（`pteex/`）和其他協作者請以本文件為準。整合的分工見 PTE 方的〈給生字卡 AI〉文件。
 
 ---
 
@@ -29,6 +29,7 @@
 | `vocab/sw.js` | Service worker，範圍是 `vocab/`。採 network-first 策略，並且**只會處理名稱以 `vocab-` 開頭的快取**，不會清除 PTE 的快取 |
 | `shared/speech.js` | 共用朗讀模組 `StudySpeech`，見第 7 點 |
 
+- **不讓搜尋引擎收錄**：`index.html` 的 `<head>` 有 `<meta name="robots" content="noindex, nofollow">`（README 原則第 5 點）。
 - **Claude 預覽版**：沙盒環境，不能用麥克風，也不能連外。如果載入 `../shared/speech.js` 失敗，app 會改為載入 `shared/speech.js`，只是為了讓預覽版能運作，與 GitHub Pages 無關。
 
 ## 3. 單字資料格式（words.json）
@@ -192,7 +193,7 @@ StudySpeech.supported               // boolean
 
 ## 10. 與 PTE app 的分工（已確定）
 
-- 同一個 repo，以資料夾分開：`vocab/`、`pte/`、`shared/`。
+- 同一個 repo，以資料夾分開：`vocab/`、`pteex/`、`shared/`。
 - **生字卡是唯一的單字資料來源**。PTE app 讀取生字卡的資料，篩選 `sources` 以 `PTE` 開頭的字。
 - PTE app 用的 localStorage 鍵是 `pte.v1.*`，IndexedDB 資料庫是 `pte`。
 - 暫時不做同步，用匯出和匯入來備份。

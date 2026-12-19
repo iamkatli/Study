@@ -1,6 +1,6 @@
 /*
  * shared/speech.js — StudySpeech
- * Shared text-to-speech for the Study apps (vocab/, pte/).
+ * Shared text-to-speech for the Study apps (vocab/, pteex/).
  * Uses the browser's built-in speechSynthesis (free, runs on the phone).
  *
  * Usage:  <script src="../shared/speech.js"></script>
