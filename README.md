@@ -64,3 +64,4 @@
 - **跳轉**：`vocab/#word-<encodeURIComponent(鍵值)>` 直接打開某個字，鍵值是 `word.trim().toLowerCase()`，例如 `vocab/#word-record`。
 - **題目連結**：單字可以有 `questions: ["WFD-1234"]` 欄位，生字卡詳情頁會顯示。
 - **共用朗讀**：`shared/speech.js`（`StudySpeech`），介面見檔案開頭的註解，或 `vocab/HANDOFF.md` 第 7 點。
+- **共用錄音**：`shared/recorder.js`（`StudyRecorder`），用瀏覽器內建的 MediaRecorder，錄音只存在記憶體，不上傳、不寫入儲存空間。支援最長時間、靜音自動停止、音量條。介面見檔案開頭的註解，或 `vocab/HANDOFF.md` 第 7 點。

@@ -2,8 +2,8 @@
 // The whole Study site shares one origin, so caches are shared too:
 // only ever touch caches whose name starts with "vocab-".
 const PREFIX = 'vocab-';
-const C = PREFIX + 'v2';
-const SHELL = ['./', 'index.html', 'words.json', 'manifest.json', 'icon-192.png', 'icon-512.png', '../shared/speech.js'];
+const C = PREFIX + 'v3';
+const SHELL = ['./', 'index.html', 'words.json', 'manifest.json', 'icon-192.png', 'icon-512.png', '../shared/speech.js', '../shared/recorder.js'];
 
 self.addEventListener('install', e => {
   // add files one by one so a single missing file does not break installation

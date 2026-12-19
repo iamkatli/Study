@@ -28,9 +28,10 @@
 | `vocab/manifest.json`、圖示 | 加到主畫面，`start_url` 為 `./` |
 | `vocab/sw.js` | Service worker，範圍是 `vocab/`。採 network-first 策略，並且**只會處理名稱以 `vocab-` 開頭的快取**，不會清除 PTE 的快取 |
 | `shared/speech.js` | 共用朗讀模組 `StudySpeech`，見第 7 點 |
+| `shared/recorder.js` | 共用錄音模組 `StudyRecorder`，見第 7 點 |
 
 - **不讓搜尋引擎收錄**：`index.html` 的 `<head>` 有 `<meta name="robots" content="noindex, nofollow">`（README 原則第 5 點）。
-- **Claude 預覽版**：沙盒環境，不能用麥克風，也不能連外。如果載入 `../shared/speech.js` 失敗，app 會改為載入 `shared/speech.js`，只是為了讓預覽版能運作，與 GitHub Pages 無關。
+- **Claude 預覽版**：沙盒環境，不能用麥克風，也不能連外。如果載入 `../shared/speech.js` 或 `../shared/recorder.js` 失敗，app 會改為載入 `shared/` 底下的同名檔案，只是為了讓預覽版能運作，與 GitHub Pages 無關。
 
 ## 3. 單字資料格式（words.json）
 
@@ -152,7 +153,7 @@ JSON 陣列，每一項是一個單字、片語或句子。
 ## 7. 已完成的功能與對外介面
 
 1. **瀏覽**：搜尋英文、中文和標籤；多組篩選（來源樹、難度、主題、我的標籤）。
-2. **單字詳情**：英式和美式 🔊、慢速、例句朗讀、發音提示、拼寫陷阱；錄音對照（MediaRecorder 最多 5 秒，只能播放比較，沒有自動分析）；我的標籤；修改來源和難度；連到 Cambridge 讀音拆分和 Cambridge 字典。
+2. **單字詳情**：英式和美式 🔊、慢速、例句朗讀、發音提示、拼寫陷阱；錄音對照（用 `shared/recorder.js`；單字、片語最長 5 秒，句子最長 15 秒，講完停頓 1.5 秒自動停止，有音量條；錄完自動播放一次，可以和標準讀音輪流聽，沒有自動分析；錄不到聲音時會提示）；我的標籤；修改來源和難度；連到 Cambridge 讀音拆分和 Cambridge 字典。
 3. **字卡**：「看字」和「只聽」模式，可隨機排序，有「不熟」和「已會」按鈕。
 4. **聽寫**：逐個字母比對（LCS），用紅色標出錯誤。
 5. **設定**：口音、語音、語速；匯入 JSON；備份；刪除匯入資料；重設。
@@ -179,6 +180,35 @@ StudySpeech.supported               // boolean
 - 呼叫新的 `speak()` 會先停止目前的朗讀，舊的 Promise 會以 `false` 結束。
 - 指定的 `voice` 必須和 `accent` 相符才會使用，否則自動選擇該口音的最佳語音（優先選名稱含 enhanced、premium、natural 或 neural 的語音）。
 
+### `shared/recorder.js`（StudyRecorder）
+
+```js
+// <script src="../shared/recorder.js"></script>
+StudyRecorder.start({
+  maxMs,        // 最長錄音時間，預設 40000（PTE：RA 40 秒、RS 15 秒…）
+  silenceMs,    // 聽到聲音後，靜音多久就自動停止；0 = 不用（預設）
+  noSpeechMs,   // 一開始多久都沒有聲音就停止；0 = 不用（預設）
+  threshold,    // 判斷「有聲音」的音量 0–1，預設 0.06
+  keepMic,      // true = 錄完不關麥克風，方便連續錄；用完呼叫 release()
+  onStart, onLevel(0..1), onTick(已錄毫秒)
+})  // Promise<{ blob, url, mime, durationMs, reason, heardSpeech }>
+    // reason："stop" | "max" | "silence" | "nospeech" | "cancel"
+StudyRecorder.stop()            // 現在停止（reason "stop"）
+StudyRecorder.cancel()          // 現在停止（reason "cancel"，例如關閉頁面時）
+StudyRecorder.isRecording()
+StudyRecorder.play(rec 或 url)   // Promise<boolean>：播完為 true
+StudyRecorder.stopPlayback()
+StudyRecorder.discard(rec)      // 釋放 object URL
+StudyRecorder.release()         // 關閉麥克風（只在 keepMic 時需要）
+StudyRecorder.supported
+```
+
+- `start()` 失敗時會 reject，`error.code` 是 `unsupported`、`denied`（不准用麥克風）、`nomic`、`busy`（已在錄音）或 `failed`。
+- 要在點擊事件裡直接呼叫 `start()`（iOS 要求麥克風和音量偵測由使用者操作觸發）。
+- iPhone Safari 錄成 `audio/mp4`，Android Chrome 錄成 `audio/webm` 或 `audio/mp4`；在同一個瀏覽器裡都可以播放。
+- 錄音只存在記憶體，不寫入 localStorage 或 IndexedDB，關閉頁面就會消失。將來如果要保存錄音，再另行決定資料庫名稱並更新 README 的表格。
+- 不支援 Web Audio 時仍然可以錄音，只是沒有音量條和自動停止。
+
 ## 8. 已知限制
 
 - 手機內建語音的音質會因手機型號而不同。同字不同音的字（heteronym）只能讀出一種讀音。
@@ -187,9 +217,8 @@ StudySpeech.supported               // boolean
 
 ## 9. 下一階段計劃（尚未實作）
 
-1. `shared/recorder.js`：把 MediaRecorder 錄音和回放抽出來共用，PTE 第三階段會用到。
-2. **高音質語音**：在手機瀏覽器內運行開源 TTS 模型，並保留內建語音作為後備。
-3. **發音糾錯實驗**：在 `pron-experiment` 分支進行（例如在瀏覽器內運行 wav2vec2 phoneme 模型）。確定可行後再放進 `shared/`。
+1. **高音質語音**：在手機瀏覽器內運行開源 TTS 模型，並保留內建語音作為後備。
+2. **發音糾錯實驗**：在 `pron-experiment` 分支進行（例如在瀏覽器內運行 wav2vec2 phoneme 模型）。確定可行後再放進 `shared/`。
 
 ## 10. 與 PTE app 的分工（已確定）
 

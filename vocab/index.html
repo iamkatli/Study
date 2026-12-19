@@ -225,6 +225,8 @@ main{max-width:760px;margin:0 auto;padding:14px 16px 90px}
 .mine{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .rec{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
 .rec .btns button{flex:1}
+.rec .lvl{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:8px 0 2px}
+.rec .lvl i{display:block;height:100%;width:0;background:var(--ok);transition:width .05s linear}
 .links{display:grid;gap:8px;margin-top:14px}
 a.cam{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--pink);font-weight:600;text-decoration:none}
 .edit{margin-top:14px;font-size:14px}
@@ -236,6 +238,7 @@ a.cam{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px 
 <div class="toast hide" id="toast"></div>
 
 <script src="../shared/speech.js"></script>
+<script src="../shared/recorder.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -356,7 +359,8 @@ function say(text,slow,accent){
 }
 
 /* ---------- word sheet ---------- */
-let rec=null, recUrl=null;
+let myRec=null;
+const RC=()=>window.StudyRecorder||null;
 function openWord(w,fromHash){
   if(!w)return;
   if(!fromHash&&location.hash!==wordHash(w)){try{history.pushState(null,'',wordHash(w));pushedHash=true}catch(e){}}
@@ -380,7 +384,7 @@ function openWord(w,fromHash){
   }
   if(w.pron_tip)h+=`<div class="tip pr"><b>發音提示</b>${esc(w.pron_tip)}</div>`;
   if(w.spelling_trap)h+=`<div class="tip sp"><b>拼寫陷阱</b>${esc(w.spelling_trap)}</div>`;
-  h+=`<div class="rec"><b>錄音對照</b><p class="def" id="recMsg">先聽標準讀音，再錄自己的讀音比較。</p><div class="btns"><button class="btn ghost" data-say="${esc(w.word)}">🔊 標準</button><button class="btn" id="recBtn">🎤 錄音</button><button class="btn ghost hide" id="recPlay">▶ 我的錄音</button></div></div>`;
+  h+=`<div class="rec"><b>錄音對照</b><p class="def" id="recMsg">先聽標準讀音，再錄自己的讀音比較。</p><div class="lvl hide" id="recLvl"><i></i></div><div class="btns"><button class="btn ghost" data-say="${esc(w.word)}">🔊 標準</button><button class="btn" id="recBtn">🎤 錄音</button><button class="btn ghost hide" id="recPlay">▶ 我的錄音</button></div></div>`;
   h+=`<div class="mine">${MINE.map(t=>`<button class="chip" data-mine="${t}" aria-pressed="${hasMine(w,t)}">${t}</button>`).join('')}</div>`;
   h+=`<div class="meta">${w.sources.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${w.cefr?`<span class="tag">約 ${esc(w.cefr)}</span>`:''}${(w.topics||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`;
   if(w.questions&&w.questions.length)h+=`<div class="meta"><span class="tag" style="border:0;background:none;padding-left:0">出現在題目：</span>${w.questions.map(q=>`<span class="tag">${esc(q)}</span>`).join('')}</div>`;
@@ -396,13 +400,13 @@ function openWord(w,fromHash){
     if(m){toggleMine(w,m.dataset.mine);$$('[data-mine]').forEach(x=>x.setAttribute('aria-pressed',hasMine(w,x.dataset.mine)));buildFilters();render()}
   };
   $('#eSave').onclick=()=>{const s=st(w);s.src=$('#eSrc').value.split(',').map(normTag).filter(Boolean);s.cefr=$('#eCefr').value.trim().toUpperCase()||undefined;save();rebuild();closeSheet();toast('已儲存')};
-  $('#recBtn').onclick=()=>toggleRec();
-  $('#recPlay').onclick=()=>{if(recUrl)new Audio(recUrl).play().catch(()=>{})};
+  $('#recBtn').onclick=()=>toggleRec(w);
+  $('#recPlay').onclick=()=>{if(myRec&&RC())RC().play(myRec)};
 }
 let pushedHash=false;
 const wordHash=w=>'#word-'+encodeURIComponent(key(w));
 function closeSheet(fromHash){
-  $('#sheet').classList.add('hide');if(rec&&rec.state==='recording')rec.stop();
+  $('#sheet').classList.add('hide');if(RC()){if(RC().isRecording())RC().cancel();RC().stopPlayback()}
   if(fromHash)return;
   if(location.hash.startsWith('#word-')){
     if(pushedHash){pushedHash=false;history.back()}
@@ -420,17 +424,24 @@ function routeHash(){
 window.addEventListener('hashchange',routeHash);
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').classList.contains('hide'))closeSheet()});
-async function toggleRec(){
-  const btn=$('#recBtn'),msg=$('#recMsg');
-  if(rec&&rec.state==='recording'){rec.stop();return}
-  try{
-    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-    const chunks=[];rec=new MediaRecorder(stream);
-    rec.ondataavailable=e=>chunks.push(e.data);
-    rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(recUrl)URL.revokeObjectURL(recUrl);recUrl=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));btn.textContent='🎤 重錄';$('#recPlay').classList.remove('hide');msg.textContent='按「標準」和「我的錄音」輪流聽，比較重音和尾音。';new Audio(recUrl).play().catch(()=>{})};
-    rec.start();btn.textContent='⏹ 停止';msg.textContent='錄音中… 讀完按停止（最長 5 秒）';
-    setTimeout(()=>{if(rec&&rec.state==='recording')rec.stop()},5000);
-  }catch(e){msg.textContent='無法使用麥克風。請在瀏覽器允許麥克風權限（在 Claude 預覽頁面內不能錄音，請用 GitHub Pages 版本）。'}
+function toggleRec(w){
+  const btn=$('#recBtn'),msg=$('#recMsg'),lvl=$('#recLvl'),r=RC();
+  const noMic='無法使用麥克風。請在瀏覽器允許麥克風權限（在 Claude 預覽頁面內不能錄音，請用 GitHub Pages 版本）。';
+  if(!r||!r.supported){msg.textContent=noMic;return}
+  if(r.isRecording()){r.stop();return}
+  r.stopPlayback();SP()&&SP().stop();
+  const maxS=w.type==='sentence'?15:5;
+  r.start({maxMs:maxS*1000,silenceMs:1500,
+    onStart:()=>{btn.textContent='⏹ 停止';msg.textContent=`錄音中… 讀完停頓一下會自動停止（最長 ${maxS} 秒）`;lvl.classList.remove('hide')},
+    onLevel:v=>{lvl.firstChild.style.width=Math.round(v*100)+'%'}
+  }).then(rec=>{
+    lvl.classList.add('hide');lvl.firstChild.style.width='0';
+    if(!$('#recBtn')||btn!==$('#recBtn')||rec.reason==='cancel'){r.discard(rec);return} // sheet closed or another word opened
+    if(myRec)r.discard(myRec);myRec=rec;
+    btn.textContent='🎤 重錄';$('#recPlay').classList.remove('hide');
+    msg.textContent=rec.heardSpeech?'按「標準」和「我的錄音」輪流聽，比較重音和尾音。':'好像錄不到聲音，請靠近麥克風再試。';
+    r.play(rec);
+  }).catch(e=>{lvl.classList.add('hide');msg.textContent=e&&e.code==='nomic'?'找不到麥克風。':noMic});
 }
 
 /* ---------- flashcards ---------- */
@@ -527,6 +538,7 @@ $('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.view)}
 /* ---------- start ---------- */
 fetch('words.json').then(r=>r.json()).then(d=>{base=Array.isArray(d)?d:[];rebuild();routeHash()}).catch(()=>{base=[];rebuild();$('#list').innerHTML='<p class="empty">讀取 words.json 失敗</p>'});
 function speechReady(){if(SP()){prefs=SP().prefs();SP().onVoices(loadVoices)}syncSettings();render()}
+if(!window.StudyRecorder){const sr=document.createElement('script');sr.src='shared/recorder.js';document.head.appendChild(sr)}
 if(SP())speechReady();else{const sc=document.createElement('script');sc.src='shared/speech.js';sc.onload=speechReady;sc.onerror=speechReady;document.head.appendChild(sc)}
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
