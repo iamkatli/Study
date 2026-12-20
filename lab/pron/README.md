@@ -62,3 +62,7 @@
 - 沒有判斷重音和語調。
 - 句子較長時的表現未測試（lapwing 最長 30 秒）。
 - lapwing 只限非商業用途；如果日後要商用，要換模型。
+
+## 管理已下載的模型
+
+測試頁的「管理已下載的模型」可以分別刪除 speako（Cache Storage `transformers-cache`）和 lapwing（`study-pron`）。只會刪除這兩個快取，不會影響生字卡的 localStorage 和 `vocab-*` 快取。

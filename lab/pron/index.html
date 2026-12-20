@@ -39,6 +39,7 @@ ul.hints{padding-left:18px;margin:8px 0 0}ul.hints li{margin:4px 0}
   <div class="row" style="margin-top:8px"><button class="btn pri" id="loadBtn">下載／載入模型</button></div>
   <div class="bar"><i id="loadBar"></i></div>
   <p class="mute" id="loadMsg">尚未載入。</p>
+  <details><summary class="mute">管理已下載的模型</summary><p class="mute" id="cacheInfo"></p><div class="row"><button class="btn" id="delSpeako">刪除 speako（355 MB）</button><button class="btn" id="delLapwing">刪除 lapwing（38 MB）</button></div></details>
 </div>
 
 <div class="card">
@@ -98,10 +99,24 @@ function curIpa(){const t=$('#ipaIn').value.trim();if(t)return t;const w=words[+
 
 $('#sayBtn').onclick=()=>{const w=$('#ipaIn').value.trim()?'':curWord();if(w&&window.StudySpeech)StudySpeech.speak(w,{accent:'en-US',rate:.9})};
 
+async function cacheInfo(){
+  const has=async n=>{try{return (await caches.has(n))&&(await (await caches.open(n)).keys()).length>0}catch(e){return false}};
+  const sp=await has('transformers-cache'),lw=await has('study-pron');
+  let est='';try{const e=await navigator.storage.estimate();est='，這個網站共用了約 '+Math.round(e.usage/1048576)+' MB'}catch(e){}
+  $('#cacheInfo').textContent='已下載：'+([sp&&'speako',lw&&'lapwing'].filter(Boolean).join('、')||'沒有')+est+'。只會刪除模型，不會影響生字卡的學習紀錄。';
+}
+async function delCache(name,label){
+  try{await caches.delete(name)}catch(e){}
+  $('#loadMsg').textContent='已刪除 '+label+'。重新整理頁面後生效。';cacheInfo();
+}
+$('#delSpeako').onclick=()=>delCache('transformers-cache','speako');
+$('#delLapwing').onclick=()=>delCache('study-pron','lapwing');
+cacheInfo();
+
 $('#loadBtn').onclick=()=>{
   $('#loadBtn').disabled=true;$('#loadMsg').textContent='準備中…';
   StudyPron.load({engine:$('#engSel').value,onProgress:(f,t)=>{$('#loadBar').style.width=Math.round(f*100)+'%';$('#loadMsg').textContent=t}})
-  .then(()=>{$('#loadBar').style.width='100%';$('#loadMsg').textContent='模型已載入，可以開始。';$('#recBtn').disabled=false;$('#recMsg').textContent='按「錄音」，讀完停一停會自動停止。'})
+  .then(()=>{cacheInfo();$('#loadBar').style.width='100%';$('#loadMsg').textContent='模型已載入，可以開始。';$('#recBtn').disabled=false;$('#recMsg').textContent='按「錄音」，讀完停一停會自動停止。'})
   .catch(e=>{$('#loadBtn').disabled=false;$('#loadMsg').textContent='載入失敗：'+(e&&e.message||e)});
 };
 
