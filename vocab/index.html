@@ -511,9 +511,24 @@ $('#sAcc').onchange=e=>{prefs.acc=e.target.value;prefs.voice='';savePrefs();load
 $('#sVoice').onchange=e=>{prefs.voice=e.target.value;savePrefs()};
 $('#sRate').oninput=e=>{prefs.rate=+e.target.value;$('#sRateV').textContent=prefs.rate+'x';savePrefs()};
 $('#sTest').onclick=()=>say('sustainable. Wildlife conservation requires international cooperation.');
+// Accepts one JSON array, or several batches pasted one after another ([...][...]),
+// with ``` fences and "本批共 X 項" lines anywhere in between.
+function parseBatches(txt){
+  const t=txt.replace(/```(json)?/g,'').replace(/^.*本批共.*$/gm,'').trim();
+  try{return [JSON.parse(t)]}catch(e){}
+  const out=[];let depth=0,inStr=false,esc=false,start=-1;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(inStr){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')inStr=false;continue}
+    if(c==='"'){inStr=true;continue}
+    if(c==='['||c==='{'){if(depth===0)start=i;depth++}
+    else if(c===']'||c==='}'){depth--;if(depth===0&&start>=0){out.push(JSON.parse(t.slice(start,i+1)));start=-1}}
+    else if(depth===0&&!/[\s,]/.test(c))throw new Error('第 '+(i+1)+' 個字元附近有多餘的文字');
+  }
+  if(depth!==0)throw new Error('括號沒有完整關閉，可能少了最後一批的結尾');
+  return out;
+}
 function importText(txt,name){
-  let arr;try{arr=JSON.parse(txt.trim().replace(/^```(json)?|```$/g,'').replace(/\n本批共.*$/s,''))}catch(e){return `${name}：不是有效的 JSON（${e.message}）`}
-  if(!Array.isArray(arr))arr=[arr];
+  let arr;try{arr=parseBatches(txt).flatMap(x=>Array.isArray(x)?x:[x])}catch(e){return `${name}：不是有效的 JSON（${e.message}）`}
   const ok=arr.filter(w=>w&&w.word);
   const before=new Set(words.map(key));
   const imp=LS.get('vocab.imported',[]);imp.push(...ok);LS.set('vocab.imported',imp);

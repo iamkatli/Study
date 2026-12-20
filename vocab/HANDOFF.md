@@ -24,7 +24,7 @@
 | 檔案 | 作用 |
 |---|---|
 | `vocab/index.html` | 整個 app（HTML、CSS、JS），沒有使用框架 |
-| `vocab/words.json` | 內建單字，只放單字，不放考試題目原文（見第 11 點） |
+| `vocab/words.json` | 內建單字（目前 500 個，list_no 1–500），只放單字，不放考試題目原文（見第 11 點） |
 | `vocab/manifest.json`、圖示 | 加到主畫面，`start_url` 為 `./` |
 | `vocab/sw.js` | Service worker，範圍是 `vocab/`。採 network-first 策略，並且**只會處理名稱以 `vocab-` 開頭的快取**，不會清除 PTE 的快取 |
 | `shared/speech.js` | 共用朗讀模組 `StudySpeech`，見第 7 點 |
@@ -131,7 +131,7 @@ JSON 陣列，每一項是一個單字、片語或句子。
 - **合併時機**：內建的 `words.json` 和使用者匯入的資料，在 app 執行時按鍵值合併。
   - `sources` 和 `topics`：取聯集
   - `senses`、`cefr`、`pron_tip`、`spelling_trap`、`zh`、`key_words`：保留第一個有值的版本
-- **匯入方式**：在設定頁上傳 JSON 檔，或直接貼上 JSON。程式會自動移除 ``` 程式碼標記，以及另一個 AI 輸出結尾的「本批共 X 項」。
+- **匯入方式**：在設定頁上傳 JSON 檔，或直接貼上 JSON。可以一次匯入多批：幾個 JSON 陣列一個接一個（`[...][...]`）也可以。程式會自動移除 ``` 程式碼標記和「本批共 X 項」這類行。格式有錯時會指出大約在第幾個字元，或者提示最後一批沒有完整結束。
 
 ## 6. 本機儲存
 
@@ -240,7 +240,7 @@ repo 和網站都是公開的。`words.json` **只放單字**，不放考試題�
 請把以下內容整理成 JSON 陣列，用於英語考試字卡 app。每項一個物件：
 
 共通欄位：
-- word：原文（單字、片語或整句）
+- word：原文（單字、片語或整句）。單字用小寫，專有名詞除外（例如 forth，不是 Forth）
 - type："word"、"phrase" 或 "sentence"
 - sources：填入【本批來源】列出的全部來源（陣列），不可自行增加或猜測
 - list_no：原資料的編號，沒有就填 null
