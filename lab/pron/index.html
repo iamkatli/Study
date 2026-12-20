@@ -25,6 +25,12 @@ select,input[type=text]{width:100%;padding:10px;border:1px solid var(--line);bor
 .ph b{font-size:20px}.ph small{font-size:12px;color:var(--mute)}
 .ph.ok{border-color:var(--ok)}.ph.minor{border-color:var(--warn)}.ph.sub,.ph.del{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}.ph.ins{border-style:dashed;border-color:var(--bad)}
 ul.hints{padding-left:18px;margin:8px 0 0}ul.hints li{margin:4px 0}
+.cmp{border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0}
+.cmp .two{display:flex;gap:8px}.cmp .two>div{flex:1;border-radius:10px;padding:8px;background:var(--bg)}
+.cmp .two>div.exp{border:1px solid var(--ok)}.cmp .two>div.got{border:1px solid var(--bad)}
+.cmp .sym{font-size:24px;font-weight:700}.cmp .how{font-size:14px;margin-top:4px}
+.cmp .say{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.cmp .say button{flex:1 1 40%;padding:8px 10px}
+.vs{font-size:13px;color:var(--mute);margin-top:8px}
 .hide{display:none}
 </style>
 </head>
@@ -47,7 +53,7 @@ ul.hints{padding-left:18px;margin:8px 0 0}ul.hints li{margin:4px 0}
   <div class="row" style="margin-top:8px"><select id="wordSel"></select></div>
   <div class="row" style="margin-top:8px"><input type="text" id="ipaIn" class="ipa" placeholder="或者自己輸入音標，例如 /θɪŋk/"></div>
   <p class="mute">模型辨識的是<b>美式</b>英語的 39 個音素，所以用美式音標比較。</p>
-  <div class="row"><button class="btn" id="sayBtn">🔊 標準讀音</button></div>
+  <div class="row"><button class="btn" id="sayBtn">🔊 標準讀音</button><button class="btn" id="slowBtn">🐢 慢讀</button></div>
 </div>
 
 <div class="card">
@@ -67,6 +73,7 @@ ul.hints{padding-left:18px;margin:8px 0 0}ul.hints li{margin:4px 0}
   <p class="mute" style="margin:6px 0 0">上排：應讀的音；下排：聽到的音（lapwing 另有第三排 GOP 分數，0 最好，越負越差）。綠色＝正確，黃色＝輕微（例如弱讀），紅色＝錯誤或漏讀，虛線＝多讀。</p>
   <p id="warn" class="hide" style="color:var(--bad);margin:8px 0 0"></p>
   <ul class="hints" id="hints"></ul>
+  <div id="cmps"></div>
   <p class="mute" id="raw"></p>
 </div>
 
@@ -75,6 +82,7 @@ ul.hints{padding-left:18px;margin:8px 0 0}ul.hints li{margin:4px 0}
 <script src="../../shared/speech.js"></script>
 <script src="../../shared/recorder.js"></script>
 <script src="../../shared/pron.js"></script>
+<script src="../../shared/phonemes.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -97,7 +105,24 @@ fetch('../../vocab/words.json').then(r=>r.json()).then(d=>{
 function curWord(){const w=words[+$('#wordSel').value];return w?w.word:''}
 function curIpa(){const t=$('#ipaIn').value.trim();if(t)return t;const w=words[+$('#wordSel').value];return w?(w.senses[0].ipa_us||w.senses[0].ipa_uk):''}
 
-$('#sayBtn').onclick=()=>{const w=$('#ipaIn').value.trim()?'':curWord();if(w&&window.StudySpeech)StudySpeech.speak(w,{accent:'en-US',rate:.9})};
+function say(text,rate){if(text&&window.StudySpeech)StudySpeech.speak(text,{accent:'en-US',rate:rate||.9})}
+$('#sayBtn').onclick=()=>say($('#ipaIn').value.trim()?'':curWord(),.9);
+$('#slowBtn').onclick=()=>say($('#ipaIn').value.trim()?'':curWord(),.5);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,+(b.dataset.rate||.8))});
+const P=window.StudyPhonemes, show=ph=>P?P.show(ph).slice(1,-1):ph;
+function sideHtml(ph,cls,label){const i=P&&P.info(ph);if(!i)return `<div class="${cls}"><b>${label}</b><div class="sym ipa">/${esc(ph)}/</div></div>`;
+  return `<div class="${cls}"><b>${label}</b><div class="sym ipa">${esc(i.show)}</div><div class="how">${esc(i.how)}</div></div>`}
+function cmpHtml(o){
+  if(o.op==='ins')return '';
+  const a=o.exp,b=o.op==='sub'?o.got:null,ia=P&&P.info(a);
+  let h=`<div class="cmp"><div class="two">${sideHtml(a,'exp','應讀')}${b?sideHtml(b,'got','你讀成'):''}</div>`;
+  const pr=b&&P?P.pairs(a,b):[];
+  if(pr.length){h+=`<div class="vs">只差一個音的字，輪流聽聽分別（左邊是 ${esc(show(a))}，右邊是 ${esc(show(b))}）：</div>`;
+    h+=pr.map(p=>`<div class="say"><button class="btn" data-say="${esc(p[0])}">🔊 ${esc(p[0])}</button><button class="btn" data-say="${esc(p[1])}">🔊 ${esc(p[1])}</button></div>`).join('')}
+  else{const ib=b&&P&&P.info(b);
+    if(ia)h+=`<div class="vs">有 ${esc(show(a))} 的字：</div><div class="say">${ia.words.map(w=>`<button class="btn" data-say="${esc(w)}">🔊 ${esc(w)}</button>`).join('')}</div>`;
+    if(ib)h+=`<div class="vs">有 ${esc(show(b))} 的字：</div><div class="say">${ib.words.map(w=>`<button class="btn" data-say="${esc(w)}">🔊 ${esc(w)}</button>`).join('')}</div>`}
+  return h+'</div>'}
 
 async function cacheInfo(){
   const has=async n=>{try{return (await caches.has(n))&&(await (await caches.open(n)).keys()).length>0}catch(e){return false}};
@@ -147,10 +172,11 @@ function analyze(blob){
     $('#score').textContent=res.score+' 分';
     $('#timing').textContent=res.engine+' · 分析用了 '+(res.ms/1000).toFixed(1)+' 秒';
     $('#warn').classList.toggle('hide',!res.wrongWord);$('#warn').textContent='聽起來不太像這個字，可能讀了另一個字，或錄音不清楚。';
-    $('#phones').innerHTML=res.ops.map(o=>`<span class="ph ${o.op}"><b>${esc(o.exp||'＋')}</b><small>${esc(o.got||'—')}</small>${o.gop!=null?`<small>${o.gop}</small>`:''}</span>`).join('');
+    $('#phones').innerHTML=res.ops.map(o=>`<span class="ph ${o.op}"><b>${esc(o.exp?show(o.exp):'＋')}</b><small>${esc(o.got?show(o.got):'—')}</small>${o.gop!=null?`<small>${o.gop}</small>`:''}</span>`).join('');
     const hs=res.ops.filter(o=>o.op==='sub'||o.op==='del'||o.op==='ins').map(o=>o.hint);
     $('#hints').innerHTML=hs.length?hs.map(h=>`<li>${esc(h)}</li>`).join(''):'<li>沒有發現明顯錯誤 👍</li>';
-    $('#raw').textContent='聽到：/'+res.heard.join(' ')+'/　應讀：/'+res.expected.join(' ')+'/'+(res.gate!=null?'　整體 '+res.gate:'');
+    $('#cmps').innerHTML=res.ops.filter(o=>o.op==='sub'||o.op==='del').map(cmpHtml).join('');
+    $('#raw').textContent='聽到：/'+res.heard.map(show).join(' ')+'/　應讀：/'+res.expected.map(show).join(' ')+'/'+(res.gate!=null?'　整體 '+res.gate:'');
   }).catch(e=>{$('#recMsg').textContent='分析失敗：'+(e&&e.message||e)});
 }
 </script>

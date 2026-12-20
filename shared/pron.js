@@ -122,15 +122,17 @@
   };
   var VOICELESS_FINAL = { 't': 1, 'd': 1, 'k': 1, 'g': 1, 'p': 1, 'b': 1, 's': 1, 'z': 1, 'v': 1, 'f': 1, 'l': 1 };
 
+  // Cambridge-style symbol for messages when shared/phonemes.js is loaded (ɹ -> r, ʤ -> dʒ, ɝ -> ɜː)
+  function disp(ph) { var P = global.StudyPhonemes; return P ? P.show(ph).slice(1, -1) : ph; }
   function hintFor(op, exp, got, isLast) {
-    if (op === 'sub') return HINTS[exp + '>' + got] || ('/' + exp + '/ 讀成了 /' + got + '/。');
+    if (op === 'sub') return HINTS[exp + '>' + got] || ('/' + disp(exp) + '/ 讀成了 /' + disp(got) + '/。');
     if (op === 'del') {
-      if (isLast && VOICELESS_FINAL[exp]) return '漏了字尾的 /' + exp + '/：粵語的字尾子音不會完整讀出，英文要輕輕讀出來。';
-      return '漏了 /' + exp + '/。';
+      if (isLast && VOICELESS_FINAL[exp]) return '漏了字尾的 /' + disp(exp) + '/：粵語的字尾子音不會完整讀出，英文要輕輕讀出來。';
+      return '漏了 /' + disp(exp) + '/。';
     }
     if (op === 'ins') {
       if (got === 'ə') return '多了一個 /ə/：子音之間或字尾不要加元音。';
-      return '多了 /' + got + '/。';
+      return '多了 /' + disp(got) + '/。';
     }
     return '';
   }

@@ -10,7 +10,7 @@
 |---|---|---|---|
 | `pteex/` | PTE 題目練習：按題型練習、自動計分、錯題本 | `pteex/README.md`、`pteex/SCHEMA.md` | PTE app 的 AI |
 | `vocab/` | 生字卡：音標、朗讀、字卡、聽寫、錄音對照 | `vocab/HANDOFF.md` | 生字卡的 AI |
-| `shared/` | 兩個模組共用的程式：朗讀（`speech.js`）、錄音（`recorder.js`）、發音糾錯（`pron.js`，**實驗中**） | 各檔案開頭的註解 | 生字卡的 AI 先建立，改動前先通知另一方 |
+| `shared/` | 兩個模組共用的程式：朗讀（`speech.js`）、錄音（`recorder.js`）、發音糾錯（`pron.js`，**實驗中**）、音標表（`phonemes.js`） | 各檔案開頭的註解 | 生字卡的 AI 先建立，改動前先通知另一方 |
 | `lab/` | 實驗頁面，不屬於任何 app，沒有連結到它們。`lab/pron/` 是發音糾錯測試頁 | `lab/pron/README.md` | 生字卡的 AI |
 
 網址：`https://iamkatli.github.io/Study/pteex/`、`https://iamkatli.github.io/Study/vocab/`
