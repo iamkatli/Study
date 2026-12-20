@@ -1,4 +1,4 @@
-/* PTE 練習室 — phase 1: reading & listening objective tasks.
+/* PTE 練習室 — phase 1: reading & listening objective tasks; phase 2: writing (SWT, WE, SST).
    Data: an imported bank.json (tools/merge.py) kept in IndexedDB 'pte'; otherwise sample/bank.json.
    Progress: append-only events behind Store (swap Store's internals later for sync). */
 {
@@ -6,14 +6,14 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const normW = w => String(w).toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z0-9'-]/g, '').replace(/^'+|'+$/g, '');
-const READY_MODES = new Set(['blanks_select', 'blanks_bank', 'blanks_type', 'order', 'choice_single', 'choice_multi', 'highlight', 'dictation']);
+const READY_MODES = new Set(['blanks_select', 'blanks_bank', 'blanks_type', 'order', 'choice_single', 'choice_multi', 'highlight', 'dictation', 'write']);
 const LISTENING = new Set(['FIBL', 'HIW', 'WFD', 'LMCM', 'LMCS', 'HCS', 'SMW', 'SST', 'RS', 'RL', 'ASQ']);
 const SECTION_ZH = { reading: '閱讀', listening: '聽力', speaking: '口語', writing: '寫作' };
 const SECTION_ORDER = ['reading', 'listening', 'speaking', 'writing'];
 
 /* ------------------------------------------------------------------ Store (progress) */
 const Store = (() => {
-  const K = 'pte.v1.events', DK = 'pte.v1.device', SK = 'pte.v1.settings';
+  const K = 'pte.v1.events', DK = 'pte.v1.device', SK = 'pte.v1.settings', DRK = 'pte.v1.drafts';
   let ok = true;
   const rd = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { ok = false; return null; } };
   const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { ok = false; } };
@@ -25,18 +25,27 @@ const Store = (() => {
     ev.id = dev + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
     ev.t = Date.now(); ev.dev = dev;
     events.push(ev); wr(K, events); cache = null;
+    return ev;
   }
   function state() {
     if (cache) return cache;
-    const last = {}, tries = {}, stars = {};
+    const last = {}, tries = {}, stars = {}, byUid = {};
     for (const e of events) {
-      if (e.type === 'attempt') { last[e.uid] = e; tries[e.uid] = (tries[e.uid] || 0) + 1; }
+      if (e.type === 'attempt') { last[e.uid] = e; tries[e.uid] = (tries[e.uid] || 0) + 1; (byUid[e.uid] ||= []).push(e); }
       else if (e.type === 'star') stars[e.uid] = !!e.on;
     }
-    return cache = { last, tries, stars };
+    return cache = { last, tries, stars, byUid };
   }
   return {
-    saveAttempt: (uid, task, score, max) => add({ type: 'attempt', uid, task, score, max }),
+    saveAttempt: (uid, task, score, max, extra) => add(Object.assign({}, extra, { type: 'attempt', uid, task, score, max })),
+    // unsent writing answers, one per question, so a reload or a slip of the finger loses nothing
+    draft: uid => (rd(DRK) || {})[uid] || '',
+    setDraft(uid, text) {
+      const d = rd(DRK) || {};
+      if (text.trim()) d[uid] = text; else delete d[uid];
+      const keys = Object.keys(d); if (keys.length > 30) delete d[keys[0]];
+      wr(DRK, d);
+    },
     setStar: (uid, on) => add({ type: 'star', uid, on }),
     state,
     settings: () => settings,
@@ -95,16 +104,24 @@ let META, Q = [], BY_UID = {}, TASK = {};   // filled by useBank()
 const S = { view: 'home', task: null, uids: [], idx: 0, filter: 'all', search: '' };
 
 /* ------------------------------------------------------------------ Bank: imported bank in IndexedDB, else the sample */
+// IndexedDB 'pte': v1 store 'kv' (the bank), v2 adds 'photos' (handwriting photos keyed by attempt event id)
+const idbOpen = () => new Promise((res, rej) => {
+  const r = indexedDB.open('pte', 2);
+  r.onupgradeneeded = () => { const db = r.result;
+    if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+    if (!db.objectStoreNames.contains('photos')) db.createObjectStore('photos'); };
+  r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+});
+const idbTx = async (st, mode, f) => { const db = await idbOpen(); return new Promise((res, rej) => {
+  const t = db.transaction(st, mode), req = f(t.objectStore(st));
+  t.oncomplete = () => res(req?.result); t.onerror = () => rej(t.error); }); };
+const Photos = {
+  put: (id, blob) => idbTx('photos', 'readwrite', s => s.put(blob, id)),
+  async get(id) { try { return await idbTx('photos', 'readonly', s => s.get(id)); } catch (e) { return null; } },
+};
 const Bank = (() => {
-  const DB = 'pte', ST = 'kv', KEY = 'bank';
-  const open = () => new Promise((res, rej) => {
-    const r = indexedDB.open(DB, 1);
-    r.onupgradeneeded = () => r.result.createObjectStore(ST);
-    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
-  });
-  const tx = async (mode, f) => { const db = await open(); return new Promise((res, rej) => {
-    const t = db.transaction(ST, mode), req = f(t.objectStore(ST));
-    t.oncomplete = () => res(req?.result); t.onerror = () => rej(t.error); }); };
+  const ST = 'kv', KEY = 'bank';
+  const tx = (mode, f) => idbTx(ST, mode, f);
   const KEEP = ['uid', 'task', 'bank_id', 'title', 'aliases', 'flags', 'content', 'answer', 'notes', 'explanation', 'in_latest', 'first_seen', 'last_seen'];
   // accept a bank.json made by tools/merge.py (schema v1); keep only what the app uses
   function normalize(b, origin) {
@@ -251,7 +268,7 @@ function renderHome() {
     <div class="row"><button class="btn sec" id="exp">匯出紀錄</button>
     <label class="btn sec">匯入紀錄<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
     <div id="bmsg" class="mute" style="margin-top:8px"></div></section>
-    <p class="foot">不完整的題目預設隱藏；聽力題用語音朗讀文字稿代替原音檔。</p></div>`;
+    <p class="foot">不完整的題目預設隱藏；聽力題用語音朗讀文字稿代替原音檔。手寫相片不包括在匯出紀錄裡。</p></div>`;
   $('#app').innerHTML = html;
   window.scrollTo(0, 0);
 }
@@ -341,11 +358,12 @@ function actions() {
 }
 function submit() {
   const { q, r } = CUR;
-  const { score, max } = r.check($('#qbody'));
+  const { score, max, extra, banner } = r.check($('#qbody'));
   CUR.done = true; Voice.stop();
-  Store.saveAttempt(q.uid, q.task, score, max);
+  const ev = Store.saveAttempt(q.uid, q.task, score, max, extra);
+  r.saved?.(ev);
   const full = score >= max;
-  let html = `<div class="result ${full ? 'ok' : 'bad'}">得分 ${score} / ${max}${full ? ' · 全對' : ''}</div>`;
+  let html = banner || `<div class="result ${full ? 'ok' : 'bad'}">得分 ${score} / ${max}${full ? ' · 全對' : ''}</div>`;
   if (r.reveal) html += r.reveal();
   if (q.notes) html += `<details class="more"><summary>要點</summary><div class="body">${esc(q.notes)}</div></details>`;
   if (q.explanation) html += `<details class="more"><summary>解析</summary><div class="body">${esc(q.explanation)}</div></details>`;
@@ -468,6 +486,7 @@ const RENDER = {
     };
   },
 
+  write(q) { return writeTask(q); },
   choice_single(q) { return choice(q, false); },
   choice_multi(q) { return choice(q, true); },
 
@@ -553,6 +572,118 @@ function choice(q, multi) {
       return { score: Math.max(0, s), max: keys.length };
     },
     reveal: () => listen && text ? `<details class="more"><summary>文字稿</summary><div class="body">${esc(text)}</div></details>` : '',
+  };
+}
+
+/* ------------------------------------------------------------------ writing (SWT, WE, SST)
+   Not machine-scored: a form check (word range, one sentence for SWT) is saved as score/max,
+   the text rides along in the attempt event, and an optional handwriting photo goes to IndexedDB 'photos'. */
+const WRITE_RULES = {
+  SWT: { min: 5, max: 75, secs: 600, oneSentence: true, hint: '用一句話總結，5–75 字，10 分鐘' },
+  SST: { min: 50, max: 70, secs: 600, hint: '總結聽到的內容，50–70 字，10 分鐘' },
+  WE: { min: 200, max: 300, secs: 1200, hint: '寫一篇 200–300 字的文章，20 分鐘' },
+};
+const countWords = s => (s.match(/\S+/g) || []).filter(w => /[A-Za-z0-9]/.test(w)).length;
+const countSentences = s => (s.trim().match(/[.!?]+(?=["'”’)]*(\s+["'“‘(]?[A-Z]|\s*$))/g) || []).length;
+// text copied from Live Text / Google Lens breaks at every line: rejoin lines, keep blank-line paragraphs
+const tidyPasted = s => s.replace(/\r\n?/g, '\n').replace(/([A-Za-z])-\n(?=[a-z])/g, '$1')
+  .split(/\n\s*\n/).map(p => p.replace(/\s*\n\s*/g, ' ').replace(/[ \t]{2,}/g, ' ').trim()).filter(Boolean).join('\n\n');
+async function shrinkPhoto(file) {   // ~1600px JPEG keeps a page readable at a few hundred KB
+  try {
+    const bmp = await createImageBitmap(file), k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    return await new Promise(res => c.toBlob(b => res(b || file), 'image/jpeg', 0.82));
+  } catch (e) { return file; }
+}
+const fmtTime = n => `${n < 0 ? '-' : ''}${Math.floor(Math.abs(n) / 60)}:${String(Math.abs(n) % 60).padStart(2, '0')}`;
+
+function writeTask(q) {
+  const R = WRITE_RULES[q.task] || { min: 1, max: 9999, secs: 1200, hint: '' };
+  const c = q.content || {}, listen = q.task === 'SST';
+  const prompt = c.passage || c.prompt || '';
+  const sample = q.answer?.sample || '';
+  const prev = (Store.state().byUid[q.uid] || []).filter(e => e.text != null).slice(-5).reverse();
+  let photo = null, sent = null, timer = null;
+  const urls = [];
+  const words = () => countWords($('#wtxt')?.value || '');
+  return {
+    audio: listen ? c.transcript : null,
+    html: `<p class="mute" style="margin:0 0 10px;font-size:14px">${esc(R.hint)}</p>
+      ${!listen && prompt ? `<div class="card passage" style="font-size:16px;line-height:1.7">${esc(prompt)}</div>` : ''}
+      <div class="wbar"><span id="tmr" class="tmr">${fmtTime(R.secs)}</span><span id="wc" class="wc">0 字</span></div>
+      <textarea class="dict wtxt" id="wtxt" placeholder="在這裡打字，或者貼上從手寫相片複製的文字" autocapitalize="sentences" spellcheck="false"></textarea>
+      <div class="wtools">
+        <button class="btn sec" id="wtidy" type="button">整理貼上的文字</button>
+        <label class="btn sec">${'📷'} 附上手寫相片<input type="file" id="wphoto" accept="image/*" hidden></label>
+      </div>
+      <div id="wpv"></div>
+      <details class="more"><summary>手寫怎樣轉成文字？</summary><div class="body">拍下手寫的答案，在相片裡長按文字（iPhone 的「原況文字」，Android 用 Google Lens），全選後複製，再貼到上面的格子，按「整理貼上的文字」合併斷行。辨識後請檢查一次有沒有認錯的字。</div></details>`,
+    mount(root) {
+      const ta = root.querySelector('#wtxt'), wc = root.querySelector('#wc'), tm = root.querySelector('#tmr');
+      ta.value = Store.draft(q.uid);
+      const upd = () => {
+        const n = words(); wc.textContent = `${n} 字`;
+        wc.className = 'wc ' + (n === 0 ? '' : n < R.min || n > R.max ? 'warn' : 'good');
+      };
+      ta.addEventListener('input', () => { upd(); Store.setDraft(q.uid, ta.value); });
+      upd();
+      const t0 = Date.now();
+      timer = setInterval(() => {
+        if (!document.body.contains(tm) || CUR?.done) return clearInterval(timer);
+        const left = R.secs - Math.floor((Date.now() - t0) / 1000);
+        tm.textContent = fmtTime(left); tm.classList.toggle('over', left < 0);
+      }, 1000);
+      this._t0 = t0;
+      root.addEventListener('click', e => {
+        if (e.target.closest('#wtidy')) { ta.value = tidyPasted(ta.value); upd(); Store.setDraft(q.uid, ta.value); }
+        if (e.target.closest('#wphotoDel')) { photo = null; root.querySelector('#wpv').innerHTML = ''; }
+      });
+      root.addEventListener('change', async e => {
+        if (e.target.id !== 'wphoto' || !e.target.files[0]) return;
+        photo = await shrinkPhoto(e.target.files[0]); e.target.value = '';
+        const u = URL.createObjectURL(photo); urls.push(u);
+        root.querySelector('#wpv').innerHTML = `<div class="wphoto"><img src="${u}" alt="手寫相片"><button class="btn sec" id="wphotoDel" type="button">移除相片</button></div>`;
+      });
+    },
+    check(root) {
+      clearInterval(timer);
+      const ta = root.querySelector('#wtxt'), text = ta.value.trim(); ta.disabled = true;
+      root.querySelector('.wtools').hidden = true; root.querySelector('#wphotoDel')?.remove();
+      const n = countWords(text), secs = Math.round((Date.now() - this._t0) / 1000);
+      const checks = [[n >= R.min && n <= R.max, `字數 ${n}（要求 ${R.min}–${R.max}）`]];
+      if (R.oneSentence) { const k = countSentences(text); checks.push([k === 1, k === 1 ? '只有一句' : `有 ${k} 句，應該只有一句`]); }
+      checks.push([secs <= R.secs, `用時 ${fmtTime(secs)}（限時 ${fmtTime(R.secs)}）`]);
+      const score = checks.filter(x => x[0]).length;
+      sent = text;
+      Store.setDraft(q.uid, '');
+      return {
+        score, max: checks.length,
+        extra: { text, words: n, secs, photo: !!photo },
+        banner: `<div class="result ${score === checks.length ? 'ok' : 'bad'}">格式檢查 ${score} / ${checks.length}</div>
+          <ul class="wchk">${checks.map(([ok, t]) => `<li class="${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'} ${esc(t)}</li>`).join('')}</ul>
+          <p class="mute" style="font-size:14px;margin:4px 0 0">內容和文法不會自動評分，請對照下面的範文自己檢查。</p>`,
+      };
+    },
+    saved(ev) {
+      if (photo) Photos.put(ev.id, photo).catch(() => { const m = $('#after'); if (m) m.insertAdjacentHTML('afterbegin', '<p class="mute">這個瀏覽器不能保存相片。</p>'); });
+    },
+    reveal() {
+      let h = '';
+      if (sample) h += `<details class="more" open><summary>範文</summary><div class="body">${esc(sample)}<div class="mute" style="margin-top:6px;font-size:13px">${countWords(sample)} 字</div></div></details>`;
+      if (listen && c.transcript) h += `<details class="more"><summary>文字稿</summary><div class="body">${esc(c.transcript)}</div></details>`;
+      if (prev.length) {
+        h += `<details class="more" id="wprev"><summary>之前的作答（${prev.length}）</summary><div class="body">${prev.map(e =>
+          `<div class="wold"><div class="mute" style="font-size:13px">${esc(new Date(e.t).toLocaleString())} · ${e.words ?? countWords(e.text)} 字</div>
+           <div>${esc(e.text) || '<span class="mute">（沒有文字）</span>'}</div>${e.photo ? `<div class="wph" data-pid="${esc(e.id)}"></div>` : ''}</div>`).join('')}</div></details>`;
+        setTimeout(() => document.querySelectorAll('.wph[data-pid]').forEach(async el => {
+          const b = await Photos.get(el.dataset.pid);
+          if (!b) { el.innerHTML = '<span class="mute" style="font-size:13px">（相片不在這部裝置上）</span>'; return; }
+          const u = URL.createObjectURL(b); urls.push(u); el.innerHTML = `<img src="${u}" alt="之前的手寫相片">`;
+        }), 0);
+      }
+      return h;
+    },
   };
 }
 

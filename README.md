@@ -39,7 +39,8 @@
 | `pte.v1.events` | localStorage | pte | 作答和收藏的事件紀錄（只新增，不覆蓋） |
 | `pte.v1.settings` | localStorage | pte | 篩選條件、語速 |
 | `pte.v1.device` | localStorage | pte | 裝置 id（將來同步時用） |
-| `pte` | IndexedDB | pte | 匯入的題庫 |
+| `pte.v1.drafts` | localStorage | pte | 寫作題未提交的草稿（每題一份，最多 30 份，提交後刪除） |
+| `pte` | IndexedDB | pte | 版本 2：`kv` 存匯入的題庫；`photos` 存寫作題的手寫相片（鍵是作答事件的 `id`） |
 | `vocab.state`、`vocab.imported` | localStorage | vocab | 學習紀錄、匯入的字，見 `vocab/HANDOFF.md` 第 6 點 |
 | `vocab.prefs` | localStorage | vocab | **已停用**：首次讀取時自動搬到 `study.speech`，之後不再寫入 |
 | `study.speech` | localStorage | shared | 兩個模組共用的口音、語音、語速設定 `{ acc, voice, rate }`，經 `shared/speech.js` 的 `StudySpeech.prefs()` 和 `setPrefs()` 讀寫 |
