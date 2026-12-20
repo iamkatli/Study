@@ -44,7 +44,9 @@
 | `vocab.prefs` | localStorage | vocab | **已停用**：首次讀取時自動搬到 `study.speech`，之後不再寫入 |
 | `study.speech` | localStorage | shared | 兩個模組共用的口音、語音、語速設定 `{ acc, voice, rate }`，經 `shared/speech.js` 的 `StudySpeech.prefs()` 和 `setPrefs()` 讀寫 |
 | `vocab-*` | Cache Storage | vocab | `vocab/sw.js` 的離線快取；只會清除 `vocab-` 開頭的快取 |
-| `transformers-cache` | Cache Storage | shared（實驗） | `shared/pron.js` 經 transformers.js 下載的發音模型（約 355 MB），由 transformers.js 自動管理 |
+| `study-pron` | Cache Storage | shared（實驗） | `shared/pron.js` 下載的 lapwing-small 發音模型（約 38 MB） |
+| `transformers-cache` | Cache Storage | shared（實驗） | `shared/pron.js` 經 transformers.js 下載的 speako 發音模型（約 355 MB），由 transformers.js 自動管理 |
+| `lab.pron.engine` | localStorage | lab | 發音測試頁選用的模型（`lapwing` 或 `speako`） |
 
 ## 模組之間的約定
 
