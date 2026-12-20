@@ -30,7 +30,7 @@
  *     expected: [...phones], heard: [...phones (greedy)],
  *     ops: [{ op: "ok"|"minor"|"sub"|"del"|"ins", exp, got, hint, gop?, peak? }],
  *     score: 0..100,   // share of expected phones said correctly ("minor" counts as correct)
- *     gate?, wrongWord?  // lapwing: per-frame CTC log-likelihood of the expected phones; below -0.374 = probably another word
+ *     gate?, wrongWord?  // lapwing: per-frame CTC log-likelihood of the expected phones; wrongWord when it is below -0.374, nothing was heard, or score < 40
  *     engine, ms
  *   }
  *
@@ -208,7 +208,8 @@
   }
   var GATE = -0.374;          // lapwing gate.json: per-frame CTC log-likelihood below this = probably a different word
   var GOP_OK = -1.0, GOP_BAD = -3.0;   // NOT calibrated (see lab/pron/README.md)
-  var PEAK_OK = 0.3, PEAK_MIN = 0.1;   // highest posterior of the expected phone within its frames
+  var PEAK_OK = 0.3, PEAK_MIN = 0.1;
+  var WRONG_SCORE = 40;               // score below this also counts as "probably another word"   // highest posterior of the expected phone within its frames
 
   var st = { engine: null, loading: null, lapwing: null, speako: null };
 
@@ -399,9 +400,10 @@
       ops.push({ op: op, exp: ph, got: op === 'del' ? null : (op === 'sub' ? got : ph), gop: Math.round(gop * 100) / 100, peak: Math.round(peak * 100) / 100,
                  hint: hintFor(op, ph, got, k === exp.length - 1) });
     });
-    var gate = fa.ll / lp.T;
-    return { expected: exp, heard: heard, ops: ops, score: Math.round(good / exp.length * 100),
-             gate: Math.round(gate * 1000) / 1000, wrongWord: gate < GATE || !heard.length };
+    var gate = fa.ll / lp.T, score = Math.round(good / exp.length * 100);
+    // gate is per frame, so silence around a short word can hide a wrong word: also use the score
+    return { expected: exp, heard: heard, ops: ops, score: score,
+             gate: Math.round(gate * 1000) / 1000, wrongWord: gate < GATE || !heard.length || score < WRONG_SCORE };
   }
 
   /* ---------- public ---------- */
