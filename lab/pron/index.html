@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>發音糾錯實驗</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f8fc,#06182b);--card:light-dark(#fff,#0f2e4d);--ink:light-dark(#0a2540,#eef6ff);--mute:light-dark(#53677d,#9fb6cc);--line:light-dark(#d9e4ee,#1d4266);--ok:#1f9d6b;--bad:#e0445c;--warn:#d99a00}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:640px;margin:auto;padding:16px}
+h1{font-size:20px;margin:4px 0 2px}.mute{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+button,select,input{font:inherit;color:inherit}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;cursor:pointer}
+.btn.pri{background:#0a2540;color:#fff;border-color:#0a2540}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 auto}
+select,input[type=text]{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:var(--ok)}
+.big{font-size:28px;font-weight:700}
+.ipa{font-family:"Charis SIL","Doulos SIL","Noto Sans",serif}
+.ph{display:inline-flex;flex-direction:column;align-items:center;margin:3px;padding:4px 7px;border-radius:8px;border:1px solid var(--line);min-width:34px}
+.ph b{font-size:20px}.ph small{font-size:12px;color:var(--mute)}
+.ph.ok{border-color:var(--ok)}.ph.minor{border-color:var(--warn)}.ph.sub,.ph.del{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}.ph.ins{border-style:dashed;border-color:var(--bad)}
+ul.hints{padding-left:18px;margin:8px 0 0}ul.hints li{margin:4px 0}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>🧪 發音糾錯實驗</h1>
+<p class="mute">在手機上辨識你讀出的音標，和字典音標比較。全部在手機運行，免費。第一次要下載約 355 MB 的模型（請用 Wi-Fi），之後會存在手機裡。</p>
+
+<div class="card">
+  <b>1. 載入模型</b>
+  <div class="row" style="margin-top:8px"><button class="btn pri" id="loadBtn">下載／載入模型</button></div>
+  <div class="bar"><i id="loadBar"></i></div>
+  <p class="mute" id="loadMsg">尚未載入。</p>
+</div>
+
+<div class="card">
+  <b>2. 選一個字</b>
+  <div class="row" style="margin-top:8px"><select id="wordSel"></select></div>
+  <div class="row" style="margin-top:8px"><input type="text" id="ipaIn" class="ipa" placeholder="或者自己輸入音標，例如 /θɪŋk/"></div>
+  <p class="mute">模型辨識的是<b>美式</b>英語的 39 個音素，所以用美式音標比較。</p>
+  <div class="row"><button class="btn" id="sayBtn">🔊 標準讀音</button></div>
+</div>
+
+<div class="card">
+  <b>3. 讀出來</b>
+  <div class="row" style="margin-top:8px">
+    <button class="btn pri" id="recBtn" disabled>🎤 錄音</button>
+    <button class="btn hide" id="playBtn">▶ 我的錄音</button>
+  </div>
+  <div class="bar hide" id="lvl"><i></i></div>
+  <p class="mute" id="recMsg">先載入模型。</p>
+  <details><summary class="mute">用音檔測試</summary><input type="file" id="fileIn" accept="audio/*"></details>
+</div>
+
+<div class="card hide" id="resCard">
+  <div class="row"><span class="big" id="score"></span><span class="mute" id="timing" style="text-align:right"></span></div>
+  <div id="phones" class="ipa" style="margin-top:8px"></div>
+  <p class="mute" style="margin:6px 0 0">上排：應讀的音；下排：聽到的音。綠色＝正確，黃色＝輕微（例如弱讀），紅色＝錯誤或漏讀，虛線＝多讀。</p>
+  <ul class="hints" id="hints"></ul>
+  <p class="mute" id="raw"></p>
+</div>
+
+<p class="mute">這是實驗頁面，不會儲存任何紀錄。結果僅供參考：模型偶爾會聽錯，特別是很短的字。</p>
+</main>
+<script src="../../shared/speech.js"></script>
+<script src="../../shared/recorder.js"></script>
+<script src="../../shared/pron.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let words=[], myRec=null;
+
+fetch('../../vocab/words.json').then(r=>r.json()).then(d=>{
+  words=d.filter(w=>w.senses&&w.senses.length&&(w.senses[0].ipa_us||w.senses[0].ipa_uk));
+  const extra=[{word:'think',senses:[{ipa_us:'/θɪŋk/'}]},{word:'three',senses:[{ipa_us:'/θriː/'}]},{word:'very',senses:[{ipa_us:'/ˈver.i/'}]},{word:'world',senses:[{ipa_us:'/wɝːld/'}]},{word:'light',senses:[{ipa_us:'/laɪt/'}]},{word:'right',senses:[{ipa_us:'/raɪt/'}]}];
+  words=extra.concat(words);
+  $('#wordSel').innerHTML=words.map((w,i)=>`<option value="${i}">${esc(w.word)}　${esc(w.senses[0].ipa_us||w.senses[0].ipa_uk)}</option>`).join('');
+}).catch(()=>{$('#wordSel').innerHTML='<option>讀取 words.json 失敗</option>'});
+
+function curWord(){const w=words[+$('#wordSel').value];return w?w.word:''}
+function curIpa(){const t=$('#ipaIn').value.trim();if(t)return t;const w=words[+$('#wordSel').value];return w?(w.senses[0].ipa_us||w.senses[0].ipa_uk):''}
+
+$('#sayBtn').onclick=()=>{const w=$('#ipaIn').value.trim()?'':curWord();if(w&&window.StudySpeech)StudySpeech.speak(w,{accent:'en-US',rate:.9})};
+
+$('#loadBtn').onclick=()=>{
+  $('#loadBtn').disabled=true;$('#loadMsg').textContent='準備中…';
+  StudyPron.load({onProgress:(f,t)=>{$('#loadBar').style.width=Math.round(f*100)+'%';$('#loadMsg').textContent=t}})
+  .then(()=>{$('#loadBar').style.width='100%';$('#loadMsg').textContent='模型已載入，可以開始。';$('#recBtn').disabled=false;$('#recMsg').textContent='按「錄音」，讀完停一停會自動停止。'})
+  .catch(e=>{$('#loadBtn').disabled=false;$('#loadMsg').textContent='載入失敗：'+(e&&e.message||e)});
+};
+
+$('#recBtn').onclick=()=>{
+  const r=window.StudyRecorder;
+  if(!r||!r.supported){$('#recMsg').textContent='這個瀏覽器不能錄音。';return}
+  if(r.isRecording()){r.stop();return}
+  window.StudySpeech&&StudySpeech.stop();r.stopPlayback();
+  r.start({maxMs:8000,silenceMs:1200,
+    onStart:()=>{$('#recBtn').textContent='⏹ 停止';$('#recMsg').textContent='錄音中…';$('#lvl').classList.remove('hide')},
+    onLevel:v=>{$('#lvl i').style.width=Math.round(v*100)+'%'}
+  }).then(rec=>{
+    $('#lvl').classList.add('hide');$('#recBtn').textContent='🎤 再錄';
+    if(myRec)r.discard(myRec);myRec=rec;$('#playBtn').classList.remove('hide');
+    if(!rec.heardSpeech){$('#recMsg').textContent='好像錄不到聲音，請靠近麥克風再試。';return}
+    analyze(rec.blob);
+  }).catch(e=>{$('#lvl').classList.add('hide');$('#recMsg').textContent='無法使用麥克風（'+(e&&e.code||e)+'）。'});
+};
+$('#playBtn').onclick=()=>{if(myRec)StudyRecorder.play(myRec)};
+$('#fileIn').onchange=e=>{const f=e.target.files[0];if(f)analyze(f)};
+
+function analyze(blob){
+  const ipa=curIpa();
+  $('#recMsg').textContent='分析中…';
+  StudyPron.check(blob,ipa).then(res=>{
+    $('#recMsg').textContent='完成。';
+    $('#resCard').classList.remove('hide');
+    $('#score').textContent=res.score+' 分';
+    $('#timing').textContent='分析用了 '+(res.ms/1000).toFixed(1)+' 秒';
+    $('#phones').innerHTML=res.ops.map(o=>`<span class="ph ${o.op}"><b>${esc(o.exp||'＋')}</b><small>${esc(o.got||'—')}</small></span>`).join('');
+    const hs=res.ops.filter(o=>o.op==='sub'||o.op==='del'||o.op==='ins').map(o=>o.hint);
+    $('#hints').innerHTML=hs.length?hs.map(h=>`<li>${esc(h)}</li>`).join(''):'<li>沒有發現明顯錯誤 👍</li>';
+    $('#raw').textContent='聽到：/'+res.heard.join(' ')+'/　應讀：/'+res.expected.join(' ')+'/';
+  }).catch(e=>{$('#recMsg').textContent='分析失敗：'+(e&&e.message||e)});
+}
+</script>
+</body>
+</html>

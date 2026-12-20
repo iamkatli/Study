@@ -218,7 +218,7 @@ StudyRecorder.supported
 ## 9. 下一階段計劃（尚未實作）
 
 1. **高音質語音**：在手機瀏覽器內運行開源 TTS 模型，並保留內建語音作為後備。
-2. **發音糾錯實驗**：在 `pron-experiment` 分支進行（例如在瀏覽器內運行 wav2vec2 phoneme 模型）。確定可行後再放進 `shared/`。
+2. **發音糾錯實驗**：進行中，見 `shared/pron.js` 和 `lab/pron/README.md`。確定可行後再接到生字卡和 PTE。
 
 ## 10. 與 PTE app 的分工（已確定）
 
