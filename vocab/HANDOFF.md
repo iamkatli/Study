@@ -24,7 +24,7 @@
 | 檔案 | 作用 |
 |---|---|
 | `vocab/index.html` | 整個 app（HTML、CSS、JS），沒有使用框架 |
-| `vocab/words.json` | 內建單字（目前 500 個，list_no 1–500），只放單字，不放考試題目原文（見第 11 點） |
+| `vocab/words.json` | 內建單字（目前 3,380 個；`list_no` 是該字所屬原表的編號，不同原表可以重複），只放單字，不放考試題目原文（見第 11 點） |
 | `vocab/manifest.json`、圖示 | 加到主畫面，`start_url` 為 `./` |
 | `vocab/sw.js` | Service worker，範圍是 `vocab/`。採 network-first 策略，並且**只會處理名稱以 `vocab-` 開頭的快取**，不會清除 PTE 的快取 |
 | `shared/speech.js` | 共用朗讀模組 `StudySpeech`，見第 7 點 |
