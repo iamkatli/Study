@@ -431,6 +431,34 @@
     "spelling_trap": "動詞加 -ing 或過去式時須雙寫 t：batting / batted。"
   },
   {
+    "word": "literature",
+    "type": "word",
+    "sources": [
+      "PTE-Basic",
+      "PTE-Listening-WFD"
+    ],
+    "list_no": 15,
+    "cefr": "B1",
+    "topics": [
+      "culture",
+      "education",
+      "academic"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/ˈlɪt.ər.ə.tʃər/",
+        "ipa_us": "/ˈlɪt.ɚ.ə.tʃʊr/",
+        "zh": "文學；文獻",
+        "definition": "written artistic works, or published research on a specific subject",
+        "example": "You should review the relevant literature before writing your thesis.",
+        "example_zh": "撰寫論文前應先回顧相關文獻。"
+      }
+    ],
+    "pron_tip": "重音在第一音節 ˈlɪt，字尾 -ture 讀作 /tʃər/ 或 /tʃʊr/",
+    "spelling_trap": "中間是 -era-（li-te-ra-ture），容易漏寫 e 或 a"
+  },
+  {
     "word": "exposure",
     "type": "word",
     "sources": [
@@ -5404,6 +5432,40 @@
     "spelling_trap": "中間是 u（fa-cul-ty），複數為 faculties"
   },
   {
+    "word": "spite",
+    "type": "word",
+    "sources": [
+      "PTE-Basic"
+    ],
+    "list_no": 186,
+    "cefr": "B2",
+    "topics": [
+      "general"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/spaɪt/",
+        "ipa_us": "/spaɪt/",
+        "zh": "惡意；怨恨",
+        "definition": "a desire to hurt, annoy, or offend someone",
+        "example": "She refused to help them out of pure spite.",
+        "example_zh": "她純粹出於惡意而拒絕幫助他們。"
+      },
+      {
+        "pos": "phrase",
+        "ipa_uk": "/ɪn ˈspaɪt əv/",
+        "ipa_us": "/ɪn ˈspaɪt əv/",
+        "zh": "儘管；雖然（常以 in spite of 出現）",
+        "definition": "without being affected or prevented by something",
+        "example": "In spite of adverse weather conditions, the flight arrived on schedule.",
+        "example_zh": "儘管天氣條件惡劣，航班仍準點抵達。"
+      }
+    ],
+    "pron_tip": "母音是雙母音 /aɪ/，字尾 /t/ 需清脆輕微爆破，不可吞掉。",
+    "spelling_trap": "固定片語 'in spite of' 是三個分開的單字，勿拼成一個字；不要與 despite（無 of）混淆。"
+  },
+  {
     "word": "significance",
     "type": "word",
     "sources": [
@@ -5985,7 +6047,7 @@
       {
         "pos": "verb",
         "ipa_uk": "/səˈveɪ/",
-        "ipa_us": "/sɚˈveɪ/",
+        "ipa_us": "/səˈveɪ/",
         "zh": "審視；調查",
         "definition": "to look at or examine all of something, especially carefully; to conduct a survey among people",
         "example": "The committee surveyed local residents to gather feedback on the new policy.",
@@ -7211,7 +7273,7 @@
       {
         "pos": "adjective",
         "ipa_uk": "/daɪˈvɜːs/",
-        "ipa_us": "/dɪˈvɝːs/",
+        "ipa_us": "/daɪˈvɝːs/",
         "zh": "多元的；形形色色的",
         "definition": "including many different types of people or things",
         "example": "The university boasts a culturally diverse student population from over 80 countries.",
@@ -9852,6 +9914,34 @@
     ],
     "pron_tip": "形容詞時重音在第一音節 /ˈæb/；尾音 /t/ 要輕巧爆破，粵語母語者常把 /t/ 讀成閉塞入聲而不出氣。",
     "spelling_trap": "注意名詞為 absence，字尾由 -t 變為 -ce。"
+  },
+  {
+    "word": "genuine",
+    "type": "word",
+    "sources": [
+      "PTE-Basic",
+      "PTE-Listening-FIB"
+    ],
+    "list_no": 342,
+    "cefr": "B2",
+    "topics": [
+      "daily-life",
+      "business",
+      "academic"
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "ipa_uk": "/ˈdʒen.ju.ɪn/",
+        "ipa_us": "/ˈdʒen.ju.ɪn/",
+        "zh": "真正的；真誠的",
+        "definition": "real and exactly what it appears to be; sincere",
+        "example": "Experts verified that the historical document was genuine.",
+        "example_zh": "專家證實這份歷史文件是真品。"
+      }
+    ],
+    "pron_tip": "重音在第一音節 ˈdʒen，字尾 -ine 讀短音 /ɪn/，不要讀成 /aɪn/",
+    "spelling_trap": "中間是 u（gen-u-ine），不要漏寫"
   },
   {
     "word": "claim",
@@ -13193,6 +13283,34 @@
     ],
     "pron_tip": "重音都在第一音節，但動詞字尾讀 /meɪt/，名詞字尾弱讀為 /mət/",
     "spelling_trap": "中間是 -ti-（es-ti-mate），名詞與動詞拼寫相同"
+  },
+  {
+    "word": "visual",
+    "type": "word",
+    "sources": [
+      "PTE-Basic",
+      "PTE-Listening-WFD"
+    ],
+    "list_no": 459,
+    "cefr": "B2",
+    "topics": [
+      "media",
+      "education",
+      "technology"
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "ipa_uk": "/ˈvɪʒ.u.əl/",
+        "ipa_us": "/ˈvɪʒ.u.əl/",
+        "zh": "視覺的；看得見的",
+        "definition": "relating to seeing or sight",
+        "example": "Visual aids help students remember complex concepts longer.",
+        "example_zh": "視覺輔助工具有助學生更長久地記住複雜概念。"
+      }
+    ],
+    "pron_tip": "開頭 /v/ 咬唇震動，中間 s 讀濁音 /ʒ/",
+    "spelling_trap": "字尾是 -ual（vi-su-al）"
   },
   {
     "word": "highly",
@@ -16705,6 +16823,33 @@
     ],
     "pron_tip": "英美音第一音節皆為長母音 /ˈdrɑː/，粵語母語者應避免讀成短音 /ˈdræm/。",
     "spelling_trap": "形容詞為 dramatic，副詞為 dramatically，注意詞根拼寫轉換。"
+  },
+  {
+    "word": "hire",
+    "type": "word",
+    "sources": [
+      "PTE-Basic",
+      "PTE-Listening-WFD"
+    ],
+    "list_no": 580,
+    "cefr": "B1",
+    "topics": [
+      "business",
+      "daily-life"
+    ],
+    "senses": [
+      {
+        "pos": "verb",
+        "ipa_uk": "/haɪər/",
+        "ipa_us": "/haɪr/",
+        "zh": "僱用；租用",
+        "definition": "to employ someone, or pay to use something for a short time",
+        "example": "The department plans to hire two new research assistants.",
+        "example_zh": "該部門計劃僱用兩名新的研究助理。"
+      }
+    ],
+    "pron_tip": "雙母音 /aɪ/ 接 /ər/，與 higher 讀音幾乎相同",
+    "spelling_trap": "原表缺尾字母，正確拼寫為 hire"
   },
   {
     "word": "salary",
@@ -24751,8 +24896,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈlændlɔːd/",
-        "ipa_us": "/ˈlændlɔːrd/",
+        "ipa_uk": "/ˈlæn.dlɔːd/",
+        "ipa_us": "/ˈlæn.dlɔːrd/",
         "zh": "房東",
         "definition": "the person who owns a house or apartment and rents it out to tenants",
         "example": "The landlord increased the rent by 10% last month.",
@@ -24776,8 +24921,8 @@
     "senses": [
       {
         "pos": "verb",
-        "ipa_uk": "/kəmˈprɛs/",
-        "ipa_us": "/kəmˈprɛs/",
+        "ipa_uk": "/kəmˈpres/",
+        "ipa_us": "/kəmˈpres/",
         "zh": "壓縮",
         "definition": "to press something together so that it becomes smaller",
         "example": "The file was compressed to save space on the hard drive.",
@@ -25089,8 +25234,8 @@
     "senses": [
       {
         "pos": "adjective",
-        "ipa_uk": "/kəˈlɛktɪv/",
-        "ipa_us": "/kəˈlɛktɪv/",
+        "ipa_uk": "/kəˈlek.tɪv/",
+        "ipa_us": "/kəˈlek.tɪv/",
         "zh": "集體的",
         "definition": "belonging to or involving a group of people",
         "example": "The collective effort of the team led to the success of the project.",
@@ -25139,8 +25284,8 @@
     "senses": [
       {
         "pos": "verb",
-        "ipa_uk": "/ˈtɒləreɪt/",
-        "ipa_us": "/ˈtɑːləreɪt/",
+        "ipa_uk": "/ˈtɒl.ər.eɪt/",
+        "ipa_us": "/ˈtɑː.lɚ.eɪt/",
         "zh": "容忍",
         "definition": "to accept something that you do not like",
         "example": "The teacher asked the students to tolerate different opinions in class.",
@@ -25309,8 +25454,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈvɪdɪəʊ/",
-        "ipa_us": "/ˈvɪdɪoʊ/",
+        "ipa_uk": "/ˈvɪd.i.əʊ/",
+        "ipa_us": "/ˈvɪd.i.oʊ/",
         "zh": "視頻",
         "definition": "a recording of moving images",
         "example": "We watched a video about the history of the internet.",
@@ -25368,8 +25513,8 @@
     "senses": [
       {
         "pos": "adjective",
-        "ipa_uk": "/ˈbləʊdi/",
-        "ipa_us": "/ˈbləʊdi/",
+        "ipa_uk": "/ˈblʌd.i/",
+        "ipa_us": "/ˈblʌd.i/",
         "zh": "該死的（強調）",
         "definition": "used to emphasize something, often in a strong or angry way",
         "example": "This bloody car won't start!",
@@ -25393,8 +25538,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈeəlaɪn/",
-        "ipa_us": "/ˈerlaɪn/",
+        "ipa_uk": "/ˈeə.laɪn/",
+        "ipa_us": "/ˈer.laɪn/",
         "zh": "航空公司",
         "definition": "a company that operates aircraft for the transport of passengers and cargo",
         "example": "We flew with a major airline.",
@@ -25640,8 +25785,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/əˈbjuːz/",
-        "ipa_us": "/əˈbjuːz/",
+        "ipa_uk": "/əˈbjuːs/",
+        "ipa_us": "/əˈbjuːs/",
         "zh": "虐待",
         "definition": "the action of treating someone badly",
         "example": "The child was subjected to physical abuse.",
@@ -25674,8 +25819,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈskændəl/",
-        "ipa_us": "/ˈskændəl/",
+        "ipa_uk": "/ˈskæn.dəl/",
+        "ipa_us": "/ˈskæn.dəl/",
         "zh": "醜聞",
         "definition": "a situation that causes public disapproval",
         "example": "The politician was involved in a major scandal.",
@@ -25733,8 +25878,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈɪndɪks/",
-        "ipa_us": "/ˈɪndɪks/",
+        "ipa_uk": "/ˈɪn.deks/",
+        "ipa_us": "/ˈɪn.deks/",
         "zh": "索引；指數",
         "definition": "A list of the subjects or items in a book, showing where they can be found.",
         "example": "The index at the back of the book helps readers find information quickly.",
@@ -25742,8 +25887,8 @@
       },
       {
         "pos": "verb",
-        "ipa_uk": "/ˈɪndɪks/",
-        "ipa_us": "/ˈɪndɪks/",
+        "ipa_uk": "/ˈɪn.deks/",
+        "ipa_us": "/ˈɪn.deks/",
         "zh": "（使）成為索引",
         "definition": "To arrange (information) in an index.",
         "example": "The software can index your files for faster searching.",
@@ -25875,8 +26020,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/dɪˈpreʃn/",
-        "ipa_us": "/dɪˈpreʃn/",
+        "ipa_uk": "/dɪˈpreʃ.ən/",
+        "ipa_us": "/dɪˈpreʃ.ən/",
         "zh": "抑鬱；經濟蕭條",
         "definition": "A mental illness characterized by feelings of sadness and loss of interest.",
         "example": "She was diagnosed with depression after a difficult period in her life.",
@@ -25962,8 +26107,8 @@
     "senses": [
       {
         "pos": "verb",
-        "ipa_uk": "/ˈmɒdɪfaɪ/",
-        "ipa_us": "/ˈmɑːdɪfaɪ/",
+        "ipa_uk": "/ˈmɒd.ɪ.faɪ/",
+        "ipa_us": "/ˈmɑː.də.faɪ/",
         "zh": "修改；改變",
         "definition": "To change something slightly.",
         "example": "Please modify the document before submitting it.",
@@ -26040,8 +26185,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈsɒsɪdʒ/",
-        "ipa_us": "/ˈsɑːsɪdʒ/",
+        "ipa_uk": "/ˈsɒs.ɪdʒ/",
+        "ipa_us": "/ˈsɑː.sɪdʒ/",
         "zh": "香腸",
         "definition": "A food made from meat, usually in a casing.",
         "example": "We had sausages for breakfast.",
@@ -26099,8 +26244,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈæsət/",
-        "ipa_us": "/ˈæsət/",
+        "ipa_uk": "/ˈæs.et/",
+        "ipa_us": "/ˈæs.et/",
         "zh": "資產；資源",
         "definition": "Something that is owned and can be used to produce value.",
         "example": "The company's main asset is its skilled workforce.",
@@ -26125,7 +26270,7 @@
       {
         "pos": "verb",
         "ipa_uk": "/ɪkˈspləʊd/",
-        "ipa_us": "/ɪkˈspləʊd/",
+        "ipa_us": "/ɪkˈsploʊd/",
         "zh": "爆炸；突然爆發",
         "definition": "To break suddenly into pieces with a loud noise.",
         "example": "The bomb exploded, causing a lot of damage.",
@@ -26409,8 +26554,8 @@
     "senses": [
       {
         "pos": "adjective",
-        "ipa_uk": "/ɪnˈflʊənʃəl/",
-        "ipa_us": "/ɪnˈflʊənʃəl/",
+        "ipa_uk": "/ˌɪn.fluˈen.ʃəl/",
+        "ipa_us": "/ˌɪn.fluˈen.ʃəl/",
         "zh": "有影響力的",
         "definition": "having the power to influence people or events",
         "example": "She is an influential figure in the business world.",
@@ -26434,8 +26579,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈmɪnɪstə/",
-        "ipa_us": "/ˈmɪnɪstər/",
+        "ipa_uk": "/ˈmɪn.ɪ.stər/",
+        "ipa_us": "/ˈmɪn.ə.stɚ/",
         "zh": "部長",
         "definition": "a senior government official who is responsible for a particular area of government",
         "example": "The foreign minister met with the ambassador.",
@@ -26443,8 +26588,8 @@
       },
       {
         "pos": "verb",
-        "ipa_uk": "/ˈmɪnɪstə/",
-        "ipa_us": "/ˈmɪnɪstər/",
+        "ipa_uk": "/ˈmɪn.ɪ.stər/",
+        "ipa_us": "/ˈmɪn.ə.stɚ/",
         "zh": "服侍；照顧",
         "definition": "to serve or look after someone",
         "example": "The nurse ministered to the patient's needs.",
@@ -26468,8 +26613,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈkæbɪnət/",
-        "ipa_us": "/ˈkæbɪnət/",
+        "ipa_uk": "/ˈkæb.ɪ.nət/",
+        "ipa_us": "/ˈkæb.ə.nət/",
         "zh": "內閣",
         "definition": "a group of senior government officials who advise the head of government",
         "example": "The cabinet met to discuss the new policy.",
@@ -26477,8 +26622,8 @@
       },
       {
         "pos": "noun",
-        "ipa_uk": "/ˈkæbɪnət/",
-        "ipa_us": "/ˈkæbɪnət/",
+        "ipa_uk": "/ˈkæb.ɪ.nət/",
+        "ipa_us": "/ˈkæb.ə.nət/",
         "zh": "櫥櫃",
         "definition": "a piece of furniture with shelves or drawers for storing things",
         "example": "She put the dishes in the kitchen cabinet.",
@@ -26503,8 +26648,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˌprɒdʌkˈtɪvəti/",
-        "ipa_us": "/ˌprɑːdʌkˈtɪvəti/",
+        "ipa_uk": "/ˌprɒd.ʌkˈtɪv.ə.ti/",
+        "ipa_us": "/ˌprɑː.dʌkˈtɪv.ə.t̬i/",
         "zh": "生產力",
         "definition": "the ability to produce goods or services efficiently",
         "example": "The company aims to increase productivity by introducing new technology.",
@@ -31062,8 +31207,8 @@
     "senses": [
       {
         "pos": "adjective",
-        "ipa_uk": "/ˈekstrə/",
-        "ipa_us": "/ˈɛkstrə/",
+        "ipa_uk": "/ˈek.strə/",
+        "ipa_us": "/ˈek.strə/",
         "zh": "額外的",
         "definition": "more than the usual or expected amount",
         "example": "We need an extra hour to finish the project.",
@@ -31071,8 +31216,8 @@
       },
       {
         "pos": "noun",
-        "ipa_uk": "/ˈekstrə/",
-        "ipa_us": "/ˈɛkstrə/",
+        "ipa_uk": "/ˈek.strə/",
+        "ipa_us": "/ˈek.strə/",
         "zh": "額外的人或物",
         "definition": "a person or thing that is added to something else",
         "example": "The actor had to do an extra for the movie.",
@@ -31372,8 +31517,8 @@
     "senses": [
       {
         "pos": "adjective",
-        "ipa_uk": "/ɪkˈsɛsɪv/",
-        "ipa_us": "/ɪkˈsɛsɪv/",
+        "ipa_uk": "/ɪkˈses.ɪv/",
+        "ipa_us": "/ɪkˈses.ɪv/",
         "zh": "過度的",
         "definition": "more than is reasonable or necessary",
         "example": "Excessive drinking can lead to health problems.",
@@ -31462,8 +31607,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈstjuːdɪəʊ/",
-        "ipa_us": "/ˈstuːdioʊ/",
+        "ipa_uk": "/ˈstjuː.di.əʊ/",
+        "ipa_us": "/ˈstuː.di.oʊ/",
         "zh": "工作室",
         "definition": "a room or building where artists, musicians, or film-makers work",
         "example": "The actor recorded his lines in a sound studio.",
@@ -31571,8 +31716,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈæksɪdənt/",
-        "ipa_us": "/ˈæksɪdənt/",
+        "ipa_uk": "/ˈæk.sɪ.dənt/",
+        "ipa_us": "/ˈæk.sə.dənt/",
         "zh": "事故",
         "definition": "an event that happens by chance and is not planned",
         "example": "There was a car accident on the highway.",
@@ -31596,8 +31741,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈʃɔːtɪdʒ/",
-        "ipa_us": "/ˈʃɔːrtɪdʒ/",
+        "ipa_uk": "/ˈʃɔː.tɪdʒ/",
+        "ipa_us": "/ˈʃɔːr.tɪdʒ/",
         "zh": "短缺",
         "definition": "a lack of something that is needed",
         "example": "There is a shortage of clean water in the region.",
@@ -31649,8 +31794,8 @@
     "senses": [
       {
         "pos": "verb",
-        "ipa_uk": "/ˈɡʌvən/",
-        "ipa_us": "/ˈɡʌvərn/",
+        "ipa_uk": "/ˈɡʌv.ən/",
+        "ipa_us": "/ˈɡʌv.ɚn/",
         "zh": "統治",
         "definition": "to control or manage a country or organization",
         "example": "The government governs the country according to the law.",
@@ -31674,8 +31819,8 @@
     "senses": [
       {
         "pos": "adverb",
-        "ipa_uk": "/ˈfɔːtʃənətli/",
-        "ipa_us": "/ˈfɔːrtʃənətli/",
+        "ipa_uk": "/ˈfɔː.tʃən.ət.li/",
+        "ipa_us": "/ˈfɔːr.tʃən.ət.li/",
         "zh": "幸運地",
         "definition": "used to introduce a statement that shows something good has happened",
         "example": "Fortunately, the meeting was postponed.",
@@ -31700,8 +31845,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈɒkʃən/",
-        "ipa_us": "/ˈɑːkʃən/",
+        "ipa_uk": "/ˈɔːk.ʃən/",
+        "ipa_us": "/ˈɑːk.ʃən/",
         "zh": "拍賣",
         "definition": "a public sale in which goods are sold to the highest bidder",
         "example": "The painting was sold at an art auction.",
@@ -31709,8 +31854,8 @@
       },
       {
         "pos": "verb",
-        "ipa_uk": "/ˈɒkʃən/",
-        "ipa_us": "/ˈɑːkʃən/",
+        "ipa_uk": "/ˈɔːk.ʃən/",
+        "ipa_us": "/ˈɑːk.ʃən/",
         "zh": "拍賣",
         "definition": "to sell something by auction",
         "example": "The company will auction off its remaining inventory.",
@@ -31762,8 +31907,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ɪˈməʊʃən/",
-        "ipa_us": "/ɪˈmoʊʃən/",
+        "ipa_uk": "/ɪˈməʊ.ʃən/",
+        "ipa_us": "/ɪˈmoʊ.ʃən/",
         "zh": "情緒",
         "definition": "a strong feeling such as love, hate, or fear",
         "example": "She tried to control her emotion during the speech.",
@@ -31788,8 +31933,8 @@
     "senses": [
       {
         "pos": "verb",
-        "ipa_uk": "/ˈnəʊtɪfaɪ/",
-        "ipa_us": "/ˈnoʊtɪfaɪ/",
+        "ipa_uk": "/ˈnəʊ.tɪ.faɪ/",
+        "ipa_us": "/ˈnoʊ.t̬ə.faɪ/",
         "zh": "通知",
         "definition": "to tell someone officially about something",
         "example": "The company will notify employees of the new policy.",
@@ -31813,8 +31958,8 @@
     "senses": [
       {
         "pos": "adverb",
-        "ipa_uk": "/ˈenɪweɪ/",
-        "ipa_us": "/ˈenɪweɪ/",
+        "ipa_uk": "/ˈen.i.weɪ/",
+        "ipa_us": "/ˈen.i.weɪ/",
         "zh": "不管怎樣",
         "definition": "used to introduce a statement that is not directly related to the previous one",
         "example": "I don't know where he is, anyway, I'll find him later.",
@@ -31923,7 +32068,7 @@
       {
         "pos": "verb",
         "ipa_uk": "/dɪˈspəʊz/",
-        "ipa_us": "/dɪˈpoʊz/",
+        "ipa_us": "/dɪˈspoʊz/",
         "zh": "處理",
         "definition": "to get rid of something",
         "example": "Please dispose of the waste properly.",
@@ -32027,8 +32172,8 @@
     "senses": [
       {
         "pos": "adverb",
-        "ipa_uk": "/ʌnˈfɔːtʃənətli/",
-        "ipa_us": "/ʌnˈfɔːrtʃənətli/",
+        "ipa_uk": "/ʌnˈfɔː.tʃən.ət.li/",
+        "ipa_us": "/ʌnˈfɔːr.tʃən.ət.li/",
         "zh": "不幸地",
         "definition": "used to introduce a statement that shows something bad has happened",
         "example": "Unfortunately, the flight was canceled.",
@@ -32053,8 +32198,8 @@
     "senses": [
       {
         "pos": "adjective",
-        "ipa_uk": "/ˈæktɪv/",
-        "ipa_us": "/ˈæktɪv/",
+        "ipa_uk": "/ˈæk.tɪv/",
+        "ipa_us": "/ˈæk.tɪv/",
         "zh": "活躍的",
         "definition": "showing a lot of energy and enthusiasm",
         "example": "He is an active member of the club.",
@@ -32303,8 +32448,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/trænˈsleɪʃən/",
-        "ipa_us": "/trænˈsleɪʃən/",
+        "ipa_uk": "/trænˈsleɪ.ʃən/",
+        "ipa_us": "/trænˈsleɪ.ʃən/",
         "zh": "翻譯",
         "definition": "the process of changing words or text from one language to another",
         "example": "The translation of the book was done by a professional.",
@@ -32329,8 +32474,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈvɒlkənəʊ/",
-        "ipa_us": "/ˈvɒlkənoʊ/",
+        "ipa_uk": "/vɒlˈkeɪ.nəʊ/",
+        "ipa_us": "/vɑːlˈkeɪ.noʊ/",
         "zh": "火山",
         "definition": "a mountain with a hole in the top through which lava, gas, and ash can come out",
         "example": "The volcano erupted suddenly, causing panic in the nearby villages.",
@@ -32532,6 +32677,31 @@
     ],
     "pron_tip": "讀音與 site（地點/網站）及 sight（視力）完全相同（/saɪt/）",
     "spelling_trap": "同音字區分：cite（引用）、site（地點）、sight（視力）"
+  },
+  {
+    "word": "junior",
+    "type": "word",
+    "sources": [
+      "PTE-Basic"
+    ],
+    "list_no": 1145,
+    "cefr": "A2",
+    "topics": [
+      "education"
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "ipa_uk": "/ˈdʒuː.ni.ər/",
+        "ipa_us": "/ˈdʒuː.njɚ/",
+        "zh": "年少的",
+        "definition": "younger in age or rank",
+        "example": "He is a junior member of the team.",
+        "example_zh": "他是隊伍中年紀較輕的成員。"
+      }
+    ],
+    "pron_tip": "注意發音為 /ˈdʒuː.nɪər/（英式）或 /ˈdʒuː.nɪr/（美式），不要發成 /ˈdʒuː.niər/。",
+    "spelling_trap": ""
   },
   {
     "word": "quit",
@@ -32897,6 +33067,31 @@
     ],
     "pron_tip": "重音在第一音節 ˈæk，第二音節含半母音 /j/",
     "spelling_trap": "雙寫 cc，字尾是 -racy（a-ccu-ra-cy）"
+  },
+  {
+    "word": "client",
+    "type": "word",
+    "sources": [
+      "PTE-Basic"
+    ],
+    "list_no": 1160,
+    "cefr": "B1",
+    "topics": [
+      "business"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/ˈklaɪ.ənt/",
+        "ipa_us": "/ˈklaɪ.ənt/",
+        "zh": "客戶",
+        "definition": "a person or organization that uses the services of a business or professional",
+        "example": "The lawyer works on behalf of his client.",
+        "example_zh": "律師代表他的客戶工作。"
+      }
+    ],
+    "pron_tip": "注意 /k/ 音要清晰，/li/ 發音接近「利」，/ə/ 是弱讀音。",
+    "spelling_trap": ""
   },
   {
     "word": "objective",
@@ -33290,8 +33485,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/bɪˈhɔːf/",
-        "ipa_us": "/bɪˈhɔːf/",
+        "ipa_uk": "/bɪˈhɑːf/",
+        "ipa_us": "/bɪˈhæf/",
         "zh": "代表",
         "definition": "the position or role of acting for someone else",
         "example": "He spoke on behalf of his company.",
@@ -33434,8 +33629,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˌɪntəˈrækʃən/",
-        "ipa_us": "/ˌɪntəˈrækʃən/",
+        "ipa_uk": "/ˌɪn.təˈræk.ʃən/",
+        "ipa_us": "/ˌɪn.t̬ɚˈæk.ʃən/",
         "zh": "互動",
         "definition": "the action or process of interacting with someone or something",
         "example": "There was a lot of interaction between the students and the teacher.",
@@ -33459,8 +33654,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈfɔːmæt/",
-        "ipa_us": "/ˈfɔːrˌmæt/",
+        "ipa_uk": "/ˈfɔː.mæt/",
+        "ipa_us": "/ˈfɔːr.mæt/",
         "zh": "格式",
         "definition": "the style or structure in which something is presented",
         "example": "The document needs to be in a specific format.",
@@ -33468,8 +33663,8 @@
       },
       {
         "pos": "verb",
-        "ipa_uk": "/ˈfɔːmæt/",
-        "ipa_us": "/ˈfɔːrˌmæt/",
+        "ipa_uk": "/ˈfɔː.mæt/",
+        "ipa_us": "/ˈfɔːr.mæt/",
         "zh": "格式化",
         "definition": "to arrange or prepare something in a particular format",
         "example": "The data was formatted for the presentation.",
@@ -33520,8 +33715,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈdʒʊri/",
-        "ipa_us": "/ˈdʒʊri/",
+        "ipa_uk": "/ˈdʒʊər.i/",
+        "ipa_us": "/ˈdʒʊr.i/",
         "zh": "陪審團",
         "definition": "a group of people who decide the outcome of a legal case",
         "example": "The jury found the defendant guilty.",
@@ -33564,6 +33759,31 @@
     ],
     "pron_tip": "注意 /ɒ/ 與 /ɔː/ 的發音差異，粵語母語者易將 /ɒ/ 發成 /o/。",
     "spelling_trap": "注意 'log' 與 'log' 的拼寫相同，但發音與意思不同。"
+  },
+  {
+    "word": "corridor",
+    "type": "word",
+    "sources": [
+      "PTE-Basic"
+    ],
+    "list_no": 1185,
+    "cefr": "B1",
+    "topics": [
+      "daily-life"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/ˈkɒr.ɪ.dɔːr/",
+        "ipa_us": "/ˈkɔːr.ə.dɔːr/",
+        "zh": "走廊",
+        "definition": "a long narrow passage in a building",
+        "example": "We met in the corridor outside the office.",
+        "example_zh": "我們在辦公室外的走廊上見面。"
+      }
+    ],
+    "pron_tip": "注意 /kɒrɪdɔː/ 中的重音在第一音節，粵語母語者易將 /ɒ/ 發成 /o/。",
+    "spelling_trap": "注意 'corridor' 與 'corridors' 的拼寫差異。"
   },
   {
     "word": "crash",
@@ -33926,8 +34146,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˌkwoʊˈteɪʃən/",
-        "ipa_us": "/ˌkwoʊˈteɪʃən/",
+        "ipa_uk": "/kwəʊˈteɪ.ʃən/",
+        "ipa_us": "/kwoʊˈteɪ.ʃən/",
         "zh": "引述",
         "definition": "a statement or passage that is quoted from a source",
         "example": "The essay includes several quotations from famous authors.",
@@ -33988,8 +34208,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/əˈsʌmʃən/",
-        "ipa_us": "/əˈsʌmʃən/",
+        "ipa_uk": "/əˈsʌmp.ʃən/",
+        "ipa_us": "/əˈsʌmp.ʃən/",
         "zh": "假設",
         "definition": "the action of assuming something",
         "example": "The assumption that all students are equal is important in education.",
@@ -34013,8 +34233,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˌkɔːpəˈreɪʃən/",
-        "ipa_us": "/ˌkɔːrəˈreɪʃən/",
+        "ipa_uk": "/ˌkɔː.pərˈeɪ.ʃən/",
+        "ipa_us": "/ˌkɔːr.pəˈreɪ.ʃən/",
         "zh": "公司",
         "definition": "a large business organization",
         "example": "The corporation has offices in many countries.",
@@ -34146,8 +34366,8 @@
     "senses": [
       {
         "pos": "verb",
-        "ipa_uk": "/ˈfʊlfɪl/",
-        "ipa_us": "/ˈfʊlfɪl/",
+        "ipa_uk": "/fʊlˈfɪl/",
+        "ipa_us": "/fʊlˈfɪl/",
         "zh": "履行",
         "definition": "to do something that you have promised or agreed to do",
         "example": "He fulfilled his promise to help the community.",
@@ -34953,8 +35173,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/trənˈzɪʃən/",
-        "ipa_us": "/trənˈzɪʃən/",
+        "ipa_uk": "/trænzˈmɪʃ.ən/",
+        "ipa_us": "/trænzˈmɪʃ.ən/",
         "zh": "傳播；傳輸；傳染",
         "definition": "The act of sending or passing something from one place to another, or the process of spreading something.",
         "example": "The transmission of the disease is mainly through contaminated water.",
@@ -35006,8 +35226,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈtensən/",
-        "ipa_us": "/ˈtensən/",
+        "ipa_uk": "/ˈten.ʃən/",
+        "ipa_us": "/ˈten.ʃən/",
         "zh": "緊張；張力",
         "definition": "A feeling of worry or nervousness, or a state of being stretched tight.",
         "example": "There was a lot of tension in the room before the announcement.",
@@ -35031,8 +35251,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈhɑːdweər/",
-        "ipa_us": "/ˈhɑːrdeər/",
+        "ipa_uk": "/ˈhɑːd.weər/",
+        "ipa_us": "/ˈhɑːr.der/",
         "zh": "硬體",
         "definition": "The physical parts of a computer or electronic system.",
         "example": "The computer needs more hardware to run the new software.",
@@ -35112,8 +35332,8 @@
     "senses": [
       {
         "pos": "verb",
-        "ipa_uk": "/ˈɪmɪteɪt/",
-        "ipa_us": "/ˈɪmɪteɪt/",
+        "ipa_uk": "/ˈɪm.ɪ.teɪt/",
+        "ipa_us": "/ˈɪm.ə.teɪt/",
         "zh": "模仿",
         "definition": "To copy someone's behavior or appearance.",
         "example": "Children often imitate their parents.",
@@ -35137,8 +35357,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈæksənt/",
-        "ipa_us": "/ˈæksənt/",
+        "ipa_uk": "/ˈæk.sənt/",
+        "ipa_us": "/ˈæk.sənt/",
         "zh": "口音",
         "definition": "A way of pronouncing a language that is typical of a particular region or group of people.",
         "example": "Her accent is very noticeable.",
@@ -35162,8 +35382,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˌreləˈtɪvəti/",
-        "ipa_us": "/ˌreləˈtɪvəti/",
+        "ipa_uk": "/ˌrel.əˈtɪv.ə.ti/",
+        "ipa_us": "/ˌrel.əˈtɪv.ə.t̬i/",
         "zh": "相對性",
         "definition": "The quality of being relative; the theory of relativity.",
         "example": "Einstein's theory of relativity changed our understanding of the universe.",
@@ -35271,8 +35491,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈrɪðəm/",
-        "ipa_us": "/ˈrɪðəm/",
+        "ipa_uk": "/ˈrɪð.əm/",
+        "ipa_us": "/ˈrɪð.əm/",
         "zh": "節奏",
         "definition": "A regular pattern of beats or movements.",
         "example": "The rhythm of the music is very fast.",
@@ -35350,7 +35570,7 @@
       {
         "pos": "verb",
         "ipa_uk": "/ɪnˈkwaɪər/",
-        "ipa_us": "/ɪnˈkwaɪər/",
+        "ipa_us": "/ɪnˈkwaɪr/",
         "zh": "詢問",
         "definition": "To ask for information.",
         "example": "Please enquire at the reception desk for more details.",
@@ -35374,8 +35594,8 @@
     "senses": [
       {
         "pos": "adjective",
-        "ipa_uk": "/ˈnəʊtɪsəbəl/",
-        "ipa_us": "/ˈnoʊtɪsəbəl/",
+        "ipa_uk": "/ˈnəʊ.tɪ.sə.bəl/",
+        "ipa_us": "/ˈnoʊ.t̬ə.sə.bəl/",
         "zh": "明顯的",
         "definition": "Easy to see or notice.",
         "example": "The difference between the two paintings is noticeable.",
@@ -35427,8 +35647,8 @@
     "senses": [
       {
         "pos": "verb",
-        "ipa_uk": "/ˈflʌrɪʃ/",
-        "ipa_us": "/ˈflʌrɪʃ/",
+        "ipa_uk": "/ˈflʌr.ɪʃ/",
+        "ipa_us": "/ˈflɜːr.ɪʃ/",
         "zh": "繁榮；生長",
         "definition": "To grow or develop quickly and successfully.",
         "example": "The company has flourished since its founding.",
@@ -35452,8 +35672,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/əbˈdʒɛkʃən/",
-        "ipa_us": "/əbˈdʒɛkʃən/",
+        "ipa_uk": "/əbˈdʒek.ʃən/",
+        "ipa_us": "/əbˈdʒek.ʃən/",
         "zh": "反對",
         "definition": "A feeling of disapproval or a reason for disapproving of something.",
         "example": "There was no objection to the proposal.",
@@ -35704,8 +35924,8 @@
     "senses": [
       {
         "pos": "adjective",
-        "ipa_uk": "/ˌʌp təˈdeɪt/",
-        "ipa_us": "/ˌʌp təˈdeɪt/",
+        "ipa_uk": "/ˌʌp.təˈdeɪt/",
+        "ipa_us": "/ˌʌp.təˈdeɪt/",
         "zh": "最新的；時髦的",
         "definition": "having the latest information or style",
         "example": "The software is up-to-date with the latest security features.",
@@ -36052,8 +36272,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈlɒri/",
-        "ipa_us": "/ˈlɔːri/",
+        "ipa_uk": "/ˈlɒr.i/",
+        "ipa_us": "/ˈlɔːr.i/",
         "zh": "卡車",
         "definition": "a large vehicle used for carrying goods",
         "example": "The lorry was carrying a load of fruit.",
@@ -36090,6 +36310,40 @@
     ],
     "pron_tip": "重音在第二音節 ˈlɒs / ˈlɑː，兩處 ph 均讀清音 /f/",
     "spelling_trap": "開頭與倒數第二音節都是 ph（phi-lo-so-phy）"
+  },
+  {
+    "word": "derive",
+    "type": "word",
+    "sources": [
+      "PTE-Basic"
+    ],
+    "list_no": 1278,
+    "cefr": "B1",
+    "topics": [
+      "science"
+    ],
+    "senses": [
+      {
+        "pos": "verb",
+        "ipa_uk": "/dɪˈraɪv/",
+        "ipa_us": "/dɪˈraɪv/",
+        "zh": "取得、得出（某物）",
+        "definition": "to get or obtain something from a source",
+        "example": "We can derive energy from the sun.",
+        "example_zh": "我們可以從太陽取得能源。"
+      },
+      {
+        "pos": "verb",
+        "ipa_uk": "/dɪˈraɪv/",
+        "ipa_us": "/dɪˈraɪv/",
+        "zh": "推導、推論",
+        "definition": "to deduce or infer something from given information",
+        "example": "The conclusion was derived from the data.",
+        "example_zh": "這個結論是從數據中推導出來的。"
+      }
+    ],
+    "pron_tip": "注意 /dɪˈraɪv/ 的發音，/v/ 與 /w/ 不同，不要發成 /dɪˈraɪw/。",
+    "spelling_trap": ""
   },
   {
     "word": "equality",
@@ -36132,8 +36386,8 @@
     "senses": [
       {
         "pos": "verb",
-        "ipa_uk": "/ˈdʒʌstɪfaɪ/",
-        "ipa_us": "/ˈdʒʌstɪfaɪ/",
+        "ipa_uk": "/ˈdʒʌs.tɪ.faɪ/",
+        "ipa_us": "/ˈdʒʌs.tə.faɪ/",
         "zh": "證明...是正確的",
         "definition": "to show that something is reasonable or correct",
         "example": "He tried to justify his actions.",
@@ -36141,8 +36395,8 @@
       },
       {
         "pos": "verb",
-        "ipa_uk": "/ˈdʒʌstɪfaɪ/",
-        "ipa_us": "/ˈdʒʌstɪfaɪ/",
+        "ipa_uk": "/ˈdʒʌs.tɪ.faɪ/",
+        "ipa_us": "/ˈdʒʌs.tə.faɪ/",
         "zh": "為...提供理由",
         "definition": "to give a reason or explanation for something",
         "example": "Please justify your absence from the meeting.",
@@ -36232,7 +36486,7 @@
     "senses": [
       {
         "pos": "verb",
-        "ipa_uk": "/əˈpoʊz/",
+        "ipa_uk": "/əˈpəʊz/",
         "ipa_us": "/əˈpoʊz/",
         "zh": "反對",
         "definition": "to be against something or someone",
@@ -36241,7 +36495,7 @@
       },
       {
         "pos": "verb",
-        "ipa_uk": "/əˈpoʊz/",
+        "ipa_uk": "/əˈpəʊz/",
         "ipa_us": "/əˈpoʊz/",
         "zh": "阻止",
         "definition": "to prevent something from happening",
@@ -36266,8 +36520,8 @@
     "senses": [
       {
         "pos": "adjective",
-        "ipa_uk": "/ɪnˈtɛlɪdʒənt/",
-        "ipa_us": "/ɪnˈtɛlɪdʒənt/",
+        "ipa_uk": "/ɪnˈtel.ɪ.dʒənt/",
+        "ipa_us": "/ɪnˈtel.ə.dʒənt/",
         "zh": "聰明的",
         "definition": "having or showing intelligence",
         "example": "She is an intelligent student.",
@@ -36351,8 +36605,8 @@
     "senses": [
       {
         "pos": "adjective",
-        "ipa_uk": "/dɪˈstrʌktɪv/",
-        "ipa_us": "/dɪˈstrʌktɪv/",
+        "ipa_uk": "/dɪˈstrʌk.tɪv/",
+        "ipa_us": "/dɪˈstrʌk.tɪv/",
         "zh": "破壞性的",
         "definition": "causing damage or destruction",
         "example": "The storm was very destructive.",
@@ -36402,8 +36656,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈpetrəʊl/",
-        "ipa_us": "/ˈpetrəʊl/",
+        "ipa_uk": "/ˈpet.rəl/",
+        "ipa_us": "/ˈpet.rəl/",
         "zh": "汽油",
         "definition": "a liquid fuel used in cars and other vehicles",
         "example": "I need to buy some petrol for my car.",
@@ -36412,6 +36666,32 @@
     ],
     "pron_tip": "注意 /ˈpetrəʊl/ 的發音，/əʊ/ 與 /oʊ/ 不同，不要發成 /ˈpetrol/。",
     "spelling_trap": "英式拼寫為 petrol，美式為 gasoline。"
+  },
+  {
+    "word": "ambulance",
+    "type": "word",
+    "sources": [
+      "PTE-Basic"
+    ],
+    "list_no": 1290,
+    "cefr": "A2",
+    "topics": [
+      "health",
+      "daily-life"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/ˈæm.bjə.ləns/",
+        "ipa_us": "/ˈæm.bjə.ləns/",
+        "zh": "救護車",
+        "definition": "a vehicle used to carry sick or injured people to a hospital",
+        "example": "An ambulance arrived quickly at the accident scene.",
+        "example_zh": "救護車很快就到達了事故現場。"
+      }
+    ],
+    "pron_tip": "注意 /ˈæmbləns/ 的發音，/æ/ 與 /a/ 不同，不要發成 /ˈaːmbləns/。",
+    "spelling_trap": ""
   },
   {
     "word": "delivery",
@@ -36427,8 +36707,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/dɪˈlɪvəri/",
-        "ipa_us": "/dɪˈlɪvəri/",
+        "ipa_uk": "/dɪˈlɪv.ər.i/",
+        "ipa_us": "/dɪˈlɪv.ɚ.i/",
         "zh": "遞送、交付",
         "definition": "the action of delivering something to someone",
         "example": "The delivery of the package was delayed.",
@@ -36453,7 +36733,7 @@
       {
         "pos": "verb",
         "ipa_uk": "/rɪˈnjuː/",
-        "ipa_us": "/rɪˈnjuː/",
+        "ipa_us": "/rɪˈnuː/",
         "zh": "重新開始、更新",
         "definition": "to make something new or to start something again",
         "example": "We need to renew our passports.",
@@ -36477,8 +36757,8 @@
     "senses": [
       {
         "pos": "adjective",
-        "ipa_uk": "/ɪmˈperətɪv/",
-        "ipa_us": "/ɪmˈperətɪv/",
+        "ipa_uk": "/ɪmˈper.ə.tɪv/",
+        "ipa_us": "/ɪmˈper.ə.t̬ɪv/",
         "zh": "極其重要的，迫切的",
         "definition": "extremely important; essential",
         "example": "It is imperative that we take action now to address climate change.",
@@ -36486,8 +36766,8 @@
       },
       {
         "pos": "noun",
-        "ipa_uk": "/ɪmˈperətɪv/",
-        "ipa_us": "/ɪmˈperətɪv/",
+        "ipa_uk": "/ɪmˈper.ə.tɪv/",
+        "ipa_us": "/ɪmˈper.ə.t̬ɪv/",
         "zh": "命令，指令",
         "definition": "a command or instruction",
         "example": "The general gave an imperative to the soldiers to advance immediately.",
@@ -36511,8 +36791,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/dɪˈstrʌkʃən/",
-        "ipa_us": "/dɪˈstrʌkʃən/",
+        "ipa_uk": "/dɪˈstrʌk.ʃən/",
+        "ipa_us": "/dɪˈstrʌk.ʃən/",
         "zh": "破壞，摧毀",
         "definition": "the action or process of destroying something",
         "example": "The destruction of the forest has led to the loss of many species.",
@@ -36536,8 +36816,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/dɪˈzaɪə/",
-        "ipa_us": "/dɪˈzaɪər/",
+        "ipa_uk": "/dɪˈzaɪər/",
+        "ipa_us": "/dɪˈzaɪr/",
         "zh": "渴望，願望",
         "definition": "a strong feeling of wanting something",
         "example": "Her desire to travel the world led her to become a pilot.",
@@ -36545,8 +36825,8 @@
       },
       {
         "pos": "verb",
-        "ipa_uk": "/dɪˈzaɪə/",
-        "ipa_us": "/dɪˈzaɪər/",
+        "ipa_uk": "/dɪˈzaɪər/",
+        "ipa_us": "/dɪˈzaɪr/",
         "zh": "渴望，想要",
         "definition": "to want something very much",
         "example": "I desire to learn more about artificial intelligence.",
@@ -36624,8 +36904,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈbælkəni/",
-        "ipa_us": "/ˈbælkəni/",
+        "ipa_uk": "/ˈbæl.kə.ni/",
+        "ipa_us": "/ˈbæl.kə.ni/",
         "zh": "陽台",
         "definition": "a platform or ledge projecting from a building, usually at first-floor level",
         "example": "We spent the evening on the balcony, enjoying the view.",
@@ -36768,8 +37048,8 @@
     "senses": [
       {
         "pos": "verb",
-        "ipa_uk": "/ˈspesɪfaɪ/",
-        "ipa_us": "/ˈspesɪfaɪ/",
+        "ipa_uk": "/ˈspes.ɪ.faɪ/",
+        "ipa_us": "/ˈspes.ə.faɪ/",
         "zh": "明確說明",
         "definition": "to state or mention something clearly",
         "example": "Please specify the exact time and place of the meeting.",
@@ -36865,8 +37145,8 @@
     "senses": [
       {
         "pos": "verb",
-        "ipa_uk": "/ˈpenɪtreɪt/",
-        "ipa_us": "/ˈpenɪtreɪt/",
+        "ipa_uk": "/ˈpen.ɪ.treɪt/",
+        "ipa_us": "/ˈpen.ə.treɪt/",
         "zh": "穿透，滲入",
         "definition": "to go through something or into something",
         "example": "The sunlight penetrated through the window and lit up the room.",
@@ -36917,8 +37197,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈæŋkəl/",
-        "ipa_us": "/ˈæŋkəl/",
+        "ipa_uk": "/ˈæŋ.kəl/",
+        "ipa_us": "/ˈæŋ.kəl/",
         "zh": "腳踝",
         "definition": "the joint between the foot and the leg",
         "example": "He twisted his ankle while playing football.",
@@ -37093,8 +37373,8 @@
     "senses": [
       {
         "pos": "adjective",
-        "ipa_uk": "/aɪˈdiːəl/",
-        "ipa_us": "/aɪˈdiːəl/",
+        "ipa_uk": "/aɪˈdɪəl/",
+        "ipa_us": "/aɪˈdiː.əl/",
         "zh": "理想的",
         "definition": "perfect or best possible",
         "example": "She is the ideal candidate for the job.",
@@ -37119,8 +37399,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈdaɪəɡræm/",
-        "ipa_us": "/ˈdaɪəɡræm/",
+        "ipa_uk": "/ˈdaɪ.ə.ɡræm/",
+        "ipa_us": "/ˈdaɪ.ə.ɡræm/",
         "zh": "圖表",
         "definition": "a drawing or diagram that explains something",
         "example": "The teacher used a diagram to explain the human heart.",
@@ -37144,8 +37424,8 @@
     "senses": [
       {
         "pos": "adjective",
-        "ipa_uk": "/ˈfænsi/",
-        "ipa_us": "/ˈfænsi/",
+        "ipa_uk": "/ˈfæn.si/",
+        "ipa_us": "/ˈfæn.si/",
         "zh": "華麗的",
         "definition": "expensive or elaborate",
         "example": "She wore a fancy dress to the party.",
@@ -37169,8 +37449,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈprɒspekt/",
-        "ipa_us": "/ˈprɑːspekt/",
+        "ipa_uk": "/ˈprɒs.pekt/",
+        "ipa_us": "/ˈprɑː.spekt/",
         "zh": "前景",
         "definition": "the possibility of something happening in the future",
         "example": "The prospect of a new job excites him.",
@@ -37194,8 +37474,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/məˈnɒrəti/",
-        "ipa_us": "/məˈnɔːrəti/",
+        "ipa_uk": "/maɪˈnɒr.ə.ti/",
+        "ipa_us": "/məˈnɔːr.ə.t̬i/",
         "zh": "少數群體",
         "definition": "a group of people who are smaller in number than the majority",
         "example": "The minority group has been fighting for equal rights.",
@@ -37219,8 +37499,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈprezəns/",
-        "ipa_us": "/ˈprezəns/",
+        "ipa_uk": "/ˈprez.əns/",
+        "ipa_us": "/ˈprez.əns/",
         "zh": "存在",
         "definition": "the state of being somewhere or being present",
         "example": "Her presence made the room feel more comfortable.",
@@ -37244,8 +37524,8 @@
     "senses": [
       {
         "pos": "adjective",
-        "ipa_uk": "/kənˈtɪnjuəl/",
-        "ipa_us": "/kənˈtɪnjuəl/",
+        "ipa_uk": "/kənˈtɪn.ju.əl/",
+        "ipa_us": "/kənˈtɪn.ju.əl/",
         "zh": "持續的",
         "definition": "happening continuously or repeatedly",
         "example": "The continual noise from the construction site is annoying.",
@@ -37269,8 +37549,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈfaʊntən/",
-        "ipa_us": "/ˈfaʊntən/",
+        "ipa_uk": "/ˈfaʊn.tɪn/",
+        "ipa_us": "/ˈfaʊn.tən/",
         "zh": "噴泉",
         "definition": "a natural or artificial source of water that flows from the ground",
         "example": "The fountain in the park is a popular spot for tourists.",
@@ -37319,8 +37599,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈtaɪpˌraɪtə/",
-        "ipa_us": "/ˈtaɪpˌraɪtər/",
+        "ipa_uk": "/ˈtaɪpˌraɪ.tər/",
+        "ipa_us": "/ˈtaɪpˌraɪ.t̬ɚ/",
         "zh": "打字機",
         "definition": "a machine used for typing",
         "example": "The typewriter was widely used before computers became popular.",
@@ -37424,8 +37704,8 @@
     "senses": [
       {
         "pos": "verb",
-        "ipa_uk": "/əbˈlaɪdʒ/",
-        "ipa_us": "/əbˈlaɪdʒ/",
+        "ipa_uk": "/əˈblaɪdʒ/",
+        "ipa_us": "/əˈblaɪdʒ/",
         "zh": "迫使某人做某事",
         "definition": "to force someone to do something",
         "example": "The law obliges all drivers to wear seat belts.",
@@ -37449,8 +37729,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˌɒblɪˈɡeɪʃn/",
-        "ipa_us": "/ˌɑːblɪˈɡeɪʃn/",
+        "ipa_uk": "/ˌɒb.lɪˈɡeɪ.ʃən/",
+        "ipa_us": "/ˌɑː.bləˈɡeɪ.ʃən/",
         "zh": "義務",
         "definition": "a thing that you are required to do as part of a job, duty, or promise",
         "example": "It is your obligation to pay taxes.",
@@ -37475,8 +37755,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˌɪnɪˈʃətɪv/",
-        "ipa_us": "/ˌɪnɪˈʃətɪv/",
+        "ipa_uk": "/ɪˈnɪʃ.ə.tɪv/",
+        "ipa_us": "/ɪˈnɪʃ.ə.t̬ɪv/",
         "zh": "主動性",
         "definition": "the quality of being active and taking action without being forced to do so",
         "example": "The company praised the initiative of the new manager.",
@@ -37501,8 +37781,8 @@
     "senses": [
       {
         "pos": "adjective",
-        "ipa_uk": "/ˌrezɪˈdenʃəl/",
-        "ipa_us": "/ˌrezɪˈdenʃəl/",
+        "ipa_uk": "/ˌrez.ɪˈden.ʃəl/",
+        "ipa_us": "/ˌrez.əˈden.ʃəl/",
         "zh": "住宅的",
         "definition": "relating to a house or apartment where people live",
         "example": "The school is located in a residential area.",
@@ -37527,8 +37807,8 @@
     "senses": [
       {
         "pos": "adjective",
-        "ipa_uk": "/ˌsaɪkəˈlɒdʒɪkəl/",
-        "ipa_us": "/ˌsaɪkəˈlɑːdʒɪkəl/",
+        "ipa_uk": "/ˌsaɪ.kəˈlɒdʒ.ɪ.kəl/",
+        "ipa_us": "/ˌsaɪ.kəˈlɑː.dʒɪ.kəl/",
         "zh": "心理的",
         "definition": "relating to the mind or mental processes",
         "example": "The patient is receiving psychological treatment.",
@@ -37582,8 +37862,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈkæməl/",
-        "ipa_us": "/ˈkæməl/",
+        "ipa_uk": "/ˈkæm.əl/",
+        "ipa_us": "/ˈkæm.əl/",
         "zh": "駱駝",
         "definition": "a large animal with a hump on its back that lives in hot desert areas",
         "example": "Camels can carry heavy loads across the desert.",
@@ -37635,8 +37915,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/əˈtrækʃn/",
-        "ipa_us": "/əˈtrækʃn/",
+        "ipa_uk": "/əˈtræk.ʃən/",
+        "ipa_us": "/əˈtræk.ʃən/",
         "zh": "吸引",
         "definition": "something that attracts people or things",
         "example": "The museum is a major tourist attraction.",
@@ -37661,8 +37941,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/dʒɪˈɒmətri/",
-        "ipa_us": "/dʒɪˈɑːmətri/",
+        "ipa_uk": "/dʒiˈɒm.ə.tri/",
+        "ipa_us": "/dʒiˈɑː.mə.tri/",
         "zh": "幾何學",
         "definition": "the branch of mathematics that deals with the properties of shapes and sizes of objects",
         "example": "Students study geometry in high school.",
@@ -37739,8 +38019,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈraɪət/",
-        "ipa_us": "/ˈraɪət/",
+        "ipa_uk": "/ˈraɪ.ət/",
+        "ipa_us": "/ˈraɪ.ət/",
         "zh": "暴動",
         "definition": "a violent and disorderly crowd",
         "example": "The police dispersed the riot with tear gas.",
@@ -37773,8 +38053,8 @@
       },
       {
         "pos": "noun",
-        "ipa_uk": "/ˈsʌspekt/",
-        "ipa_us": "/ˈsʌspekt/",
+        "ipa_uk": "/ˈsʌs.pekt/",
+        "ipa_us": "/ˈsʌs.pekt/",
         "zh": "嫌疑犯",
         "definition": "a person who is suspected of having committed a crime",
         "example": "The suspect was arrested last night.",
@@ -37826,8 +38106,8 @@
     "senses": [
       {
         "pos": "adjective",
-        "ipa_uk": "/ˈwɜːðwaɪl/",
-        "ipa_us": "/ˈwɜːrθwaɪl/",
+        "ipa_uk": "/ˌwɜːθˈwaɪl/",
+        "ipa_us": "/ˌwɜːrθˈwaɪl/",
         "zh": "值得的",
         "definition": "worth the time, effort, or money that is spent on it",
         "example": "The trip was worthwhile despite the long journey.",
@@ -37879,8 +38159,8 @@
     "senses": [
       {
         "pos": "adjective",
-        "ipa_uk": "/ˈvælɪd/",
-        "ipa_us": "/ˈvælɪd/",
+        "ipa_uk": "/ˈvæl.ɪd/",
+        "ipa_us": "/ˈvæl.ɪd/",
         "zh": "有效的；正確的",
         "definition": "correct or acceptable according to the rules or standards",
         "example": "The answer is valid according to the instructions.",
@@ -37904,8 +38184,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈfæbrɪk/",
-        "ipa_us": "/ˈfæbrɪk/",
+        "ipa_uk": "/ˈfæb.rɪk/",
+        "ipa_us": "/ˈfæb.rɪk/",
         "zh": "布料",
         "definition": "a material made by weaving threads together",
         "example": "This dress is made of silk fabric.",
@@ -38033,8 +38313,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈpæʃən/",
-        "ipa_us": "/ˈpæʃən/",
+        "ipa_uk": "/ˈpæʃ.ən/",
+        "ipa_us": "/ˈpæʃ.ən/",
         "zh": "熱情；激情",
         "definition": "a strong feeling of interest or enthusiasm for something",
         "example": "She has a passion for painting.",
@@ -38067,6 +38347,31 @@
       }
     ],
     "pron_tip": "注意 /səˈsteɪn/ 的發音，不要吞掉 /t/。",
+    "spelling_trap": ""
+  },
+  {
+    "word": "scout",
+    "type": "word",
+    "sources": [
+      "PTE-Basic"
+    ],
+    "list_no": 1352,
+    "cefr": "A2",
+    "topics": [
+      "daily-life"
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "ipa_uk": "/skaʊt/",
+        "ipa_us": "/skaʊt/",
+        "zh": "探子；偵察兵",
+        "definition": "a person who goes ahead of a group to look for dangers or to find a way forward",
+        "example": "The scouts were sent ahead to check the terrain.",
+        "example_zh": "探子被派去檢查地形。"
+      }
+    ],
+    "pron_tip": "注意 /skaut/ 的發音，不要發成 /skoʊt/。",
     "spelling_trap": ""
   },
   {
@@ -38162,8 +38467,8 @@
     "senses": [
       {
         "pos": "adjective",
-        "ipa_uk": "/ˈneɪkɪd/",
-        "ipa_us": "/ˈneɪkɪd/",
+        "ipa_uk": "/ˈneɪ.kɪd/",
+        "ipa_us": "/ˈneɪ.kɪd/",
         "zh": "赤裸的；無遮蓋的",
         "definition": "not wearing any clothes",
         "example": "The child was playing naked in the garden.",
@@ -38243,8 +38548,8 @@
     "senses": [
       {
         "pos": "adjective",
-        "ipa_uk": "/əˈbʌndənt/",
-        "ipa_us": "/əˈbʌndənt/",
+        "ipa_uk": "/əˈbʌn.dənt/",
+        "ipa_us": "/əˈbʌn.dənt/",
         "zh": "豐富的；大量的",
         "definition": "available in large quantities",
         "example": "The region is abundant in natural resources.",
@@ -38268,8 +38573,8 @@
     "senses": [
       {
         "pos": "noun",
-        "ipa_uk": "/ˈsʌplɪmənt/",
-        "ipa_us": "/ˈsʌplɪmənt/",
+        "ipa_uk": "/ˈsʌp.lɪ.mənt/",
+        "ipa_us": "/ˈsʌp.lə.mənt/",
         "zh": "補充劑；補充物",
         "definition": "a substance that is taken to improve health or provide nutrients",
         "example": "He takes a vitamin supplement every day.",
