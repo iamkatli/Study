@@ -72,12 +72,28 @@ main{max-width:760px;margin:0 auto;padding:14px 16px 90px}
 .item .z{grid-column:1/-1;font-size:15px}
 .item .flag{font-size:12px;color:var(--pink);font-weight:700;align-self:start}
 .empty{color:var(--mute);text-align:center;padding:30px 0}
+.item .ck{display:none;font-size:20px;line-height:1}
+.bulkon .item{grid-template-columns:auto minmax(0,1fr) auto}
+.bulkon .item .ck{display:block;grid-row:1/3;align-self:center;color:var(--mute)}
+.bulkon .item .z{grid-column:2/-1}
+.bulkon .item.pick{border-color:var(--pink);background:color-mix(in srgb,var(--pink) 8%,var(--card))}
+.bulkon .item.pick .ck{color:var(--pink)}
+.bulk{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.12);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.bulk .in{max-width:760px;margin:0 auto;display:grid;gap:8px}
+.bulk .r{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.bulk .r>b{min-width:52px}
+.bulk button{min-height:36px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+.bulk button.on{background:var(--sea);color:#fff;border-color:var(--sea)}
+.bulk input,.bulk select{min-height:36px;padding:0 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;flex:1;min-width:120px}
+.bulkon main{padding-bottom:300px}
+.bulkon .toast{bottom:240px}
 </style>
 <main>
 <section id="v-list">
   <div class="search">
     <input id="q" type="search" placeholder="搜尋單字、中文或標籤…" autocomplete="off" aria-label="搜尋">
     <button class="fbtn" id="fToggle" aria-expanded="false">篩選</button>
+    <button class="fbtn" id="bToggle" aria-expanded="false">批量修改</button>
   </div>
   <div class="filters hide" id="filters">
     <h3>來源</h3><div class="tree" id="fSrc"></div>
@@ -276,6 +292,12 @@ a.cam{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px 
 .edit input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:16px;margin:4px 0 8px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:30;font-size:15px;max-width:90vw}
 </style>
+<div class="bulk hide" id="bulk"><div class="in">
+  <div class="r"><b id="bCount">已選 0 個</b><button id="bAll">全選目前結果</button><button id="bNone">清除選擇</button><button id="bUndo" disabled>↶ 復原</button><button id="bDone" class="on" style="margin-left:auto">完成</button></div>
+  <div class="r"><b>我的標籤</b><span id="bMode"><button data-m="add" class="on">加上</button><button data-m="del">移除</button></span><button data-tag="易錯">易錯</button><button data-tag="要重溫">要重溫</button><button data-tag="已掌握">已掌握</button></div>
+  <div class="r"><b>來源</b><input id="bSrc" list="bSrcList" placeholder="例如 PTE-Listening-WFD" autocomplete="off"><datalist id="bSrcList"></datalist><button id="bSrcAdd">加上</button><button id="bSrcDel">移除</button></div>
+  <div class="r"><b>難度</b><select id="bCefr"><option value="">（回復原本難度）</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select><button id="bCefrSet">設定</button></div>
+</div></div>
 <div class="sheet hide" id="sheet" role="dialog" aria-modal="true"><div id="sheetBody"></div></div>
 <div class="toast hide" id="toast"></div>
 
@@ -387,10 +409,45 @@ function render(){
   const act=[...sel.src].map(p=>p.replace('#exact','（未分類）')).concat([...sel.cefr],[...sel.topic],[...sel.mine]);
   $('#active').innerHTML=(act.length||query)?`<span>${fl.length} 個結果</span>${act.map(a=>`<span class="tag">${esc(a)}</span>`).join('')}<button class="clear" id="clr">清除篩選</button>`:'';
   const c=$('#clr');if(c)c.onclick=()=>{for(const g in sel)sel[g].clear();query='';$('#q').value='';resetDecks();buildFilters();render()};
-  $('#list').innerHTML=fl.length?fl.map(w=>`<button class="item" data-k="${esc(key(w))}"><span class="w">${esc(w.word)}</span>${hasMine(w,'易錯')?'<span class="flag">易錯</span>':hasMine(w,'已掌握')?'<span class="flag" style="color:var(--ok)">✓</span>':'<span></span>'}<span class="p ipa">${esc(firstIpa(w))}${w.cefr?' · '+esc(w.cefr):''}</span><span></span><span class="z">${esc(firstZh(w))}</span></button>`).join(''):'<p class="empty">沒有符合的字</p>';
+  $('#list').innerHTML=fl.length?fl.map(w=>`<button class="item${picked.has(key(w))?' pick':''}" data-k="${esc(key(w))}"><span class="ck">${picked.has(key(w))?'☑':'☐'}</span><span class="w">${esc(w.word)}</span>${hasMine(w,'易錯')?'<span class="flag">易錯</span>':hasMine(w,'已掌握')?'<span class="flag" style="color:var(--ok)">✓</span>':'<span></span>'}<span class="p ipa">${esc(firstIpa(w))}${w.cefr?' · '+esc(w.cefr):''}</span><span></span><span class="z">${esc(firstZh(w))}</span></button>`).join(''):'<p class="empty">沒有符合的字</p>';
 }
 const resetDecks=()=>{deck=null;dq=null};
-$('#list').addEventListener('click',e=>{const b=e.target.closest('.item');if(b)openWord(words.find(w=>key(w)===b.dataset.k))});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;
+  if(bulkOn){const k=b.dataset.k,on=!picked.has(k);on?picked.add(k):picked.delete(k);b.classList.toggle('pick',on);b.querySelector('.ck').textContent=on?'☑':'☐';bCount();return}
+  openWord(words.find(w=>key(w)===b.dataset.k))});
+
+/* ---------- bulk edit: my tags, sources, difficulty for many words at once ---------- */
+let bulkOn=false, bulkMode='add', undoSnap=null;
+const picked=new Set();
+function bCount(){$('#bCount').textContent='已選 '+picked.size+' 個'}
+function setBulk(on){bulkOn=on;document.body.classList.toggle('bulkon',on);$('#bulk').classList.toggle('hide',!on);$('#bToggle').setAttribute('aria-expanded',on);
+  if(on){$('#bSrcList').innerHTML=[...new Set(words.flatMap(w=>w.sources))].sort().map(t=>`<option value="${esc(t)}">`).join('');bCount()}
+  else picked.clear();
+  render()}
+$('#bToggle').onclick=()=>setBulk(!bulkOn);
+$('#bDone').onclick=()=>setBulk(false);
+$('#bAll').onclick=()=>{filtered().forEach(w=>picked.add(key(w)));render();bCount()};
+$('#bNone').onclick=()=>{picked.clear();render();bCount()};
+$('#bMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;bulkMode=b.dataset.m;$$('#bMode button').forEach(x=>x.classList.toggle('on',x===b))};
+function bulkApply(desc,fn,needRebuild){
+  const ws=words.filter(w=>picked.has(key(w)));
+  if(!ws.length){toast('先點選要修改的字');return}
+  undoSnap={state:JSON.parse(JSON.stringify(state)),desc};$('#bUndo').disabled=false;
+  ws.forEach(fn);save();
+  if(needRebuild)rebuild();else{resetDecks();buildFilters();render()}
+  toast(desc.replace('N',ws.length));
+}
+$('#bulk').addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;const t=b.dataset.tag;
+  if(bulkMode==='add')bulkApply(`已為 N 個字加上「${t}」`,w=>{const s=st(w);s.tags=s.tags||[];if(!s.tags.includes(t))s.tags.push(t);if(t==='已掌握')s.tags=s.tags.filter(x=>x!=='易錯')});
+  else bulkApply(`已從 N 個字移除「${t}」`,w=>{const s=st(w);s.tags=(s.tags||[]).filter(x=>x!==t)});
+});
+function srcEdit(add){const t=normTag($('#bSrc').value);if(!t){toast('先輸入來源標籤');return}
+  bulkApply(add?`已為 N 個字加上來源「${t}」`:`已從 N 個字移除來源「${t}」`,w=>{const s=st(w);const cur=w.sources.slice();
+    s.src=add?[...new Set(cur.concat(t))]:cur.filter(x=>x!==t)},true)}
+$('#bSrcAdd').onclick=()=>srcEdit(true);$('#bSrcDel').onclick=()=>srcEdit(false);
+$('#bCefrSet').onclick=()=>{const c=$('#bCefr').value;
+  bulkApply(c?`已把 N 個字的難度設為 ${c}`:'已把 N 個字的難度回復原本',w=>{const s=st(w);if(c)s.cefr=c;else{delete s.cefr;s.cefr=undefined}},true)};
+$('#bUndo').onclick=()=>{if(!undoSnap)return;state=undoSnap.state;save();rebuild();toast('已復原上一步');undoSnap=null;$('#bUndo').disabled=true};
 
 /* ---------- speech (shared/speech.js) ---------- */
 const SP=()=>window.StudySpeech||null;
