@@ -26,12 +26,13 @@
 | `vocab/index.html` | 整個 app（HTML、CSS、JS），沒有使用框架 |
 | `vocab/words.json` | 內建單字（目前 3,484 個；`list_no` 是該字所屬原表的編號，不同原表可以重複），只放單字，不放考試題目原文（見第 11 點） |
 | `vocab/manifest.json`、圖示 | 加到主畫面，`start_url` 為 `./` |
-| `vocab/sw.js` | Service worker，範圍是 `vocab/`。採 network-first 策略，並且**只會處理名稱以 `vocab-` 開頭的快取**，不會清除 PTE 的快取 |
+| `vocab/sw.js` | Service worker，範圍是 `vocab/`。採 network-first 策略，**只處理同一網站的檔案**（發音模型和程式庫由 `shared/pron.js` 自己快取，不會存兩份），並且**只會處理名稱以 `vocab-` 開頭的快取**，不會清除 PTE 的快取 |
 | `shared/speech.js` | 共用朗讀模組 `StudySpeech`，見第 7 點 |
 | `shared/recorder.js` | 共用錄音模組 `StudyRecorder`，見第 7 點 |
+| `shared/pron.js`、`shared/pron-ui.js`、`shared/phonemes.js` | 發音糾錯、顯示結果、音標表，見第 7 點和 `lab/pron/README.md` |
 
 - **不讓搜尋引擎收錄**：`index.html` 的 `<head>` 有 `<meta name="robots" content="noindex, nofollow">`（README 原則第 5 點）。
-- **Claude 預覽版**：沙盒環境，不能用麥克風，也不能連外。如果載入 `../shared/speech.js` 或 `../shared/recorder.js` 失敗，app 會改為載入 `shared/` 底下的同名檔案，只是為了讓預覽版能運作，與 GitHub Pages 無關。
+- **Claude 預覽版**：沙盒環境，不能用麥克風，也不能連外。如果載入 `../shared/` 的檔案失敗，app 會改為載入 `shared/` 底下的同名檔案，只是為了讓預覽版能運作，與 GitHub Pages 無關。
 
 ## 3. 單字資料格式（words.json）
 
@@ -153,7 +154,7 @@ JSON 陣列，每一項是一個單字、片語或句子。
 ## 7. 已完成的功能與對外介面
 
 1. **瀏覽**：搜尋英文、中文和標籤；多組篩選（來源樹、難度、主題、我的標籤）。
-2. **單字詳情**：英式和美式 🔊、慢速、例句朗讀、發音提示、拼寫陷阱；錄音對照（用 `shared/recorder.js`；單字、片語最長 5 秒，句子最長 15 秒，講完停頓 1.5 秒自動停止，有音量條；錄完自動播放一次，可以和標準讀音輪流聽，沒有自動分析；錄不到聲音時會提示）；我的標籤；修改來源和難度；連到 Cambridge 讀音拆分和 Cambridge 字典。
+2. **單字詳情**：英式和美式 🔊、慢速、例句朗讀、發音提示、拼寫陷阱；錄音對照（用 `shared/recorder.js`；單字、片語最長 5 秒，句子最長 15 秒，講完停頓 1.5 秒自動停止，有音量條；錄完自動播放一次，可以和標準讀音輪流聽，錄不到聲音時會提示）；**檢查發音**（單字和片語才有：錄音後按「🔍 檢查發音」，用 `shared/pron.js` 的 lapwing 模型按美式音標逐個音素打分，顯示每個音的結果、提示和對比卡；第一次要下載約 38 MB，之後模型已載入時，每次錄完會自動檢查；同字不同音的字可以選按哪個讀音檢查）；我的標籤；修改來源和難度；連到 Cambridge 讀音拆分和 Cambridge 字典。
 3. **字卡**：「看字」和「只聽」模式，可隨機排序，有「不熟」和「已會」按鈕。
 4. **聽寫**：逐個字母比對（LCS），用紅色標出錯誤。
 5. **設定**：口音、語音、語速；匯入 JSON；備份；刪除匯入資料；重設。
@@ -209,6 +210,18 @@ StudyRecorder.supported
 - 錄音只存在記憶體，不寫入 localStorage 或 IndexedDB，關閉頁面就會消失。將來如果要保存錄音，再另行決定資料庫名稱並更新 README 的表格。
 - 不支援 Web Audio 時仍然可以錄音，只是沒有音量條和自動停止。
 
+### `shared/pron.js`、`shared/pron-ui.js`（StudyPron、StudyPronUI）
+
+```js
+// <script src="../shared/phonemes.js"></script><script src="../shared/pron.js"></script><script src="../shared/pron-ui.js"></script>
+await StudyPron.load({ engine: 'lapwing', onProgress(f, text) {} })  // 第一次下載約 38 MB，存在 Cache Storage "study-pron"
+const res = await StudyPron.check(rec.blob, '/ˈkæn.jən/')            // rec 來自 StudyRecorder；音標用 ipa_us
+StudyPronUI.render(element, res, { say: text => StudySpeech.speak(text, { accent: 'en-US' }) })
+```
+
+- 完整介面和結果格式見各檔案開頭的註解；做法、門檻和測試結果見 `lab/pron/README.md`。
+- lapwing 模型授權只限非商業用途。
+
 ## 8. 已知限制
 
 - 手機內建語音的音質會因手機型號而不同。同字不同音的字（heteronym）只能讀出一種讀音。
@@ -218,7 +231,8 @@ StudyRecorder.supported
 ## 9. 下一階段計劃（尚未實作）
 
 1. **高音質語音**：在手機瀏覽器內運行開源 TTS 模型，並保留內建語音作為後備。
-2. **發音糾錯實驗**：進行中，見 `shared/pron.js` 和 `lab/pron/README.md`。確定可行後再接到生字卡和 PTE。
+2. **逐個音、逐個音節讀出**：在手機上運行開源語音模型（Piper），直接按音標讀出，例如 signal 拆成 sɪɡ、nəl。
+3. **調整發音糾錯的判斷標準**：按使用者的真人錄音校準 GOP 門檻。
 
 ## 10. 與 PTE app 的分工（已確定）
 

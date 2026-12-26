@@ -30,7 +30,7 @@
  *     expected: [...phones], heard: [...phones (greedy)],
  *     ops: [{ op: "ok"|"minor"|"sub"|"del"|"ins", exp, got, hint, gop?, peak? }],
  *     score: 0..100,   // share of expected phones said correctly ("minor" counts as correct)
- *     gate?, wrongWord?  // lapwing: per-frame CTC log-likelihood of the expected phones; wrongWord when it is below -0.374, nothing was heard, or score < 40
+ *     gate?, wrongWord?  // lapwing: per-frame CTC log-likelihood of the expected phones; wrongWord when it is below -0.374 (and score < 70), nothing was heard, or score < 40
  *     engine, ms
  *   }
  *
@@ -403,9 +403,10 @@
                  hint: hintFor(op, ph, got, k === exp.length - 1) });
     });
     var gate = fa.ll / lp.T, score = Math.round(good / exp.length * 100);
-    // gate is per frame, so silence around a short word can hide a wrong word: also use the score
+    // gate is per frame, so silence around a short word can hide a wrong word: also use the score.
+    // A low gate with a high score usually means extra speech or noise in the recording, not a wrong word.
     return { expected: exp, heard: heard, ops: ops, score: score,
-             gate: Math.round(gate * 1000) / 1000, wrongWord: gate < GATE || !heard.length || score < WRONG_SCORE };
+             gate: Math.round(gate * 1000) / 1000, wrongWord: (gate < GATE && score < 70) || !heard.length || score < WRONG_SCORE };
   }
 
   /* ---------- public ---------- */

@@ -2,8 +2,9 @@
 // The whole Study site shares one origin, so caches are shared too:
 // only ever touch caches whose name starts with "vocab-".
 const PREFIX = 'vocab-';
-const C = PREFIX + 'v3';
-const SHELL = ['./', 'index.html', 'words.json', 'manifest.json', 'icon-192.png', 'icon-512.png', '../shared/speech.js', '../shared/recorder.js'];
+const C = PREFIX + 'v4';
+const SHELL = ['./', 'index.html', 'words.json', 'manifest.json', 'icon-192.png', 'icon-512.png', '../shared/speech.js', '../shared/recorder.js',
+  '../shared/phonemes.js', '../shared/pron.js', '../shared/pron-ui.js'];
 
 self.addEventListener('install', e => {
   // add files one by one so a single missing file does not break installation
@@ -19,6 +20,9 @@ self.addEventListener('activate', e => {
 // Network first (so updates show up when online), cache as offline fallback.
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  // only this site's own files: the pronunciation model and its library (Hugging Face, jsDelivr)
+  // are cached by shared/pron.js itself, so do not store a second copy here
+  if (new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request)
       .then(r => { if (r && (r.ok || r.type === 'opaque')) { const cp = r.clone(); caches.open(C).then(c => c.put(e.request, cp)); } return r; })

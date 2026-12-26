@@ -10,7 +10,7 @@
 |---|---|---|---|
 | `pteex/` | PTE 題目練習：按題型練習、自動計分、錯題本 | `pteex/README.md`、`pteex/SCHEMA.md` | PTE app 的 AI |
 | `vocab/` | 生字卡：音標、朗讀、字卡、聽寫、錄音對照 | `vocab/HANDOFF.md` | 生字卡的 AI |
-| `shared/` | 兩個模組共用的程式：朗讀（`speech.js`）、錄音（`recorder.js`）、發音糾錯（`pron.js`，**實驗中**）、音標表（`phonemes.js`） | 各檔案開頭的註解 | 生字卡的 AI 先建立，改動前先通知另一方 |
+| `shared/` | 兩個模組共用的程式：朗讀（`speech.js`）、錄音（`recorder.js`）、發音糾錯（`pron.js` 和顯示結果的 `pron-ui.js`）、音標表（`phonemes.js`） | 各檔案開頭的註解 | 生字卡的 AI 先建立，改動前先通知另一方 |
 | `lab/` | 實驗頁面，不屬於任何 app，沒有連結到它們。`lab/pron/` 是發音糾錯測試頁 | `lab/pron/README.md` | 生字卡的 AI |
 
 網址：`https://iamkatli.github.io/Study/pteex/`、`https://iamkatli.github.io/Study/vocab/`
@@ -45,7 +45,7 @@
 | `vocab.prefs` | localStorage | vocab | **已停用**：首次讀取時自動搬到 `study.speech`，之後不再寫入 |
 | `study.speech` | localStorage | shared | 兩個模組共用的口音、語音、語速設定 `{ acc, voice, rate }`，經 `shared/speech.js` 的 `StudySpeech.prefs()` 和 `setPrefs()` 讀寫 |
 | `vocab-*` | Cache Storage | vocab | `vocab/sw.js` 的離線快取；只會清除 `vocab-` 開頭的快取 |
-| `study-pron` | Cache Storage | shared（實驗） | `shared/pron.js` 下載的 lapwing-small 發音模型（約 38 MB） |
+| `study-pron` | Cache Storage | shared | `shared/pron.js` 下載的 lapwing-small 發音模型（約 38 MB），生字卡和測試頁共用 |
 | `transformers-cache` | Cache Storage | shared（實驗） | `shared/pron.js` 經 transformers.js 下載的 speako 發音模型（約 355 MB），由 transformers.js 自動管理 |
 | `lab.pron.engine` | localStorage | lab | 發音測試頁選用的模型（`lapwing` 或 `speako`） |
 
@@ -69,4 +69,5 @@
 - **跳轉**：`vocab/#word-<encodeURIComponent(鍵值)>` 直接打開某個字，鍵值是 `word.trim().toLowerCase()`，例如 `vocab/#word-record`。
 - **題目連結**：單字可以有 `questions: ["WFD-1234"]` 欄位，生字卡詳情頁會顯示。
 - **共用朗讀**：`shared/speech.js`（`StudySpeech`），介面見檔案開頭的註解，或 `vocab/HANDOFF.md` 第 7 點。
+- **共用發音糾錯**：`shared/pron.js`（`StudyPron`）把錄音和字典音標逐個音素比較，`shared/pron-ui.js`（`StudyPronUI`）顯示結果和對比卡，`shared/phonemes.js`（`StudyPhonemes`）提供口型說明和對比字。模型 lapwing-small 第一次使用時下載約 38 MB，只限非商業用途。介面見各檔案開頭的註解，做法見 `lab/pron/README.md`。
 - **共用錄音**：`shared/recorder.js`（`StudyRecorder`），用瀏覽器內建的 MediaRecorder，錄音只存在記憶體，不上傳、不寫入儲存空間。支援最長時間、靜音自動停止、音量條。介面見檔案開頭的註解，或 `vocab/HANDOFF.md` 第 7 點。

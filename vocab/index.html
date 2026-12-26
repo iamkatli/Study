@@ -225,6 +225,7 @@ main{max-width:760px;margin:0 auto;padding:14px 16px 90px}
 .mine{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .rec{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
 .rec .btns button{flex:1}
+select.pronsel{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 6px;max-width:100%}
 .rec .lvl{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:8px 0 2px}
 .rec .lvl i{display:block;height:100%;width:0;background:var(--ok);transition:width .05s linear}
 .links{display:grid;gap:8px;margin-top:14px}
@@ -239,6 +240,9 @@ a.cam{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px 
 
 <script src="../shared/speech.js"></script>
 <script src="../shared/recorder.js"></script>
+<script src="../shared/phonemes.js"></script>
+<script src="../shared/pron.js"></script>
+<script src="../shared/pron-ui.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -359,8 +363,36 @@ function say(text,slow,accent){
 }
 
 /* ---------- word sheet ---------- */
-let myRec=null;
+let myRec=null, pronWord=null;
 const RC=()=>window.StudyRecorder||null;
+const PR=()=>window.StudyPron||null;
+/* ---------- pronunciation check (shared/pron.js, lapwing model, runs on the phone) ---------- */
+function pronIpas(w){ // distinct expected pronunciations; the model is American, so prefer ipa_us
+  const out=[];for(const sn of w.senses||[]){const ipa=sn.ipa_us||sn.ipa_uk;if(ipa&&!out.some(o=>o.ipa===ipa))out.push({ipa,pos:sn.pos})}return out}
+function pronBlock(w){
+  if(w.type==='sentence'||!PR()||!pronIpas(w).length)return '';
+  const ips=pronIpas(w);
+  const sel=ips.length>1?`<select id="pronSense" class="pronsel">${ips.map((o,i)=>`<option value="${i}">${esc(o.pos)} ${esc(o.ipa)}</option>`).join('')}</select>`:'';
+  const first=!PR().isLoaded('lapwing');
+  return `<div class="btns" style="margin-top:8px"><button class="btn hide" id="recCheck">🔍 檢查發音${first?'（首次下載 38 MB）':''}</button></div>${sel?`<div id="pronSenseWrap" class="hide" style="margin-top:6px">按哪個讀音檢查：${sel}</div>`:''}<div id="pronRes"></div>`;
+}
+function pronCheck(w){
+  const btn=$('#recCheck'),msg=$('#recMsg'),out=$('#pronRes'),pr=PR();
+  if(!pr||!myRec||!btn)return;
+  const ips=pronIpas(w),i=$('#pronSense')?+$('#pronSense').value:0,ipa=(ips[i]||ips[0]).ipa;
+  btn.disabled=true;
+  const loaded=pr.isLoaded('lapwing');
+  msg.textContent=loaded?'分析中…':'準備發音模型…';
+  pr.load({engine:'lapwing',onProgress:(f,t)=>{msg.textContent=t}})
+    .then(()=>{msg.textContent='分析中…';return pr.check(myRec.blob,ipa)})
+    .then(res=>{
+      if(btn!==$('#recCheck'))return; // another word opened meanwhile
+      btn.disabled=false;btn.textContent='🔍 再檢查';
+      msg.textContent='按 🔊 輪流聽標準讀音和例字，比較分別。';
+      if(window.StudyPronUI)StudyPronUI.render(out,res,{say:t=>say(t,false,'en-US')});
+    })
+    .catch(e=>{if(btn===$('#recCheck')){btn.disabled=false;msg.textContent='檢查失敗：'+(e&&e.message||e)+'。請連上網絡再試，第一次要下載模型。'}});
+}
 function openWord(w,fromHash){
   if(!w)return;
   if(!fromHash&&location.hash!==wordHash(w)){try{history.pushState(null,'',wordHash(w));pushedHash=true}catch(e){}}
@@ -384,7 +416,7 @@ function openWord(w,fromHash){
   }
   if(w.pron_tip)h+=`<div class="tip pr"><b>發音提示</b>${esc(w.pron_tip)}</div>`;
   if(w.spelling_trap)h+=`<div class="tip sp"><b>拼寫陷阱</b>${esc(w.spelling_trap)}</div>`;
-  h+=`<div class="rec"><b>錄音對照</b><p class="def" id="recMsg">先聽標準讀音，再錄自己的讀音比較。</p><div class="lvl hide" id="recLvl"><i></i></div><div class="btns"><button class="btn ghost" data-say="${esc(w.word)}">🔊 標準</button><button class="btn" id="recBtn">🎤 錄音</button><button class="btn ghost hide" id="recPlay">▶ 我的錄音</button></div></div>`;
+  h+=`<div class="rec"><b>錄音對照</b><p class="def" id="recMsg">先聽標準讀音，再錄自己的讀音比較。</p><div class="lvl hide" id="recLvl"><i></i></div><div class="btns"><button class="btn ghost" data-say="${esc(w.word)}">🔊 標準</button><button class="btn" id="recBtn">🎤 錄音</button><button class="btn ghost hide" id="recPlay">▶ 我的錄音</button></div>${pronBlock(w)}</div>`;
   h+=`<div class="mine">${MINE.map(t=>`<button class="chip" data-mine="${t}" aria-pressed="${hasMine(w,t)}">${t}</button>`).join('')}</div>`;
   h+=`<div class="meta">${w.sources.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${w.cefr?`<span class="tag">約 ${esc(w.cefr)}</span>`:''}${(w.topics||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`;
   if(w.questions&&w.questions.length)h+=`<div class="meta"><span class="tag" style="border:0;background:none;padding-left:0">出現在題目：</span>${w.questions.map(q=>`<span class="tag">${esc(q)}</span>`).join('')}</div>`;
@@ -402,6 +434,8 @@ function openWord(w,fromHash){
   $('#eSave').onclick=()=>{const s=st(w);s.src=$('#eSrc').value.split(',').map(normTag).filter(Boolean);s.cefr=$('#eCefr').value.trim().toUpperCase()||undefined;save();rebuild();closeSheet();toast('已儲存')};
   $('#recBtn').onclick=()=>toggleRec(w);
   $('#recPlay').onclick=()=>{if(myRec&&RC())RC().play(myRec)};
+  if($('#recCheck'))$('#recCheck').onclick=()=>pronCheck(w);
+  if($('#pronSense'))$('#pronSense').onchange=()=>{if(myRec)pronCheck(w)};
 }
 let pushedHash=false;
 const wordHash=w=>'#word-'+encodeURIComponent(key(w));
@@ -440,6 +474,8 @@ function toggleRec(w){
     if(myRec)r.discard(myRec);myRec=rec;
     btn.textContent='🎤 重錄';$('#recPlay').classList.remove('hide');
     msg.textContent=rec.heardSpeech?'按「標準」和「我的錄音」輪流聽，比較重音和尾音。':'好像錄不到聲音，請靠近麥克風再試。';
+    if(rec.heardSpeech&&$('#recCheck')){$('#recCheck').classList.remove('hide');$('#pronSenseWrap')&&$('#pronSenseWrap').classList.remove('hide');$('#pronRes').innerHTML='';
+      if(PR().isLoaded('lapwing'))pronCheck(w)}
     r.play(rec);
   }).catch(e=>{lvl.classList.add('hide');msg.textContent=e&&e.code==='nomic'?'找不到麥克風。':noMic});
 }
@@ -553,7 +589,7 @@ $('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.view)}
 /* ---------- start ---------- */
 fetch('words.json').then(r=>r.json()).then(d=>{base=Array.isArray(d)?d:[];rebuild();routeHash()}).catch(()=>{base=[];rebuild();$('#list').innerHTML='<p class="empty">讀取 words.json 失敗</p>'});
 function speechReady(){if(SP()){prefs=SP().prefs();SP().onVoices(loadVoices)}syncSettings();render()}
-if(!window.StudyRecorder){const sr=document.createElement('script');sr.src='shared/recorder.js';document.head.appendChild(sr)}
+for(const [g,f] of [['StudyRecorder','recorder.js'],['StudyPhonemes','phonemes.js'],['StudyPron','pron.js'],['StudyPronUI','pron-ui.js']])if(!window[g]){const sr=document.createElement('script');sr.src='shared/'+f;document.head.appendChild(sr)}
 if(SP())speechReady();else{const sc=document.createElement('script');sc.src='shared/speech.js';sc.onload=speechReady;sc.onerror=speechReady;document.head.appendChild(sc)}
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
