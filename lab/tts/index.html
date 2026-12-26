@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>音節播放實驗</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f8fc,#06182b);--card:light-dark(#fff,#0f2e4d);--ink:light-dark(#0a2540,#eef6ff);--mute:light-dark(#53677d,#9fb6cc);--line:light-dark(#d9e4ee,#1d4266);--ok:#1f9d6b;--bad:#e0445c;--warn:#d99a00}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:640px;margin:auto;padding:16px}
+h1{font-size:20px;margin:4px 0 2px}.mute{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+button,select,input{font:inherit;color:inherit}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;cursor:pointer}
+.btn.pri{background:#0a2540;color:#fff;border-color:#0a2540}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 auto}
+select,input[type=text]{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:var(--ok)}
+.ipa{font-family:"Charis SIL","Doulos SIL","Noto Sans",serif}
+.syls{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.syl{border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--bg);display:grid;gap:6px;justify-items:center}
+.syl>button{font-size:22px;font-weight:700;padding:6px 14px}
+.syl .phs{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.syl .phs button{padding:4px 9px;font-size:16px;border-radius:8px}
+.syl.on{border-color:var(--ok);box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 35%,transparent)}
+.two{display:flex;gap:8px;margin-top:10px}.two>div{flex:1;border-radius:10px;padding:10px;background:var(--bg);display:grid;gap:6px}
+.two>.exp{border:1px solid var(--ok)}.two>.got{border:1px solid var(--bad)}
+.two .sym{font-size:20px;font-weight:700}
+label.chk{display:flex;gap:6px;align-items:center;flex:0 0 auto}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>🧪 音節播放實驗</h1>
+<p class="mute">用 Piper 聲音模型直接讀音標，所以可以逐個音節、逐個音播放，也可以讀出「讀錯了的版本」。全部在手機運行，免費。第一次要下載聲音（約 61 MB，請用 Wi-Fi），之後存在手機裡。</p>
+
+<div class="card">
+  <b>1. 載入聲音</b>
+  <div class="row" style="margin-top:8px"><select id="voiceSel"></select></div>
+  <div class="row" style="margin-top:8px"><button class="btn pri" id="loadBtn">下載／載入聲音</button></div>
+  <div class="bar"><i id="loadBar"></i></div>
+  <p class="mute" id="loadMsg">尚未載入。</p>
+  <details><summary class="mute">管理已下載的聲音</summary><p class="mute" id="cacheInfo"></p><button class="btn" id="delBtn">刪除全部已下載的聲音</button></details>
+</div>
+
+<div class="card">
+  <b>2. 選一個字</b>
+  <div class="row" style="margin-top:8px"><select id="wordSel"></select></div>
+  <div class="row" style="margin-top:8px"><input type="text" id="ipaIn" class="ipa" placeholder="或者自己輸入音標，例如 /ˈsɪɡ.nəl/"></div>
+  <div class="row" style="margin-top:8px">
+    <button class="btn" id="sayWord" disabled>▶ 整個字</button>
+    <label class="chk"><input type="checkbox" id="slow"> 🐢 慢速</label>
+  </div>
+  <p class="mute" id="ipaShow"></p>
+  <div class="syls ipa" id="syls"></div>
+  <p class="mute">大字＝一個音節；下面的小字＝這個音節裡的每個音。p、t、k、b、d、ɡ 這類音不能單獨發，會加一個很輕的「ə」。</p>
+</div>
+
+<div class="card">
+  <b>3. 正確和讀錯對比</b>
+  <p class="mute">輸入讀錯的音標，例如 signal 讀成 /ˈsɪn.nəl/，或者錄音後用發音檢查找出你讀成甚麼。</p>
+  <div class="row"><input type="text" id="wrongIn" class="ipa" placeholder="讀錯的音標，例如 /ˈsɪn.nəl/"></div>
+  <div class="row" style="margin-top:8px">
+    <button class="btn" id="recBtn">🎤 錄音並檢查（用 lapwing）</button>
+  </div>
+  <p class="mute" id="recMsg"></p>
+  <div class="two">
+    <div class="exp"><b>正確</b><span class="sym ipa" id="expIpa"></span><button class="btn" id="sayExp" disabled>▶ 播放</button></div>
+    <div class="got"><b>讀錯</b><span class="sym ipa" id="gotIpa">—</span><button class="btn" id="sayGot" disabled>▶ 播放</button></div>
+  </div>
+  <p class="mute">錄音檢查時，「讀錯」是模型<b>聽到</b>的音，不一定百分百是你真正發出的音，但可以聽到「應該這樣讀，不是那樣讀」。</p>
+</div>
+
+<p class="mute">這是實驗頁面，只記住你選的聲音（lab.tts.voice），不會儲存其他紀錄。聲音模型：cori（英式，Hi-Fi TTS 資料，CC BY 4.0）、joe（美式，CC0），來自 rhasspy/piper-voices。</p>
+</main>
+<script src="../../shared/recorder.js"></script>
+<script src="../../shared/pron.js"></script>
+<script src="../../shared/tts.js"></script>
+<script src="../../shared/phonemes.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T=StudyTTS, KEY='lab.tts.voice';
+let words=[];
+$('#voiceSel').innerHTML=Object.entries(T.voices).map(([k,v])=>`<option value="${k}">${esc(v.label)}</option>`).join('');
+try{const v=localStorage.getItem(KEY);if(v&&T.voices[v])$('#voiceSel').value=v}catch(e){}
+const accent=()=>T.voices[$('#voiceSel').value].accent;
+
+fetch('../../vocab/words.json').then(r=>r.json()).then(d=>{
+  words=d.filter(w=>w.type!=='sentence'&&w.senses&&w.senses.length&&(w.senses[0].ipa_us||w.senses[0].ipa_uk));
+  const i=words.findIndex(w=>w.word==='signal');if(i>0)words.unshift(words.splice(i,1)[0]);
+  fillWords();
+}).catch(()=>{$('#wordSel').innerHTML='<option>讀取 words.json 失敗</option>'});
+function wIpa(w){const s=w.senses[0];return accent()==='US'?(s.ipa_us||s.ipa_uk):(s.ipa_uk||s.ipa_us)}
+function fillWords(){const v=$('#wordSel').value||0;$('#wordSel').innerHTML=words.map((w,i)=>`<option value="${i}">${esc(w.word)}　${esc(wIpa(w))}</option>`).join('');$('#wordSel').value=v;showWord()}
+function curIpa(){const t=$('#ipaIn').value.trim();if(t)return t;const w=words[+$('#wordSel').value];return w?wIpa(w):''}
+
+function play(ipa,el){
+  if(!T.voice()){$('#loadMsg').textContent='先載入聲音。';return}
+  T.unlock();document.querySelectorAll('.syl.on').forEach(x=>x.classList.remove('on'));if(el)el.classList.add('on');
+  T.say(ipa,{slow:$('#slow').checked}).then(()=>{if(el)el.classList.remove('on')}).catch(e=>{$('#loadMsg').textContent='播放失敗：'+(e&&e.message||e)});
+}
+function showWord(){
+  const ipa=curIpa();$('#expIpa').textContent=ipa;
+  $('#ipaShow').textContent=ipa?'送給聲音模型的音標：'+T.normalize(ipa,accent()):'';
+  const P=window.StudyPhonemes;
+  $('#syls').innerHTML=T.syllables(ipa).map(s=>{
+    const phs=StudyPron.toPhones(s);
+    return `<div class="syl"><button class="btn" data-ipa="${esc(s)}">${esc(s.replace(/[ˈˌ]/g,''))}</button><div class="phs">${phs.map(p=>`<button class="btn" data-ipa="${esc(T.phoneIpa(p))}">${esc(P?P.show(p).slice(1,-1):p)}</button>`).join('')}</div></div>`}).join('');
+}
+$('#syls').onclick=e=>{const b=e.target.closest('[data-ipa]');if(b)play(b.dataset.ipa,b.closest('.syl'))};
+$('#wordSel').onchange=()=>{$('#ipaIn').value='';showWord()};
+$('#ipaIn').oninput=showWord;
+$('#sayWord').onclick=()=>play(curIpa());
+$('#sayExp').onclick=()=>play(curIpa());
+$('#sayGot').onclick=()=>{const g=$('#wrongIn').value.trim();if(g)play(g)};
+$('#wrongIn').oninput=()=>{$('#gotIpa').textContent=$('#wrongIn').value.trim()||'—'};
+
+async function cacheInfo(){
+  const got=[];for(const k in T.voices)if(await T.isCached(k))got.push(k);
+  $('#cacheInfo').textContent='已下載：'+(got.join('、')||'沒有')+'。刪除只影響聲音，不會影響生字卡的學習紀錄。';
+}
+$('#delBtn').onclick=async()=>{try{await caches.delete('study-tts')}catch(e){}$('#loadMsg').textContent='已刪除。重新整理頁面後生效。';cacheInfo()};
+cacheInfo();
+
+$('#voiceSel').onchange=()=>{$('#loadBar').style.width='0';try{localStorage.setItem(KEY,$('#voiceSel').value)}catch(e){}fillWords();
+  $('#loadMsg').textContent=T.isLoaded($('#voiceSel').value)?'聲音已載入。':'按「下載／載入聲音」載入這個聲音。';
+  if(!T.isLoaded($('#voiceSel').value))['#sayWord','#sayExp','#sayGot'].forEach(s=>$(s).disabled=true)};
+$('#loadBtn').onclick=()=>{
+  $('#loadBtn').disabled=true;$('#loadMsg').textContent='準備中…';T.unlock();
+  T.load({voice:$('#voiceSel').value,onProgress:(f,t)=>{$('#loadBar').style.width=Math.round(f*100)+'%';$('#loadMsg').textContent=t}})
+  .then(()=>{$('#loadBtn').disabled=false;$('#loadBar').style.width='100%';$('#loadMsg').textContent='聲音已載入，按任何掣播放。';['#sayWord','#sayExp','#sayGot'].forEach(s=>$(s).disabled=false);cacheInfo()})
+  .catch(e=>{$('#loadBtn').disabled=false;$('#loadMsg').textContent='載入失敗：'+(e&&e.message||e)});
+};
+
+$('#recBtn').onclick=async()=>{
+  const r=window.StudyRecorder;
+  if(!r||!r.supported){$('#recMsg').textContent='這個瀏覽器不能錄音。';return}
+  if(r.isRecording()){r.stop();return}
+  const ipa=curIpa();if(!ipa)return;
+  r.start({maxMs:6000,silenceMs:1200,onStart:()=>{$('#recBtn').textContent='⏹ 停止';$('#recMsg').textContent='錄音中…'}})
+  .then(async rec=>{
+    $('#recBtn').textContent='🎤 錄音並檢查（用 lapwing）';
+    if(!rec.heardSpeech){$('#recMsg').textContent='好像錄不到聲音，請靠近麥克風再試。';return}
+    $('#recMsg').textContent=StudyPron.isLoaded('lapwing')?'分析中…':'載入 lapwing（第一次要下載 38 MB）…';
+    await StudyPron.load({engine:'lapwing'});
+    const w=words[+$('#wordSel').value], us=$('#ipaIn').value.trim()||(w?(w.senses[0].ipa_us||w.senses[0].ipa_uk):ipa);   // lapwing is American
+    const res=await StudyPron.check(rec.blob,us);
+    const heard=T.heardIpa(res,us);
+    $('#wrongIn').value=heard;$('#gotIpa').textContent=heard||'—';
+    $('#recMsg').textContent=`${res.score} 分。`+(res.score===100?'沒有發現讀錯的音，「讀錯」一欄就是你的讀法。':'按兩邊的「播放」比較。');
+  }).catch(e=>{$('#recBtn').textContent='🎤 錄音並檢查（用 lapwing）';$('#recMsg').textContent='失敗：'+(e&&e.message||e)});
+};
+</script>
+</body>
+</html>

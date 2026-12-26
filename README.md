@@ -10,8 +10,8 @@
 |---|---|---|---|
 | `pteex/` | PTE 題目練習：按題型練習、自動計分、錯題本 | `pteex/README.md`、`pteex/SCHEMA.md` | PTE app 的 AI |
 | `vocab/` | 生字卡：音標、朗讀、字卡、聽寫、錄音對照 | `vocab/HANDOFF.md` | 生字卡的 AI |
-| `shared/` | 兩個模組共用的程式：朗讀（`speech.js`）、錄音（`recorder.js`）、發音糾錯（`pron.js` 和顯示結果的 `pron-ui.js`）、音標表（`phonemes.js`） | 各檔案開頭的註解 | 生字卡的 AI 先建立，改動前先通知另一方 |
-| `lab/` | 實驗頁面，不屬於任何 app，沒有連結到它們。`lab/pron/` 是發音糾錯測試頁 | `lab/pron/README.md` | 生字卡的 AI |
+| `shared/` | 兩個模組共用的程式：朗讀（`speech.js`）、錄音（`recorder.js`）、發音糾錯（`pron.js` 和顯示結果的 `pron-ui.js`）、音標表（`phonemes.js`）、按音標讀出（`tts.js`） | 各檔案開頭的註解 | 生字卡的 AI 先建立，改動前先通知另一方 |
+| `lab/` | 實驗頁面，不屬於任何 app，沒有連結到它們。`lab/pron/` 是發音糾錯測試頁，`lab/tts/` 是音節播放測試頁 | `lab/pron/README.md`、`lab/tts/README.md` | 生字卡的 AI |
 
 網址：`https://iamkatli.github.io/Study/pteex/`、`https://iamkatli.github.io/Study/vocab/`
 （GitHub Pages 設定：Settings › Pages › Deploy from a branch › `main`、`/ (root)`）
@@ -50,6 +50,8 @@
 | `study-pron` | Cache Storage | shared | `shared/pron.js` 下載的 lapwing-small 發音模型（約 38 MB），生字卡和測試頁共用 |
 | `transformers-cache` | Cache Storage | shared（實驗） | `shared/pron.js` 經 transformers.js 下載的 speako 發音模型（約 355 MB），由 transformers.js 自動管理 |
 | `lab.pron.engine` | localStorage | lab | 發音測試頁選用的模型（`lapwing` 或 `speako`） |
+| `study-tts` | Cache Storage | shared | `shared/tts.js` 下載的 Piper 聲音模型（每個約 61 MB） |
+| `lab.tts.voice` | localStorage | lab | 音節播放測試頁選用的聲音（`cori` 或 `joe`） |
 
 ## 模組之間的約定
 
@@ -72,4 +74,5 @@
 - **題目連結**：單字可以有 `questions: ["WFD-1234"]` 欄位，生字卡詳情頁會顯示。
 - **共用朗讀**：`shared/speech.js`（`StudySpeech`），介面見檔案開頭的註解，或 `vocab/HANDOFF.md` 第 7 點。
 - **共用發音糾錯**：`shared/pron.js`（`StudyPron`）把錄音和字典音標逐個音素比較，`shared/pron-ui.js`（`StudyPronUI`）顯示結果和對比卡，`shared/phonemes.js`（`StudyPhonemes`）提供口型說明和對比字。模型 lapwing-small 第一次使用時下載約 38 MB，只限非商業用途。介面見各檔案開頭的註解，做法見 `lab/pron/README.md`。
+- **按音標讀出**：`shared/tts.js`（`StudyTTS`）在手機上運行 Piper 聲音模型，直接讀音標，可以讀單個音節、單個音，或者讀錯了的版本。第一次使用時下載約 61 MB。聲音 cori（英式，CC BY 4.0）和 joe（美式，CC0）的訓練資料授權容許商業用途。做法見 `lab/tts/README.md`。
 - **共用錄音**：`shared/recorder.js`（`StudyRecorder`），用瀏覽器內建的 MediaRecorder，錄音只存在記憶體，不上傳、不寫入儲存空間。支援最長時間、靜音自動停止、音量條。介面見檔案開頭的註解，或 `vocab/HANDOFF.md` 第 7 點。
