@@ -137,12 +137,24 @@ main{max-width:760px;margin:0 auto;padding:14px 16px 90px}
 </style>
 <section id="v-dict" class="hide">
   <div class="dict">
+    <div class="dtop">
+      <span class="seg" id="dOrd"><button data-o="seq" aria-pressed="false">按次序</button><button data-o="rand" aria-pressed="true">隨機</button></span>
+      <button class="fbtn" id="dFT" aria-expanded="false">範圍</button>
+      <button class="fbtn" id="dReset">重新開始</button>
+    </div>
+    <div class="filters hide" id="dF">
+      <h3>來源</h3><div class="chips" id="dSrc"></div>
+      <h3>難度（AI 估計）</h3><div class="chips" id="dCefr"></div>
+      <h3>我的標籤</h3><div class="chips" id="dMine"></div>
+      <div class="btns" style="margin-top:10px"><button class="btn ghost" id="dClr">清除範圍</button></div>
+      <p class="empty" style="margin:8px 0 0">範圍和「瀏覽」頁的篩選是同一組，改這裡，瀏覽頁和字卡也會跟著改。</p>
+    </div>
     <div class="dtop"><span id="dPos"></span><span class="score" id="dScore"></span></div>
     <div class="dplay"><button id="dPlay">🔊 播放</button><button class="slow" id="dSlow">慢速</button></div>
     <input id="dIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="聽到甚麼就打甚麼" aria-label="聽寫答案">
     <button class="primary" id="dCheck">檢查</button>
     <div class="res hide" id="dRes"></div>
-    <p class="empty" id="dNote">聽寫使用「瀏覽」頁的篩選結果。拼錯的字會自動加上「易錯」標籤。</p>
+    <p class="empty" id="dNote">拼錯的字會自動加上「易錯」標籤。想集中練錯字，可以在「範圍」選「易錯」。</p>
   </div>
 </section>
 
@@ -536,9 +548,27 @@ $('#cShuffle').onclick=e=>{shuffle=!shuffle;e.currentTarget.setAttribute('aria-p
 
 /* ---------- dictation ---------- */
 let dq=null, dj=0, dok=0, dn=0, dDone=false;
-function dDeck(){if(!dq){dq=filtered().slice().sort(()=>Math.random()-.5);dj=0;dok=0;dn=0}return dq}
+const dPrefs=Object.assign({order:'rand'},LS.get('vocab.dict',{}));
+function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function dDeck(){if(!dq){dq=filtered().slice();if(dPrefs.order==='rand')shuffleArr(dq);dj=0;dok=0;dn=0}return dq}
 function dShow(){const d=dDeck();dDone=false;$('#dRes').classList.add('hide');$('#dIn').value='';$('#dCheck').textContent='檢查';
-  $('#dPos').textContent=d.length?`${dj+1} / ${d.length}`:'沒有題目';$('#dScore').textContent=dn?`答對 ${dok} / ${dn}`:''}
+  const active=Object.values(sel).some(x=>x.size)||query.trim();
+  $('#dPos').textContent=d.length?`${dj+1} / ${d.length}${active?'（已篩選）':''}`:'沒有符合範圍的字';$('#dScore').textContent=dn?`答對 ${dok} / ${dn}`:'';
+  $$('#dOrd button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===dPrefs.order));
+  $('#dFT').textContent=active?'範圍 ●':'範圍';
+  if(!$('#dF').classList.contains('hide'))dFilters()}
+function dFilters(){ // same filter state (sel) as the browse page
+  const cnt=f=>words.filter(f).length;
+  const leaves=[...new Set(words.flatMap(w=>w.sources))].sort();
+  $('#dSrc').innerHTML=leaves.map(t=>chip('src',t,t,cnt(w=>matchSrc(w,t)))).join('');
+  $('#dCefr').innerHTML=CEFR.map(c=>{const n=cnt(w=>w.cefr===c);return n?chip('cefr',c,c,n):''}).join('');
+  $('#dMine').innerHTML=MINE.map(t=>chip('mine',t,t,cnt(w=>hasMine(w,t)))).join('');
+}
+$('#dOrd').onclick=e=>{const b=e.target.closest('button');if(!b)return;dPrefs.order=b.dataset.o;LS.set('vocab.dict',{order:dPrefs.order});dq=null;dShow()};
+$('#dFT').onclick=()=>{const f=$('#dF'),open=f.classList.toggle('hide')===false;$('#dFT').setAttribute('aria-expanded',open);if(open)dFilters()};
+$('#dF').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const g=b.dataset.g,v=b.dataset.v;sel[g].has(v)?sel[g].delete(v):sel[g].add(v);resetDecks();buildFilters();render();dShow()});
+$('#dClr').onclick=()=>{for(const g in sel)sel[g].clear();query='';$('#q').value='';resetDecks();buildFilters();render();dShow()};
+$('#dReset').onclick=()=>{dq=null;dShow();toast('已重新開始')};
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
 function diffHtml(ans,got){
   // character-level LCS highlight on the correct answer

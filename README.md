@@ -43,6 +43,7 @@
 | `pte` | IndexedDB | pte | 版本 2：`kv` 存匯入的題庫；`photos` 存寫作題的手寫相片（鍵是作答事件的 `id`） |
 | `vocab.state`、`vocab.imported` | localStorage | vocab | 學習紀錄、匯入的字，見 `vocab/HANDOFF.md` 第 6 點 |
 | `vocab.pron` | localStorage | vocab | 發音檢查設定 `{ engine: "lapwing"\|"speako", auto: true }` |
+| `vocab.dict` | localStorage | vocab | 聽寫出題次序 `{ order: "rand"\|"seq" }` |
 | `vocab.prefs` | localStorage | vocab | **已停用**：首次讀取時自動搬到 `study.speech`，之後不再寫入 |
 | `study.speech` | localStorage | shared | 兩個模組共用的口音、語音、語速設定 `{ acc, voice, rate }`，經 `shared/speech.js` 的 `StudySpeech.prefs()` 和 `setPrefs()` 讀寫 |
 | `vocab-*` | Cache Storage | vocab | `vocab/sw.js` 的離線快取；只會清除 `vocab-` 開頭的快取 |
