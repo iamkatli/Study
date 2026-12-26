@@ -24,12 +24,14 @@
  *       audio: Blob (e.g. StudyRecorder result .blob) or Float32Array @16 kHz mono
  *       ipa:   dictionary IPA such as "/ˈkæn.jən/" (Cambridge style, US preferred)
  *   StudyPron.recognize(audio)    -> Promise<{ phones, conf, ms }>   (no comparison)
- *   StudyPron.toPhones(ipa)       -> ["k","æ","n","j","ə","n"]       (dictionary IPA -> model phones)
+ *   StudyPron.toPhones(ipa, shows?) -> ["k","æ","n","j","ə","n"]     (dictionary IPA -> model phones)
+ *       shows (optional array) is filled with the dictionary form where it differs ("ɪə" for model "ɪ"), else null
  *   StudyPron.compare(expected[], heard[]) -> Result (edit distance, no audio)
  *
  *   Result = {
  *     expected: [...phones], heard: [...phones (greedy)],
- *     ops: [{ op: "ok"|"minor"|"sub"|"del"|"ins", exp, got, hint, gop?, peak? }],
+ *     ops: [{ op: "ok"|"minor"|"sub"|"del"|"ins", exp, expShow?, got, hint, gop?, peak? }],
+ *       expShow: the dictionary form when the model phone is simpler (exp "ɪ", expShow "ɪə"); show this to the user
  *     score: 0..100,   // share of expected phones said correctly ("minor" counts as correct)
  *     gate?, wrongWord?  // lapwing: per-frame CTC log-likelihood of the expected phones; wrongWord when it is below -0.374 (and score < 70), nothing was heard, or score < 40
  *     engine, ms
@@ -56,7 +58,9 @@
     'p': 'p', 'b': 'b', 't': 't', 'd': 'd', 'k': 'k', 'f': 'f', 'v': 'v', 'θ': 'θ', 'ð': 'ð',
     's': 's', 'z': 'z', 'h': 'h', 'm': 'm', 'n': 'n', 'ŋ': 'ŋ', 'l': 'l', 'w': 'w', 'j': 'j'
   };
-  function toPhones(ipa) {
+  // the model has no British centring diphthongs (ɪə eə ʊə) and writes əʊ as oʊ: remember the dictionary form for display
+  var KEEP_SHOW = { 'əʊ': 1, 'eə': 1, 'ɛə': 1, 'ɪə': 1, 'ʊə': 1 };
+  function toPhones(ipa, shows) {
     var s = String(ipa || '').normalize('NFD').split(/[,;]/)[0];            // first variant only
     s = s.replace(/\([^)]*\)/g, '').replace(/[ᵊʳ]/g, '')                     // optional sounds
          .replace(/[\/\[\].ˈˌ'ːˑ\s\u0329\u0361-]/g, '');                    // stress, length, syllabic marks
@@ -65,10 +69,10 @@
     outer: while (i < s.length) {
       for (var m = 0; m < MULTI.length; m++) {
         var k = MULTI[m][0];
-        if (s.substr(i, k.length) === k) { out.push(MULTI[m][1]); i += k.length; continue outer; }
+        if (s.substr(i, k.length) === k) { out.push(MULTI[m][1]); if (shows) shows.push(KEEP_SHOW[k] ? k : null); i += k.length; continue outer; }
       }
       var ch = s[i++];
-      if (SINGLE[ch]) out.push(SINGLE[ch]);
+      if (SINGLE[ch]) { out.push(SINGLE[ch]); if (shows) shows.push(null); }
     }
     return out;
   }
@@ -422,13 +426,21 @@
   }
 
   function check(audio, ipa) {
-    var t0 = Date.now(), exp = toPhones(ipa);
+    var t0 = Date.now(), shows = [], exp = toPhones(ipa, shows);
     return load().then(function () { return pcmOf(audio); }).then(function (pcm) {
       if (st.engine === 'speako') {
         return recognizeSpeako(pcm).then(function (r) { var res = compare(exp, r.phones); res.conf = r.conf; return res; });
       }
       return lapwingLogProbs(pcm).then(function (lp) { return gopCompare(exp, lp); });
-    }).then(function (res) { res.ms = Date.now() - t0; res.engine = st.engine; return res; });
+    }).then(function (res) {
+      var j = 0;
+      res.ops.forEach(function (o) {
+        if (o.exp == null) return;
+        var sh = shows[j++];
+        if (sh) { o.expShow = sh; if (o.hint) o.hint = o.hint.split('/' + disp(o.exp) + '/').join('/' + sh + '/'); }
+      });
+      res.ms = Date.now() - t0; res.engine = st.engine; return res;
+    });
   }
 
   // has this engine's model been downloaded before? (so it can be loaded without a big download)

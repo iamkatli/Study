@@ -32,6 +32,10 @@
     ['ɔɪ', 'ɔɪ', '雙元音 oy', '由 /ɔ/ 滑到 /ɪ/，像粵語「愛」但開頭圓唇。', ['boy', 'choice', 'noise']],
     ['aʊ', 'aʊ', '雙元音 ow', '由 /a/ 滑到 /ʊ/，嘴唇最後收圓，像粵語「拗」。', ['now', 'house', 'outward']],
     ['oʊ', 'əʊ', '雙元音 oh', '由 /o/（英式 /ə/）滑到 /ʊ/，嘴唇收圓，像英文字母「O」。', ['go', 'home', 'promote']],
+    // British centring diphthongs: not model phones (shared/pron.js checks them as ɪ / e / ʊ), used for display only
+    ['ɪə', 'ɪə', '雙元音 ear', '由 /ɪ/ 滑到 /ə/，嘴巴由微開到放鬆，英式 near、here。美式讀成 /ɪr/。', ['near', 'here', 'idea']],
+    ['eə', 'eə', '雙元音 air', '由 /e/ 滑到 /ə/，英式 hair、care。美式讀成 /er/。', ['hair', 'care', 'where']],
+    ['ʊə', 'ʊə', '雙元音 oor', '由 /ʊ/ 滑到 /ə/，英式 tour、pure；很多英國人現在讀成 /ɔː/。', ['tour', 'pure', 'cure']],
     // consonants
     ['p', 'p', 'p', '雙唇合上再爆開，送氣。字尾也要輕輕讀出。', ['pen', 'happy', 'stop']],
     ['b', 'b', 'b', '雙唇合上再爆開，聲帶振動。', ['bed', 'rabbit', 'job']],

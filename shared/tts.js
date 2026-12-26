@@ -180,7 +180,7 @@
 
   // a dictionary syllable -> its sounds, keeping diphthongs, long vowels and tʃ/dʒ together:
   // "pɪə" -> [{show:"p", ipa:"pə"}, {show:"ɪə", ipa:"ɪə"}]   (ipa = something speakable alone)
-  var UNITS = ['eɪ', 'aɪ', 'ɔɪ', 'aʊ', 'əʊ', 'oʊ', 'ɪə', 'eə', 'ʊə', 'tʃ', 'dʒ', 't̬', 'ɝː', 'ɜː', 'iː', 'uː', 'ɑː', 'ɔː'];
+  var UNITS = ['aɪə', 'aʊə', 'eɪ', 'aɪ', 'ɔɪ', 'aʊ', 'əʊ', 'oʊ', 'ɪə', 'eə', 'ʊə', 'tʃ', 'dʒ', 't̬', 'ɝː', 'ɜː', 'iː', 'uː', 'ɑː', 'ɔː'];
   var ALONE_STOP = { p: 1, b: 1, t: 1, d: 1, k: 1, 'ɡ': 1, g: 1, 'tʃ': 1, 'dʒ': 1, 't̬': 1, w: 1, j: 1, h: 1, r: 1 };
   var ALONE_HOLD = { s: 1, z: 1, f: 1, v: 1, 'θ': 1, 'ð': 1, 'ʃ': 1, 'ʒ': 1, m: 1, n: 1, 'ŋ': 1, l: 1 };
   function sounds(syl) {

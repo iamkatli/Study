@@ -47,9 +47,9 @@
   function P() { return global.StudyPhonemes || null; }
   function show(ph) { return P() ? P().show(ph).slice(1, -1) : ph; }
 
-  function side(ph, cls, label) {
-    var i = P() && P().info(ph);
-    if (!i) return '<div class="' + cls + '"><b>' + label + '</b><div class="sym">/' + esc(ph) + '/</div></div>';
+  function side(ph, cls, label, sym) {
+    var i = P() && (sym && P().info(sym) || P().info(ph));
+    if (!i) return '<div class="' + cls + '"><b>' + label + '</b><div class="sym">/' + esc(sym || ph) + '/</div></div>';
     return '<div class="' + cls + '"><b>' + label + '</b><div class="sym">' + esc(i.show) + '</div><div class="how">' + esc(i.how) + '</div></div>';
   }
   function sayBtns(words) {
@@ -57,14 +57,14 @@
   }
   function card(o) {
     var a = o.exp, b = o.op === 'sub' ? o.got : null;
-    var h = '<div class="cmp"><div class="two">' + side(a, 'exp', '應讀') + (b ? side(b, 'got', '你讀成') : '') + '</div>';
+    var h = '<div class="cmp"><div class="two">' + side(a, 'exp', '應讀', o.expShow) + (b ? side(b, 'got', '你讀成') : '') + '</div>';
     var pr = b && P() ? P().pairs(a, b) : [];
     if (pr.length) {
       h += '<div class="vs">只差一個音的字，輪流聽聽分別（左邊是 ' + esc(show(a)) + '，右邊是 ' + esc(show(b)) + '）：</div>';
       h += pr.map(function (p) { return sayBtns(p); }).join('');
     } else {
-      var ia = P() && P().info(a), ib = b && P() && P().info(b);
-      if (ia) h += '<div class="vs">有 ' + esc(show(a)) + ' 的字：</div>' + sayBtns(ia.words);
+      var ia = P() && (o.expShow && P().info(o.expShow) || P().info(a)), ib = b && P() && P().info(b);
+      if (ia) h += '<div class="vs">有 ' + esc(o.expShow || show(a)) + ' 的字：</div>' + sayBtns(ia.words);
       if (ib) h += '<div class="vs">有 ' + esc(show(b)) + ' 的字：</div>' + sayBtns(ib.words);
     }
     return h + '</div>';
@@ -77,7 +77,7 @@
       '<span class="meta">分析 ' + (res.ms / 1000).toFixed(1) + ' 秒</span></div>';
     if (res.wrongWord) h += '<p class="warn">聽起來不太像這個字，可能讀了另一個字，或錄音不清楚。</p>';
     h += '<div class="phs">' + res.ops.map(function (o) {
-      return '<span class="ph ' + o.op + '"><b>' + esc(o.exp ? show(o.exp) : '＋') + '</b><small>' + esc(o.got ? show(o.got) : '—') + '</small></span>';
+      return '<span class="ph ' + o.op + '"><b>' + esc(o.exp ? (o.expShow || show(o.exp)) : '＋') + '</b><small>' + esc(o.got ? show(o.got) : '—') + '</small></span>';
     }).join('') + '</div>';
     h += '<p class="legend">上排：應讀的音；下排：聽到的音。綠＝正確，黃＝輕微，紅＝讀錯或漏讀。</p>';
     var errs = res.ops.filter(function (o) { return o.op === 'sub' || o.op === 'del' || o.op === 'ins'; });

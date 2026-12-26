@@ -110,17 +110,17 @@ $('#sayBtn').onclick=()=>say($('#ipaIn').value.trim()?'':curWord(),.9);
 $('#slowBtn').onclick=()=>say($('#ipaIn').value.trim()?'':curWord(),.5);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,+(b.dataset.rate||.8))});
 const P=window.StudyPhonemes, show=ph=>P?P.show(ph).slice(1,-1):ph;
-function sideHtml(ph,cls,label){const i=P&&P.info(ph);if(!i)return `<div class="${cls}"><b>${label}</b><div class="sym ipa">/${esc(ph)}/</div></div>`;
+function sideHtml(ph,cls,label,sym){const i=P&&(sym&&P.info(sym)||P.info(ph));if(!i)return `<div class="${cls}"><b>${label}</b><div class="sym ipa">/${esc(sym||ph)}/</div></div>`;
   return `<div class="${cls}"><b>${label}</b><div class="sym ipa">${esc(i.show)}</div><div class="how">${esc(i.how)}</div></div>`}
 function cmpHtml(o){
   if(o.op==='ins')return '';
-  const a=o.exp,b=o.op==='sub'?o.got:null,ia=P&&P.info(a);
-  let h=`<div class="cmp"><div class="two">${sideHtml(a,'exp','應讀')}${b?sideHtml(b,'got','你讀成'):''}</div>`;
+  const a=o.exp,b=o.op==='sub'?o.got:null,ia=P&&(o.expShow&&P.info(o.expShow)||P.info(a));
+  let h=`<div class="cmp"><div class="two">${sideHtml(a,'exp','應讀',o.expShow)}${b?sideHtml(b,'got','你讀成'):''}</div>`;
   const pr=b&&P?P.pairs(a,b):[];
   if(pr.length){h+=`<div class="vs">只差一個音的字，輪流聽聽分別（左邊是 ${esc(show(a))}，右邊是 ${esc(show(b))}）：</div>`;
     h+=pr.map(p=>`<div class="say"><button class="btn" data-say="${esc(p[0])}">🔊 ${esc(p[0])}</button><button class="btn" data-say="${esc(p[1])}">🔊 ${esc(p[1])}</button></div>`).join('')}
   else{const ib=b&&P&&P.info(b);
-    if(ia)h+=`<div class="vs">有 ${esc(show(a))} 的字：</div><div class="say">${ia.words.map(w=>`<button class="btn" data-say="${esc(w)}">🔊 ${esc(w)}</button>`).join('')}</div>`;
+    if(ia)h+=`<div class="vs">有 ${esc(o.expShow||show(a))} 的字：</div><div class="say">${ia.words.map(w=>`<button class="btn" data-say="${esc(w)}">🔊 ${esc(w)}</button>`).join('')}</div>`;
     if(ib)h+=`<div class="vs">有 ${esc(show(b))} 的字：</div><div class="say">${ib.words.map(w=>`<button class="btn" data-say="${esc(w)}">🔊 ${esc(w)}</button>`).join('')}</div>`}
   return h+'</div>'}
 
@@ -172,7 +172,7 @@ function analyze(blob){
     $('#score').textContent=res.score+' 分';
     $('#timing').textContent=res.engine+' · 分析用了 '+(res.ms/1000).toFixed(1)+' 秒';
     $('#warn').classList.toggle('hide',!res.wrongWord);$('#warn').textContent='聽起來不太像這個字，可能讀了另一個字，或錄音不清楚。';
-    $('#phones').innerHTML=res.ops.map(o=>`<span class="ph ${o.op}"><b>${esc(o.exp?show(o.exp):'＋')}</b><small>${esc(o.got?show(o.got):'—')}</small>${o.gop!=null?`<small>${o.gop}</small>`:''}</span>`).join('');
+    $('#phones').innerHTML=res.ops.map(o=>`<span class="ph ${o.op}"><b>${esc(o.exp?(o.expShow||show(o.exp)):'＋')}</b><small>${esc(o.got?show(o.got):'—')}</small>${o.gop!=null?`<small>${o.gop}</small>`:''}</span>`).join('');
     const hs=res.ops.filter(o=>o.op==='sub'||o.op==='del'||o.op==='ins').map(o=>o.hint);
     $('#hints').innerHTML=hs.length?hs.map(h=>`<li>${esc(h)}</li>`).join(''):'<li>沒有發現明顯錯誤 👍</li>';
     $('#cmps').innerHTML=res.ops.filter(o=>o.op==='sub'||o.op==='del').map(cmpHtml).join('');
