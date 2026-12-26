@@ -70,7 +70,7 @@ label.chk{display:flex;gap:6px;align-items:center;flex:0 0 auto}
   <p class="mute" id="recMsg"></p>
   <div class="two">
     <div class="exp"><b>正確</b><span class="sym ipa" id="expIpa"></span><button class="btn" id="sayExp" disabled>▶ 播放</button></div>
-    <div class="got"><b>讀錯</b><span class="sym ipa" id="gotIpa">—</span><button class="btn" id="sayGot" disabled>▶ 播放</button></div>
+    <div class="got"><b id="gotLbl">讀錯</b><span class="sym ipa" id="gotIpa">—</span><button class="btn" id="sayGot" disabled>▶ 播放</button></div>
   </div>
   <p class="mute">錄音檢查時，「讀錯」是模型<b>聽到</b>的音，不一定百分百是你真正發出的音，但可以聽到「應該這樣讀，不是那樣讀」。</p>
 </div>
@@ -116,7 +116,7 @@ $('#ipaIn').oninput=showWord;
 $('#sayWord').onclick=()=>play(curIpa());
 $('#sayExp').onclick=()=>play(curIpa());
 $('#sayGot').onclick=()=>{const g=$('#wrongIn').value.trim();if(g)play(g)};
-$('#wrongIn').oninput=()=>{$('#gotIpa').textContent=$('#wrongIn').value.trim()||'—'};
+$('#wrongIn').oninput=()=>{$('#gotLbl').textContent='讀錯';$('#gotIpa').textContent=$('#wrongIn').value.trim()||'—'};
 
 async function cacheInfo(){
   const got=[];for(const k in T.voices)if(await T.isCached(k))got.push(k);
@@ -149,8 +149,10 @@ $('#recBtn').onclick=async()=>{
     const w=words[+$('#wordSel').value], us=$('#ipaIn').value.trim()||(w?(w.senses[0].ipa_us||w.senses[0].ipa_uk):ipa);   // lapwing is American
     const res=await StudyPron.check(rec.blob,us);
     const heard=T.heardIpa(res,us);
+    const errs=res.ops.filter(o=>o.op==='sub'||o.op==='del'||o.op==='ins');
     $('#wrongIn').value=heard;$('#gotIpa').textContent=heard||'—';
-    $('#recMsg').textContent=`${res.score} 分。`+(res.score===100?'沒有發現讀錯的音，「讀錯」一欄就是你的讀法。':'按兩邊的「播放」比較。');
+    $('#gotLbl').textContent=errs.length?'你讀成':'你的讀法（沒有讀錯）';
+    $('#recMsg').textContent=`${res.score} 分。`+(errs.length?'按兩邊的「播放」比較。':'沒有讀錯的音。右邊只是把同一組音重新排出來，寫法和字典有少少不同（例如沒有音節點、r 寫成 ɹ），讀音是一樣的。');
   }).catch(e=>{$('#recBtn').textContent='🎤 錄音並檢查（用 lapwing）';$('#recMsg').textContent='失敗：'+(e&&e.message||e)});
 };
 </script>
