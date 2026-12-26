@@ -16,8 +16,8 @@
 2. Piper 的輸入是 espeak-ng 格式的音素。程式不用 espeak，而是把字典音標轉成 espeak 的寫法（`StudyTTS.normalize`），再按 `phoneme_id_map` 轉成數字：
    - 去掉 `/`、音節點、括號；`r` → `ɹ`；`e` → `ɛ`（保留 `eɪ`、`eə`）；`ɝ` → `ɜː`；`t̬` → `ɾ`；`ᵊ`、成音節符號 → `ə`。
    - 重音符號移到元音前面（espeak 寫 `sˈɪɡnəl`，字典寫 `ˈsɪɡ.nəl`）；沒有重音符號的單音節字補上。
-   - 英式（cori，espeak `en-gb-x-rp`）：不捲舌，`ɪə` → `iə`，字尾 `i` → `ɪ`，字尾 `ə` → `ɐ`。
-   - 美式（joe，espeak `en-us`）：`əʊ` → `oʊ`，`ɜːr` → `ɜː`，`aɪr` → `aɪɚ`。
+   - 英式（espeak `en-gb-x-rp`）：不捲舌，`ɪə` → `iə`，字尾 `i` → `ɪ`，字尾 `ə` → `ɐ`。
+   - 美式（espeak `en-us`）：`əʊ` → `oʊ`，`ɜːr` → `ɜː`，`aɪr` → `aɪɚ`。
    - 結尾加 `.`，語調會自然下降。
 3. 慢速：`length_scale` × 1.7，由模型直接合成慢的聲音，不是把錄音拉長。
 4. 單個音：`StudyTTS.sounds()` 直接按字典音標拆音，雙元音（`eɪ aɪ ɔɪ aʊ əʊ oʊ ɪə eə ʊə`）、三元音（`aɪə`、`aʊə`，例如 requirement、powerful）、長元音和 `tʃ`、`dʒ` 保持一個音。已用 words.json 全部音標檢查過，沒有兩個元音被拆開。p、t、k、b、d、ɡ、tʃ、dʒ、r、w、j、h 不能單獨發，後面加 `ə`；s、m、l 等音拉長一點（加 `ː`）。
@@ -27,8 +27,12 @@
 
 | 名稱 | 口音 | 訓練資料授權 | 大小 |
 |---|---|---|---|
-| cori | 英式女聲 | Hi-Fi TTS（NVIDIA），CC BY 4.0 | 61 MB |
-| joe | 美式男聲 | CC0 | 61 MB |
+| `gb_f` | 英式女聲（cori） | Hi-Fi TTS（NVIDIA），CC BY 4.0 | 61 MB |
+| `gb_m` | 英式男聲（VCTK 說話者 p243，倫敦口音） | VCTK（愛丁堡大學），CC BY 4.0 | 77 MB |
+| `us_f` | 美式女聲（CMU ARCTIC clb） | CMU ARCTIC，可作任何用途 | 77 MB |
+| `us_m` | 美式男聲（CMU ARCTIC bdl） | 同上，和 `us_f` 是同一個檔案 | 共用 |
+
+VCTK 和 ARCTIC 是多人模型，用 `sid`（說話者編號）選人。揀人的方法：用 lapwing 辨識 14 個測試字的合成聲音，揀總分最高的。英式男聲試了 p226、p232、p243、p254、p258 和 northern_english_male，p243 最高；美式男聲 bdl 和 rms 都比 joe（CC0）高。
 
 沒有用 lessac、alan、amy、ryan 等聲音，因為它們的訓練資料只限非商業用途。
 

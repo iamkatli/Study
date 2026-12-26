@@ -75,7 +75,7 @@ label.chk{display:flex;gap:6px;align-items:center;flex:0 0 auto}
   <p class="mute">錄音檢查時，「讀錯」是模型<b>聽到</b>的音，不一定百分百是你真正發出的音，但可以聽到「應該這樣讀，不是那樣讀」。</p>
 </div>
 
-<p class="mute">這是實驗頁面，只記住你選的聲音（lab.tts.voice），不會儲存其他紀錄。聲音模型：cori（英式，Hi-Fi TTS 資料，CC BY 4.0）、joe（美式，CC0），來自 rhasspy/piper-voices。</p>
+<p class="mute">這是實驗頁面，只記住你選的聲音（lab.tts.voice），不會儲存其他紀錄。聲音模型來自 rhasspy/piper-voices：英式女聲 cori（Hi-Fi TTS，CC BY 4.0）、英式男聲 VCTK p243（愛丁堡大學 VCTK，CC BY 4.0）、美式女聲 clb 和男聲 bdl（CMU ARCTIC，可作任何用途）。</p>
 </main>
 <script src="../../shared/recorder.js"></script>
 <script src="../../shared/pron.js"></script>
@@ -119,15 +119,16 @@ $('#sayGot').onclick=()=>{const g=$('#wrongIn').value.trim();if(g)play(g)};
 $('#wrongIn').oninput=()=>{$('#gotLbl').textContent='讀錯';$('#gotIpa').textContent=$('#wrongIn').value.trim()||'—'};
 
 async function cacheInfo(){
-  const got=[];for(const k in T.voices)if(await T.isCached(k))got.push(k);
+  const got=[];for(const k in T.voices)if(await T.isCached(k))got.push(T.voices[k].label.replace(/（.*/,''));
   $('#cacheInfo').textContent='已下載：'+(got.join('、')||'沒有')+'。刪除只影響聲音，不會影響生字卡的學習紀錄。';
 }
 $('#delBtn').onclick=async()=>{try{await caches.delete('study-tts')}catch(e){}$('#loadMsg').textContent='已刪除。重新整理頁面後生效。';cacheInfo()};
 cacheInfo();
 
 $('#voiceSel').onchange=()=>{$('#loadBar').style.width='0';try{localStorage.setItem(KEY,$('#voiceSel').value)}catch(e){}fillWords();
-  $('#loadMsg').textContent=T.isLoaded($('#voiceSel').value)?'聲音已載入。':'按「下載／載入聲音」載入這個聲音。';
-  if(!T.isLoaded($('#voiceSel').value))['#sayWord','#sayExp','#sayGot'].forEach(s=>$(s).disabled=true)};
+  const v=$('#voiceSel').value;
+  if(T.isLoaded(v)){T.load({voice:v});$('#loadMsg').textContent='已切換聲音。';$('#loadBar').style.width='100%'}
+  else{$('#loadMsg').textContent='按「下載／載入聲音」載入這個聲音。';['#sayWord','#sayExp','#sayGot'].forEach(s=>$(s).disabled=true)}};
 $('#loadBtn').onclick=()=>{
   $('#loadBtn').disabled=true;$('#loadMsg').textContent='準備中…';T.unlock();
   T.load({voice:$('#voiceSel').value,onProgress:(f,t)=>{$('#loadBar').style.width=Math.round(f*100)+'%';$('#loadMsg').textContent=t}})

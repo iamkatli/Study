@@ -5,9 +5,10 @@
  * say a single syllable ("sɪɡ"), one sound, or a mispronunciation ("sɪn.nəl").
  *
  * Usage:  <script src="../shared/tts.js"></script>
- *   StudyTTS.voices                    -> { cori: {label, mb, accent, ...}, joe: {...} }
+ *   StudyTTS.voices                    -> { gb_f: {label, mb, accent, path, sid?}, gb_m, us_f, us_m }
  *   StudyTTS.load({ voice, onProgress(p, msg) }) -> Promise   (first time downloads ~60 MB)
  *   StudyTTS.isLoaded(voice) / StudyTTS.isCached(voice) -> boolean / Promise<boolean>
+ *       (voices sharing a file count as loaded/cached together; load() then switches speaker instantly)
  *   StudyTTS.voice()                   -> the loaded voice name, or null
  *   StudyTTS.unlock()                  -> call inside a tap before an await (Android/iOS audio)
  *   StudyTTS.say(ipa, { slow })        -> Promise (resolves when playback ends)
@@ -20,8 +21,10 @@
  *   StudyTTS.normalize(ipa, accent)    -> the phoneme string sent to the model
  *
  * Voices (Piper, rhasspy/piper-voices on Hugging Face; datasets with free licences):
- *   cori     en_GB  Hi-Fi TTS reader 92, CC BY 4.0
- *   joe      en_US  OHF voice datasets, CC0
+ *   gb_f  en_GB cori            Hi-Fi TTS reader 92 (NVIDIA), CC BY 4.0
+ *   gb_m  en_GB vctk, speaker p243   VCTK corpus (University of Edinburgh), CC BY 4.0
+ *   us_f  en_US arctic, speaker clb  CMU ARCTIC, CMU licence (any use)
+ *   us_m  en_US arctic, speaker bdl  CMU ARCTIC, same file as us_f
  * Storage: Cache Storage "study-tts" (voice files).
  */
 (function (global) {
@@ -30,15 +33,17 @@
   var ORT = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.bundle.min.mjs';
   var REPO = 'rhasspy/piper-voices/resolve/main/en/';
   var VOICES = {
-    cori: { label: '英式女聲 cori（61 MB）', accent: 'GB', mb: 61, path: 'en_GB/cori/medium/en_GB-cori-medium' },
-    joe: { label: '美式男聲 joe（61 MB）', accent: 'US', mb: 61, path: 'en_US/joe/medium/en_US-joe-medium' }
+    gb_f: { label: '英式女聲（61 MB）', accent: 'GB', mb: 61, path: 'en_GB/cori/medium/en_GB-cori-medium' },
+    gb_m: { label: '英式男聲（77 MB）', accent: 'GB', mb: 77, path: 'en_GB/vctk/medium/en_GB-vctk-medium', sid: 81 },        // VCTK p243
+    us_f: { label: '美式女聲（77 MB，和美式男聲共用）', accent: 'US', mb: 77, path: 'en_US/arctic/medium/en_US-arctic-medium', sid: 4 },   // CMU ARCTIC clb
+    us_m: { label: '美式男聲（77 MB，和美式女聲共用）', accent: 'US', mb: 77, path: 'en_US/arctic/medium/en_US-arctic-medium', sid: 7 }    // CMU ARCTIC bdl
   };
   var SLOW = 1.7;
   var st = { name: null, sess: null, ort: null, cfg: null, loading: null, ctx: null, src: null, mem: {} };
 
   function urls(name, host) {
     var b = (host || HF) + REPO + VOICES[name].path;
-    return { model: b + '.onnx', cfg: b + '.onnx.json' };
+    return { model: b + '.onnx', cfg: b + '.onnx.json' };   // voices sharing a file share the download
   }
 
   function cachedFetch(url, onp, asText) {
@@ -74,8 +79,9 @@
 
   function load(opts) {
     opts = opts || {};
-    var name = opts.voice && VOICES[opts.voice] ? opts.voice : 'cori';
+    var name = opts.voice && VOICES[opts.voice] ? opts.voice : 'gb_f';
     if (st.name === name && st.sess) return Promise.resolve();
+    if (st.sess && st.path === VOICES[name].path) { st.name = name; st.mem = {}; return Promise.resolve(); }   // same file, other speaker
     if (st.loading && st.loading.name === name) return st.loading.p;
     var u = urls(name, opts.host), onp = opts.onProgress;
     var p = Promise.all([
@@ -88,7 +94,7 @@
       if (opts.ortWasm) ort.env.wasm.wasmPaths = opts.ortWasm;
       if (onp) onp(1, '載入聲音…');
       return ort.InferenceSession.create(new Uint8Array(r[2]), { executionProviders: ['wasm'] }).then(function (sess) {
-        st.name = name; st.sess = sess; st.ort = ort; st.cfg = r[1]; st.mem = {}; st.loading = null;
+        st.name = name; st.path = VOICES[name].path; st.sess = sess; st.ort = ort; st.cfg = r[1]; st.mem = {}; st.loading = null;
         if (onp) onp(1, '聲音已載入');
       });
     }).catch(function (e) { st.loading = null; throw e; });
@@ -104,7 +110,7 @@
 
   /* ---------- IPA -> espeak-style phonemes the voice was trained on ---------- */
   function normalize(ipa, accent) {
-    var us = (accent || (st.name && VOICES[st.name].accent)) === 'US';
+    var us = (accent || (st.name && VOICES[st.name].accent)) === 'US';   // phoneme style: en-us or en-gb
     var s = String(ipa || '').normalize('NFD').split(/[,;]/)[0];
     s = s.replace(/\([^)]*\)/g, '').replace(/ʳ/g, '').replace(/ᵊ/g, 'ə').replace(/(\S)\u0329/g, 'ə$1')   // syllabic l/n = əl/ən
          .replace(/[\/\[\]\u0361.-]/g, '').replace(/'/g, 'ˈ').trim();
@@ -142,6 +148,7 @@
       input_lengths: new T('int64', BigInt64Array.from([BigInt(x.length)]), [1]),
       scales: new T('float32', Float32Array.from([inf.noise_scale || 0.667, (inf.length_scale || 1) * (slow ? SLOW : 1), inf.noise_w || 0.8]), [3])
     };
+    if (st.sess.inputNames.indexOf('sid') >= 0) feeds.sid = new T('int64', BigInt64Array.from([BigInt(VOICES[st.name].sid || 0)]), [1]);
     return st.sess.run(feeds).then(function (o) {
       var pcm = o[st.sess.outputNames[0]].data;
       st.mem[key] = pcm;
@@ -221,7 +228,7 @@
   }
 
   global.StudyTTS = {
-    voices: VOICES, load: load, isCached: isCached, isLoaded: function (v) { return st.name === v && !!st.sess; },
+    voices: VOICES, load: load, isCached: isCached, isLoaded: function (v) { return !!st.sess && !!VOICES[v] && st.path === VOICES[v].path; },
     voice: function () { return st.sess ? st.name : null; }, unlock: unlock, say: say, stop: stop,
     syllables: syllables, sounds: sounds, heardIpa: heardIpa, phoneIpa: phoneIpa, normalize: normalize, _synth: synth
   };
