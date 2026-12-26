@@ -107,10 +107,8 @@ function play(ipa,el){
 function showWord(){
   const ipa=curIpa();$('#expIpa').textContent=ipa;
   $('#ipaShow').textContent=ipa?'送給聲音模型的音標：'+T.normalize(ipa,accent()):'';
-  const P=window.StudyPhonemes;
-  $('#syls').innerHTML=T.syllables(ipa).map(s=>{
-    const phs=StudyPron.toPhones(s);
-    return `<div class="syl"><button class="btn" data-ipa="${esc(s)}">${esc(s.replace(/[ˈˌ]/g,''))}</button><div class="phs">${phs.map(p=>`<button class="btn" data-ipa="${esc(T.phoneIpa(p))}">${esc(P?P.show(p).slice(1,-1):p)}</button>`).join('')}</div></div>`}).join('');
+  $('#syls').innerHTML=T.syllables(ipa).map(s=>
+    `<div class="syl"><button class="btn" data-ipa="${esc(s)}">${esc(s.replace(/[ˈˌ]/g,''))}</button><div class="phs">${T.sounds(s).map(p=>`<button class="btn" data-ipa="${esc(p.ipa)}">${esc(p.show)}</button>`).join('')}</div></div>`).join('');
 }
 $('#syls').onclick=e=>{const b=e.target.closest('[data-ipa]');if(b)play(b.dataset.ipa,b.closest('.syl'))};
 $('#wordSel').onchange=()=>{$('#ipaIn').value='';showWord()};

@@ -15,6 +15,7 @@
  *   StudyTTS.stop()
  *   StudyTTS.syllables(ipa)            -> ["ˈsɪɡ", "nəl"]   (split at the dictionary's dots / stress marks)
  *   StudyTTS.heardIpa(result, ipa)     -> IPA of what StudyPron heard, with the dictionary's stress
+ *   StudyTTS.sounds(syllable)          -> [{ show: "ɪə", ipa }]   each sound of a syllable (diphthongs kept whole)
  *   StudyTTS.phoneIpa(ph)              -> a StudyPron phone ("ɹ", "ʤ", "ɝ") as something speakable alone
  *   StudyTTS.normalize(ipa, accent)    -> the phoneme string sent to the model
  *
@@ -177,6 +178,24 @@
     return s.replace(/([ˈˌ])/g, '.$1').split('.').filter(function (x) { return x && !/^[ˈˌ]$/.test(x); });
   }
 
+  // a dictionary syllable -> its sounds, keeping diphthongs, long vowels and tʃ/dʒ together:
+  // "pɪə" -> [{show:"p", ipa:"pə"}, {show:"ɪə", ipa:"ɪə"}]   (ipa = something speakable alone)
+  var UNITS = ['eɪ', 'aɪ', 'ɔɪ', 'aʊ', 'əʊ', 'oʊ', 'ɪə', 'eə', 'ʊə', 'tʃ', 'dʒ', 't̬', 'ɝː', 'ɜː', 'iː', 'uː', 'ɑː', 'ɔː'];
+  var ALONE_STOP = { p: 1, b: 1, t: 1, d: 1, k: 1, 'ɡ': 1, g: 1, 'tʃ': 1, 'dʒ': 1, 't̬': 1, w: 1, j: 1, h: 1, r: 1 };
+  var ALONE_HOLD = { s: 1, z: 1, f: 1, v: 1, 'θ': 1, 'ð': 1, 'ʃ': 1, 'ʒ': 1, m: 1, n: 1, 'ŋ': 1, l: 1 };
+  function sounds(syl) {
+    var s = String(syl || '').normalize('NFC').replace(/[\/\[\]ˈˌ.\s()ʳᵊ\u0329]/g, ''), out = [], i = 0;
+    outer: while (i < s.length) {
+      for (var u = 0; u < UNITS.length; u++) {
+        if (s.substr(i, UNITS[u].length) === UNITS[u]) { out.push(UNITS[u]); i += UNITS[u].length; continue outer; }
+      }
+      out.push(s[i++]);
+    }
+    return out.map(function (x) {
+      return { show: x, ipa: x === 't̬' ? 'ɾə' : x + (ALONE_STOP[x] ? 'ə' : ALONE_HOLD[x] ? 'ː' : '') };
+    });
+  }
+
   // StudyPron phones -> IPA the voice understands
   var PH = { 'ɹ': 'ɹ', 'ʤ': 'dʒ', 'ʧ': 'tʃ', 'ɝ': 'ɜː', 'g': 'ɡ', 'i': 'iː', 'u': 'uː', 'ɑ': 'ɑː', 'ɾ': 't' };
   function ph2ipa(p) { return PH[p] || p; }
@@ -204,6 +223,6 @@
   global.StudyTTS = {
     voices: VOICES, load: load, isCached: isCached, isLoaded: function (v) { return st.name === v && !!st.sess; },
     voice: function () { return st.sess ? st.name : null; }, unlock: unlock, say: say, stop: stop,
-    syllables: syllables, heardIpa: heardIpa, phoneIpa: phoneIpa, normalize: normalize, _synth: synth
+    syllables: syllables, sounds: sounds, heardIpa: heardIpa, phoneIpa: phoneIpa, normalize: normalize, _synth: synth
   };
 })(typeof window !== 'undefined' ? window : this);
