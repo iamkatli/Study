@@ -31,6 +31,8 @@ select,input[type=text]{width:100%;padding:10px;border:1px solid var(--line);bor
 .two .sym{font-size:20px;font-weight:700}
 label.chk{display:flex;gap:6px;align-items:center;flex:0 0 auto}
 .hide{display:none}
+.busy{opacity:.55;position:relative}.busy::after{content:'⏳';font-size:12px;position:absolute;top:-6px;right:-6px}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#0a2540;color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;max-width:90%}
 </style>
 </head>
 <body>
@@ -78,6 +80,7 @@ label.chk{display:flex;gap:6px;align-items:center;flex:0 0 auto}
 
 <p class="mute">這是實驗頁面，只記住你選的聲音（lab.tts.voice），不會儲存其他紀錄。聲音模型來自 rhasspy/piper-voices：英式女聲 cori（Hi-Fi TTS，CC BY 4.0）、英式男聲 VCTK p243（愛丁堡大學 VCTK，CC BY 4.0）、美式女聲 clb 和男聲 bdl（CMU ARCTIC，可作任何用途）。</p>
 </main>
+<div id="toast" class="hide"></div>
 <script src="../../shared/recorder.js"></script>
 <script src="../../shared/pron.js"></script>
 <script src="../../shared/tts.js"></script>
@@ -100,24 +103,37 @@ function wIpa(w){const s=w.senses[0];return accent()==='US'?(s.ipa_us||s.ipa_uk)
 function fillWords(){const v=$('#wordSel').value||0;$('#wordSel').innerHTML=words.map((w,i)=>`<option value="${i}">${esc(w.word)}　${esc(wIpa(w))}</option>`).join('');$('#wordSel').value=v;showWord()}
 function curIpa(){const t=$('#ipaIn').value.trim();if(t)return t;const w=words[+$('#wordSel').value];return w?wIpa(w):''}
 
-function play(ipa,el){
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hide'),3000)}
+// btn: the tapped button (shows ⏳ until the sound starts); box: the syllable card to highlight while playing
+function play(ipa,btn,box){
   if(window.StudyRecorder)StudyRecorder.stopPlayback();
-  if(!T.voice()){$('#loadMsg').textContent='先載入聲音。';return}
-  T.unlock();document.querySelectorAll('.syl.on').forEach(x=>x.classList.remove('on'));if(el)el.classList.add('on');
-  T.say(ipa,{slow:$('#slow').checked}).then(()=>{if(el)el.classList.remove('on')}).catch(e=>{$('#loadMsg').textContent='播放失敗：'+(e&&e.message||e)});
+  if(!T.voice()){toast('先在第 1 步載入聲音。');return}
+  T.unlock();
+  document.querySelectorAll('.syl.on').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.busy').forEach(x=>x.classList.remove('busy'));
+  if(btn)btn.classList.add('busy');
+  const t0=Date.now();
+  T.say(ipa,{slow:$('#slow').checked,onStart:()=>{if(btn)btn.classList.remove('busy');if(box)box.classList.add('on')}})
+   .then(()=>{if(btn)btn.classList.remove('busy');if(box)box.classList.remove('on')})
+   .catch(e=>{if(btn)btn.classList.remove('busy');toast('播放失敗：'+(e&&e.message||e))});
+}
+function warm(){ // synthesize this word's clips in the background so taps play at once
+  const ipa=curIpa();if(!ipa||!T.voice())return;
+  const sy=T.syllables(ipa);T.prefetch([ipa].concat(sy),{slow:$('#slow').checked});
 }
 function showWord(){
   const ipa=curIpa();$('#expIpa').textContent=ipa;
   $('#ipaShow').textContent=ipa?'送給聲音模型的音標：'+T.normalize(ipa,accent()):'';
   $('#syls').innerHTML=T.syllables(ipa).map(s=>
     `<div class="syl"><button class="btn" data-ipa="${esc(s)}">${esc(s.replace(/[ˈˌ]/g,''))}</button><div class="phs">${T.sounds(s).map(p=>`<button class="btn" data-ipa="${esc(p.ipa)}">${esc(p.show)}</button>`).join('')}</div></div>`).join('');
+  warm();
 }
-$('#syls').onclick=e=>{const b=e.target.closest('[data-ipa]');if(b)play(b.dataset.ipa,b.closest('.syl'))};
+$('#syls').onclick=e=>{const b=e.target.closest('[data-ipa]');if(b)play(b.dataset.ipa,b,b.closest('.syl'))};
+$('#slow').onchange=warm;
 $('#wordSel').onchange=()=>{$('#ipaIn').value='';showWord()};
-$('#ipaIn').oninput=showWord;
-$('#sayWord').onclick=()=>play(curIpa());
-$('#sayExp').onclick=()=>play(curIpa());
-$('#sayGot').onclick=()=>{const g=$('#wrongIn').value.trim();if(g)play(g)};
+let ipaT=0;$('#ipaIn').oninput=()=>{clearTimeout(ipaT);ipaT=setTimeout(showWord,400)};
+$('#sayWord').onclick=e=>play(curIpa(),e.currentTarget);
+$('#sayExp').onclick=e=>play(curIpa(),e.currentTarget);
+$('#sayGot').onclick=e=>{const g=$('#wrongIn').value.trim();if(g)play(g,e.currentTarget)};
 $('#wrongIn').oninput=()=>{$('#gotLbl').textContent='讀錯';$('#gotIpa').textContent=$('#wrongIn').value.trim()||'—'};
 
 async function cacheInfo(){
@@ -129,12 +145,12 @@ cacheInfo();
 
 $('#voiceSel').onchange=()=>{$('#loadBar').style.width='0';try{localStorage.setItem(KEY,$('#voiceSel').value)}catch(e){}fillWords();
   const v=$('#voiceSel').value;
-  if(T.isLoaded(v)){T.load({voice:v});$('#loadMsg').textContent='已切換聲音。';$('#loadBar').style.width='100%'}
+  if(T.isLoaded(v)){T.load({voice:v}).then(warm);$('#loadMsg').textContent='已切換聲音。';$('#loadBar').style.width='100%'}
   else{$('#loadMsg').textContent='按「下載／載入聲音」載入這個聲音。';['#sayWord','#sayExp','#sayGot'].forEach(s=>$(s).disabled=true)}};
 $('#loadBtn').onclick=()=>{
   $('#loadBtn').disabled=true;$('#loadMsg').textContent='準備中…';T.unlock();
   T.load({voice:$('#voiceSel').value,onProgress:(f,t)=>{$('#loadBar').style.width=Math.round(f*100)+'%';$('#loadMsg').textContent=t}})
-  .then(()=>{$('#loadBtn').disabled=false;$('#loadBar').style.width='100%';$('#loadMsg').textContent='聲音已載入，按任何掣播放。';['#sayWord','#sayExp','#sayGot'].forEach(s=>$(s).disabled=false);cacheInfo()})
+  .then(()=>{$('#loadBtn').disabled=false;$('#loadBar').style.width='100%';$('#loadMsg').textContent='聲音已載入，按任何掣播放。';['#sayWord','#sayExp','#sayGot'].forEach(s=>$(s).disabled=false);cacheInfo();warm()})
   .catch(e=>{$('#loadBtn').disabled=false;$('#loadMsg').textContent='載入失敗：'+(e&&e.message||e)});
 };
 

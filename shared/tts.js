@@ -11,9 +11,10 @@
  *       (voices sharing a file count as loaded/cached together; load() then switches speaker instantly)
  *   StudyTTS.voice()                   -> the loaded voice name, or null
  *   StudyTTS.unlock()                  -> call inside a tap before an await (Android/iOS audio)
- *   StudyTTS.say(ipa, { slow })        -> Promise (resolves when playback ends)
+ *   StudyTTS.say(ipa, { slow, onStart }) -> Promise (resolves when playback ends, or at once if a newer say() took over)
  *       ipa: dictionary IPA ("/ˈsɪɡ.nəl/") or a syllable ("nəl"); slow: true = about 1.7x longer
  *   StudyTTS.stop()
+ *   StudyTTS.prefetch([ipa, ...], { slow }) -> synthesize in the background so later taps play at once
  *   StudyTTS.syllables(ipa)            -> ["ˈsɪɡ", "nəl"]   (split at the dictionary's dots / stress marks)
  *   StudyTTS.heardIpa(result, ipa)     -> IPA of what StudyPron heard, with the dictionary's stress
  *   StudyTTS.sounds(syllable)          -> [{ show: "ɪə", ipa }]   each sound of a syllable (diphthongs kept whole)
@@ -39,7 +40,8 @@
     us_m: { label: '美式男聲（77 MB，和美式女聲共用）', accent: 'US', mb: 77, path: 'en_US/arctic/medium/en_US-arctic-medium', sid: 7 }    // CMU ARCTIC bdl
   };
   var SLOW = 1.7;
-  var st = { name: null, sess: null, ort: null, cfg: null, loading: null, ctx: null, src: null, mem: {} };
+  var st = { name: null, sess: null, ort: null, cfg: null, loading: null, ctx: null, src: null, mem: {}, memKeys: [], q: Promise.resolve(), ticket: 0 };
+  var MEM_MAX = 80;   // synthesized clips kept in memory
 
   function urls(name, host) {
     var b = (host || HF) + REPO + VOICES[name].path;
@@ -81,7 +83,7 @@
     opts = opts || {};
     var name = opts.voice && VOICES[opts.voice] ? opts.voice : 'gb_f';
     if (st.name === name && st.sess) return Promise.resolve();
-    if (st.sess && st.path === VOICES[name].path) { st.name = name; st.mem = {}; return Promise.resolve(); }   // same file, other speaker
+    if (st.sess && st.path === VOICES[name].path) { st.name = name; st.mem = {}; st.memKeys = []; return Promise.resolve(); }   // same file, other speaker
     if (st.loading && st.loading.name === name) return st.loading.p;
     var u = urls(name, opts.host), onp = opts.onProgress;
     var p = Promise.all([
@@ -93,9 +95,13 @@
       ort.env.wasm.numThreads = global.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
       if (opts.ortWasm) ort.env.wasm.wasmPaths = opts.ortWasm;
       if (onp) onp(1, '載入聲音…');
-      return ort.InferenceSession.create(new Uint8Array(r[2]), { executionProviders: ['wasm'] }).then(function (sess) {
-        st.name = name; st.path = VOICES[name].path; st.sess = sess; st.ort = ort; st.cfg = r[1]; st.mem = {}; st.loading = null;
+      // free the previous voice first: two 60-77 MB models in the WASM heap make phones slow
+      var old = st.sess; st.sess = null; st.name = null; st.path = null; st.mem = {}; st.memKeys = [];
+      return (old && old.release ? old.release().catch(function () {}) : Promise.resolve()).then(function () {
+        return ort.InferenceSession.create(new Uint8Array(r[2]), { executionProviders: ['wasm'] }).then(function (sess) {
+        st.name = name; st.path = VOICES[name].path; st.sess = sess; st.ort = ort; st.cfg = r[1]; st.mem = {}; st.memKeys = []; st.loading = null;
         if (onp) onp(1, '聲音已載入');
+      });
       });
     }).catch(function (e) { st.loading = null; throw e; });
     st.loading = { name: name, p: p };
@@ -139,9 +145,16 @@
     return out.concat(map['$']);
   }
 
+  // one inference at a time (the WASM backend is single-threaded); results are cached
   function synth(ipa, slow) {
-    var phon = normalize(ipa), key = phon + (slow ? '|s' : '');
+    var phon = normalize(ipa), key = st.name + '|' + phon + (slow ? '|s' : '');
     if (st.mem[key]) return Promise.resolve(st.mem[key]);
+    var p = st.q.then(function () { return st.mem[key] || run(phon, slow, key); });
+    st.q = p.catch(function () {});
+    return p;
+  }
+  function run(phon, slow, key) {
+    if (!st.sess) return Promise.reject(new Error('聲音未載入'));
     var inf = st.cfg.inference || {}, x = ids(phon), T = st.ort.Tensor;
     var feeds = {
       input: new T('int64', BigInt64Array.from(x.map(BigInt)), [1, x.length]),
@@ -151,7 +164,8 @@
     if (st.sess.inputNames.indexOf('sid') >= 0) feeds.sid = new T('int64', BigInt64Array.from([BigInt(VOICES[st.name].sid || 0)]), [1]);
     return st.sess.run(feeds).then(function (o) {
       var pcm = o[st.sess.outputNames[0]].data;
-      st.mem[key] = pcm;
+      st.mem[key] = pcm; st.memKeys.push(key);
+      if (st.memKeys.length > MEM_MAX) delete st.mem[st.memKeys.shift()];
       return pcm;
     });
   }
@@ -162,19 +176,34 @@
     return st.ctx;
   }
   function unlock() { ctx(); }
+  // background synthesis, one clip at a time, so a tap never waits behind more than one prefetched clip
+  var pre = [], pumping = false;
+  function prefetch(list, opts) {
+    if (!st.sess) return;
+    pre = (list || []).map(function (ipa) { return [ipa, !!(opts && opts.slow)]; });   // replaces the old list
+    if (!pumping) pump();
+  }
+  function pump() {
+    var x = pre.shift();
+    if (!x || !st.sess) { pumping = false; return; }
+    pumping = true;
+    synth(x[0], x[1]).catch(function () {}).then(function () { setTimeout(pump, 30); });
+  }
   function stop() { if (st.src) { try { st.src.onended = null; st.src.stop(); } catch (e) {} st.src = null; } }
 
   function say(ipa, opts) {
     opts = opts || {};
     var c = ctx();
     if (!st.sess) return Promise.reject(new Error('聲音未載入'));
+    var my = ++st.ticket;                       // a newer tap wins: an older clip that finishes later is not played
+    stop();
     return synth(ipa, opts.slow).then(function (pcm) {
-      if (!c) return;
+      if (!c || my !== st.ticket) return;
       stop();
       var rate = (st.cfg.audio && st.cfg.audio.sample_rate) || 22050;
       var buf = c.createBuffer(1, pcm.length, rate); buf.getChannelData(0).set(pcm);
       var src = c.createBufferSource(); src.buffer = buf; src.connect(c.destination); st.src = src;
-      return new Promise(function (res) { src.onended = function () { if (st.src === src) st.src = null; res(); }; src.start(); });
+      return new Promise(function (res) { src.onended = function () { if (st.src === src) st.src = null; res(); }; src.start(); if (opts.onStart) opts.onStart(); });
     });
   }
 
@@ -229,7 +258,7 @@
 
   global.StudyTTS = {
     voices: VOICES, load: load, isCached: isCached, isLoaded: function (v) { return !!st.sess && !!VOICES[v] && st.path === VOICES[v].path; },
-    voice: function () { return st.sess ? st.name : null; }, unlock: unlock, say: say, stop: stop,
+    voice: function () { return st.sess ? st.name : null; }, unlock: unlock, say: say, stop: stop, prefetch: prefetch,
     syllables: syllables, sounds: sounds, heardIpa: heardIpa, phoneIpa: phoneIpa, normalize: normalize, _synth: synth
   };
 })(typeof window !== 'undefined' ? window : this);
