@@ -95,10 +95,10 @@ main{max-width:760px;margin:0 auto;padding:14px 16px 90px}
 .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
 .seg button{min-height:36px;padding:0 12px;font-size:14px;border-radius:9px}
 .seg button[aria-pressed=true]{background:var(--sea);color:#fff}
-.flash{background:var(--sea);color:#fff;border-radius:20px;min-height:46vh;display:grid;place-items:center;text-align:center;padding:24px;width:100%}
-.flash .big{font-size:clamp(34px,10vw,52px);font-weight:700;line-height:1.05;letter-spacing:-.02em}
-.flash .hint{color:var(--sky);font-size:14px;margin-top:14px}
-.flash .ear{font-size:56px}
+.flash{background:var(--sea);color:#fff;border-radius:20px;min-height:23vh;display:grid;place-items:center;text-align:center;padding:16px;width:100%;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.flash .big{font-size:clamp(28px,8vw,42px);font-weight:700;line-height:1.05;letter-spacing:-.02em}
+.flash .hint{color:var(--sky);font-size:14px;margin-top:8px}
+.flash .ear{font-size:44px}
 .back{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
 .judge{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .judge button{font-weight:700;font-size:17px;min-height:52px}
@@ -608,7 +608,7 @@ function showCard(){
   if(!d.length){$('#cFront').innerHTML='<span>沒有字卡</span>';$('#cPos').textContent='';return}
   di=(di+d.length)%d.length;const w=d[di];
   $('#cPos').textContent=`${di+1} / ${d.length}`;
-  $('#cFront').innerHTML=cmode==='see'?`<div><div class="big">${esc(w.word)}</div><div class="hint">點一下翻面</div></div>`:`<div><div class="ear">🔊</div><div class="hint">再點一下聽多次 · 長按翻面</div></div>`;
+  $('#cFront').innerHTML=cmode==='see'?`<div><div class="big">${esc(w.word)}</div><div class="hint">點一下翻面，再點一下蓋回</div></div>`:`<div><div class="ear">🔊</div><div class="hint">再點一下聽多次 · 長按翻面</div></div>`;
   if(cmode==='hear')say(w.word);
 }
 function flip(){
@@ -617,12 +617,22 @@ function flip(){
   $('#cBack').innerHTML=`<div class="shead"><h2 class="${w.type==='sentence'?'sents':''}">${esc(w.word)}</h2></div><div class="ipas"><button class="say" data-say="${esc(w.word)}">🔊 <span class="ipa">${esc(prefs.acc==='en-US'?sn.ipa_us||'':sn.ipa_uk||'')}</span></button><button class="say alt" id="cMore">詳細</button></div><p class="zh">${esc(firstZh(w))}</p>${sn.example?`<div class="ex"><button data-say="${esc(sn.example)}">🔊</button><span>${esc(sn.example)}</span></div>`:''}`;
   $('#cBack').classList.remove('hide');say(w.word);
   $('#cMore').onclick=()=>openWord(w);
+  const r=$('#cBack').getBoundingClientRect();if(r.bottom>innerHeight)$('#cBack').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
+function unflip(){flipped=false;$('#cBack').classList.add('hide')}
 $('#cBack').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
-let pressT;
-$('#cFront').addEventListener('pointerdown',()=>{pressT=setTimeout(()=>{pressT=null;flip()},500)});
-$('#cFront').addEventListener('pointerup',()=>{if(pressT){clearTimeout(pressT);pressT=null;const w=getDeck()[di];if(!w)return;if(cmode==='hear'&&!flipped)say(w.word);else flip()}});
-$('#cFront').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+// tap = flip (or, in listen mode, hear again); long press = flip in listen mode. click is used for the tap
+// because pointerup is not always delivered on phones (e.g. when the finger moves a little).
+let pressT=null, longDone=false;
+const cancelPress=()=>{if(pressT){clearTimeout(pressT);pressT=null}};
+$('#cFront').addEventListener('pointerdown',()=>{longDone=false;cancelPress();if(cmode==='hear'&&!flipped)pressT=setTimeout(()=>{pressT=null;longDone=true;flip()},500)});
+['pointerup','pointercancel','pointerleave'].forEach(t=>$('#cFront').addEventListener(t,cancelPress));
+$('#cFront').addEventListener('contextmenu',e=>e.preventDefault());
+$('#cFront').addEventListener('click',()=>{
+  if(longDone){longDone=false;return}
+  const w=getDeck()[di];if(!w)return;
+  if(cmode==='hear'&&!flipped)say(w.word);else if(flipped)unflip();else flip();
+});
 function judge(ok){const w=getDeck()[di];if(!w)return;const s=st(w);s.tags=s.tags||[];
   if(ok){s.seen=(s.seen||0)+1}else{if(!s.tags.includes('要重溫'))s.tags.push('要重溫');s.tags=s.tags.filter(t=>t!=='已掌握')}
   save();di++;showCard()}
