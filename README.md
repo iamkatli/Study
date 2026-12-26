@@ -42,6 +42,7 @@
 | `pte.v1.drafts` | localStorage | pte | 寫作題未提交的草稿（每題一份，最多 30 份，提交後刪除） |
 | `pte` | IndexedDB | pte | 版本 2：`kv` 存匯入的題庫；`photos` 存寫作題的手寫相片（鍵是作答事件的 `id`） |
 | `vocab.state`、`vocab.imported` | localStorage | vocab | 學習紀錄、匯入的字，見 `vocab/HANDOFF.md` 第 6 點 |
+| `vocab.tts` | localStorage | vocab | 逐個音節聽的聲音 `{ voice: "gb_f"\|"gb_m"\|"us_f"\|"us_m" }` |
 | `vocab.pron` | localStorage | vocab | 發音檢查設定 `{ engine: "lapwing"\|"speako", auto: true }` |
 | `vocab.dict` | localStorage | vocab | 聽寫出題次序 `{ order: "rand"\|"seq" }` |
 | `vocab.prefs` | localStorage | vocab | **已停用**：首次讀取時自動搬到 `study.speech`，之後不再寫入 |

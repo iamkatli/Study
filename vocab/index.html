@@ -191,6 +191,13 @@ main{max-width:760px;margin:0 auto;padding:14px 16px 90px}
       <p>模型在手機上運行，免費。第一次使用要下載，之後存在手機裡，可以離線使用。兩個模型都只辨識美式英語的音。</p>
     </div>
     <div class="box">
+      <h2>逐個音節聽</h2>
+      <div class="field"><label for="sTtsVoice">聲音</label><select id="sTtsVoice"></select></div>
+      <p id="sTtsInfo"></p>
+      <p>用開源的 Piper 聲音模型在手機上直接讀音標，所以可以逐個音節、逐個音播放，也可以讀出你讀錯了的版本。免費，第一次使用要下載，之後可以離線使用。美式男聲和女聲共用一個檔案。</p>
+      <div class="btns"><button class="btn ghost" id="sTtsDel">刪除已下載的聲音</button></div>
+    </div>
+    <div class="box">
       <h2>加入新字</h2>
       <p>把其他 AI 產生的 JSON 檔匯入。相同的字會自動合併，來源標籤全部保留。</p>
       <div class="btns">
@@ -242,6 +249,17 @@ main{max-width:760px;margin:0 auto;padding:14px 16px 90px}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tag{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--card)}
 .mine{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.syl{margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.syl .row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin-top:6px}
+.syl .sy{display:grid;gap:4px;justify-items:center;border:1px solid var(--line);border-radius:12px;padding:6px;background:var(--bg)}
+.syl .sy.on{border-color:var(--sea);box-shadow:0 0 0 2px color-mix(in srgb,var(--sea) 35%,transparent)}
+.syl .sy>button{font-size:20px;font-weight:700;padding:2px 12px;min-height:40px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.syl .ph{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}
+.syl .ph button{min-height:32px;padding:0 8px;font-size:15px;border-radius:8px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.syl .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.syl label{font-size:14px;display:flex;gap:4px;align-items:center}
+.ttsrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.busy{opacity:.55;position:relative}.busy::after{content:'⏳';font-size:12px;position:absolute;top:-6px;right:-6px}
 .rec{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
 .rec .btns button{flex:1}
 select.pronsel{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 6px;max-width:100%}
@@ -262,6 +280,7 @@ a.cam{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px 
 <script src="../shared/phonemes.js"></script>
 <script src="../shared/pron.js"></script>
 <script src="../shared/pron-ui.js"></script>
+<script src="../shared/tts.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -387,6 +406,57 @@ const pronPrefs=Object.assign({engine:'lapwing',auto:true},LS.get('vocab.pron',{
 const savePron=()=>LS.set('vocab.pron',{engine:pronPrefs.engine,auto:pronPrefs.auto});
 const RC=()=>window.StudyRecorder||null;
 const PR=()=>window.StudyPron||null;
+/* ---------- syllable playback (shared/tts.js, Piper voice, runs on the phone) ---------- */
+const TT=()=>window.StudyTTS||null;
+const ttsPrefs=Object.assign({voice:'gb_f'},LS.get('vocab.tts',{}));
+if(TT()&&!TT().voices[ttsPrefs.voice])ttsPrefs.voice='gb_f';
+const ttsAcc=()=>TT()&&TT().voices[ttsPrefs.voice]?TT().voices[ttsPrefs.voice].accent:'GB';
+const senseIpa=sn=>ttsAcc()==='US'?(sn.ipa_us||sn.ipa_uk):(sn.ipa_uk||sn.ipa_us);
+let ttsSlow=false;
+function ttsPlay(ipa,btn,box){
+  const T=TT();if(!T||!ipa)return;
+  if(!T.voice()){toast('聲音未載入');return}
+  if(RC())RC().stopPlayback();if(SP())SP().stop();
+  T.unlock();$$('.busy').forEach(x=>x.classList.remove('busy'));$$('.sy.on').forEach(x=>x.classList.remove('on'));
+  if(btn)btn.classList.add('busy');
+  T.say(ipa,{slow:ttsSlow,onStart:()=>{if(btn)btn.classList.remove('busy');if(box)box.classList.add('on')}})
+   .then(()=>{if(btn)btn.classList.remove('busy');if(box)box.classList.remove('on')})
+   .catch(e=>{if(btn)btn.classList.remove('busy');toast('播放失敗：'+(e&&e.message||e))});
+}
+function sylBlock(w){
+  if(w.type==='sentence'||!TT()||!(w.senses||[]).length)return '';
+  const ipa=senseIpa(w.senses[0]);if(!ipa)return '';
+  return `<div class="syl" id="sylBox" data-ipa="${esc(ipa)}"><div class="top"><b>逐個音節聽 <span class="ipa" style="font-weight:400;color:var(--mute)">${esc(ipa)}</span></b><label><input type="checkbox" id="sylSlow"${ttsSlow?' checked':''}> 🐢 慢速</label></div><div id="sylBody"></div></div>`;
+}
+function sylRender(){ // fill #sylBody: download button, or syllable + sound buttons
+  const T=TT(),box=$('#sylBox');if(!T||!box)return;const ipa=box.dataset.ipa,body=$('#sylBody'),v=T.voices[ttsPrefs.voice];
+  if(!T.isLoaded(ttsPrefs.voice)){
+    T.isCached(ttsPrefs.voice).then(c=>{
+      if(box!==$('#sylBox'))return;
+      body.innerHTML=`<div class="row"><button class="btn ghost" id="sylLoad">🔈 ${c?'載入聲音':'下載聲音（首次 '+v.mb+' MB，建議用 Wi-Fi）'}</button></div><p class="def" id="sylMsg" style="margin:6px 0 0"></p>`;
+      $('#sylLoad').onclick=()=>ttsLoad();
+      if(c)ttsLoad();     // already on the phone: load without asking
+    });
+    return;
+  }
+  T.load({voice:ttsPrefs.voice});   // same file, maybe another speaker
+  body.innerHTML=`<div class="row">${T.syllables(ipa).map(s=>`<div class="sy"><button data-tts="${esc(s)}">${esc(s.replace(/[ˈˌ]/g,''))}</button><div class="ph">${T.sounds(s).map(p=>`<button data-tts="${esc(p.ipa)}">${esc(p.show)}</button>`).join('')}</div></div>`).join('')}<div class="sy"><button data-tts="${esc(ipa)}">▶ 整個字</button></div></div>`;
+  T.prefetch([ipa].concat(T.syllables(ipa)),{slow:ttsSlow});
+}
+function ttsLoad(){
+  const T=TT();if(!T)return;const b=$('#sylLoad'),m=$('#sylMsg');if(b)b.disabled=true;
+  T.unlock();
+  T.load({voice:ttsPrefs.voice,onProgress:(f,t)=>{const mm=$('#sylMsg');if(mm)mm.textContent=t}})
+   .then(()=>{sylRender();$$('.ttsrow [data-tts]').forEach(x=>x.disabled=false);$$('.ttsnote').forEach(x=>x.remove())})
+   .catch(e=>{if(b)b.disabled=false;if(m)m.textContent='載入失敗：'+(e&&e.message||e)+'。請連上網絡再試。'});
+}
+function ttsRow(res,ipaUs,sn){ // ▶ correct / ▶ what you said / ▶ my recording, under a check result
+  const T=TT();if(!T)return '';
+  const errs=res.ops.some(o=>o.op==='sub'||o.op==='del'||o.op==='ins');
+  const heard=T.heardIpa(res,ipaUs),exp=sn?senseIpa(sn):ipaUs,ok=T.isLoaded(ttsPrefs.voice),dis=ok?'':' disabled';
+  return `<div class="ttsrow"><button class="btn ghost" data-tts="${esc(exp)}"${dis}>▶ 正確</button><button class="btn ghost" data-tts="${esc(heard)}"${dis}>▶ ${errs?'你讀成':'你的讀法'}</button><button class="btn ghost" data-myrec="1">▶ 我的錄音</button></div>`+
+    (ok?'':`<p class="def ttsnote" style="margin:4px 0 0">先在上面「逐個音節聽」載入聲音，就可以播放正確讀音和你的讀法。</p>`);
+}
 /* ---------- pronunciation check (shared/pron.js, lapwing model, runs on the phone) ---------- */
 function pronIpas(w){ // distinct expected pronunciations; the model is American, so prefer ipa_us
   const out=[];for(const sn of w.senses||[]){const ipa=sn.ipa_us||sn.ipa_uk;if(ipa&&!out.some(o=>o.ipa===ipa))out.push({ipa,pos:sn.pos})}return out}
@@ -418,6 +488,8 @@ function pronCheck(w,engine,second){
       btn.disabled=false;btn.dataset.done='1';
       msg.textContent='按 🔊 輪流聽標準讀音和例字，比較分別。';
       if(window.StudyPronUI){StudyPronUI.render(out,res,{say:t=>say(t,false,'en-US')});
+        const sn=(w.senses||[]).find(x=>(x.ipa_us||x.ipa_uk)===ipa);
+        if(!second&&TT())out.insertAdjacentHTML('afterbegin',ttsRow(res,ipa,sn));
         const h=document.createElement('p');h.className='def';h.style.margin='10px 0 0';h.innerHTML='<b>'+esc(engName(eng))+'</b> 的結果';out.prepend(h)}
       if(second){btn.textContent='🔁 用 '+engName(eng)+' 再檢查';return}
       btn.textContent='🔍 再檢查';
@@ -440,6 +512,7 @@ function openWord(w,fromHash){
   }else{
     if(ipaSet.length<=1&&w.senses&&w.senses[0])h+=`<div class="ipas">${ipaBtn(w.senses[0])}<button class="say alt" data-say="${esc(w.word)}" data-slow="1">🐢 慢速</button></div>`;
     else h+=`<p class="def">⚠ 這個字的不同詞性讀音不同，請看下面各詞性的音標。手機語音只能讀出其中一種。</p>`;
+    h+=sylBlock(w);
     for(const sn of w.senses||[]){
       h+=`<div class="sense"><span class="pos">${esc(sn.pos)}</span><span class="zh">${esc(sn.zh)}</span>`;
       if(ipaSet.length>1)h+=`<div class="ipas">${ipaBtn(sn)}</div>`;
@@ -461,12 +534,17 @@ function openWord(w,fromHash){
   $('#shX').onclick=()=>closeSheet();
   $('#sheetBody').onclick=e=>{
     const b=e.target.closest('[data-say]');
-    if(b){say(b.dataset.say,!!b.dataset.slow,b.dataset.acc);return}
+    if(b){if(TT())TT().stop();say(b.dataset.say,!!b.dataset.slow,b.dataset.acc);return}
+    const t=e.target.closest('[data-tts]');
+    if(t){ttsPlay(t.dataset.tts,t,t.closest('.sy'));return}
+    if(e.target.closest('[data-myrec]')){if(myRec&&RC()){if(TT())TT().stop();RC().play(myRec)}return}
     const m=e.target.closest('[data-mine]');
     if(m){toggleMine(w,m.dataset.mine);$$('[data-mine]').forEach(x=>x.setAttribute('aria-pressed',hasMine(w,x.dataset.mine)));buildFilters();render()}
   };
   $('#eSave').onclick=()=>{const s=st(w);s.src=$('#eSrc').value.split(',').map(normTag).filter(Boolean);s.cefr=$('#eCefr').value.trim().toUpperCase()||undefined;save();rebuild();closeSheet();toast('已儲存')};
   $('#recBtn').onclick=()=>toggleRec(w);
+  if($('#sylSlow'))$('#sylSlow').onchange=e=>{ttsSlow=e.target.checked;sylRender()};
+  sylRender();
   $('#recPlay').onclick=()=>{if(myRec&&RC())RC().play(myRec)};
   if($('#recCheck')){$('#recCheck').onclick=()=>pronCheck(w);setCheckLabel()}
   if($('#pronOther'))$('#pronOther').onclick=()=>pronCheck(w,otherEng(pronPrefs.engine),true);
@@ -475,7 +553,7 @@ function openWord(w,fromHash){
 let pushedHash=false;
 const wordHash=w=>'#word-'+encodeURIComponent(key(w));
 function closeSheet(fromHash){
-  $('#sheet').classList.add('hide');if(RC()){if(RC().isRecording())RC().cancel();RC().stopPlayback()}
+  $('#sheet').classList.add('hide');if(RC()){if(RC().isRecording())RC().cancel();RC().stopPlayback()}if(TT())TT().stop();
   if(fromHash)return;
   if(location.hash.startsWith('#word-')){
     if(pushedHash){pushedHash=false;history.back()}
@@ -601,7 +679,15 @@ function syncPron(){const pr=PR();if(!pr||!$('#sPronEng'))return;
   Promise.all(Object.keys(pr.engines).map(k=>pr.isCached(k).then(c=>c?engName(k):null))).then(a=>{const d=a.filter(Boolean);$('#sPronInfo').textContent='已下載：'+(d.join('、')||'未有')})}
 $('#sPronEng').onchange=e=>{pronPrefs.engine=e.target.value;savePron();syncPron()};
 $('#sPronAuto').onchange=e=>{pronPrefs.auto=e.target.checked;savePron()};
-function syncSettings(){syncPron();$('#sAcc').value=prefs.acc;$('#sRate').value=prefs.rate;$('#sRateV').textContent=prefs.rate+'x';loadVoices()}
+function syncTts(){const T=TT();if(!T||!$('#sTtsVoice'))return;
+  if(!$('#sTtsVoice').options.length)$('#sTtsVoice').innerHTML=Object.keys(T.voices).map(k=>`<option value="${k}">${esc(T.voices[k].label)}</option>`).join('');
+  $('#sTtsVoice').value=ttsPrefs.voice;
+  Promise.all(Object.keys(T.voices).map(k=>T.isCached(k).then(c=>c?T.voices[k].label.replace(/（.*/,''):null))).then(a=>{const d=a.filter(Boolean);$('#sTtsInfo').textContent='已下載：'+(d.join('、')||'未有')})}
+if($('#sTtsVoice')){
+  $('#sTtsVoice').onchange=e=>{ttsPrefs.voice=e.target.value;LS.set('vocab.tts',{voice:ttsPrefs.voice});syncTts()};
+  $('#sTtsDel').onclick=async()=>{try{await caches.delete('study-tts')}catch(e){}toast('已刪除聲音，重新打開 app 後生效');syncTts()};
+}
+function syncSettings(){syncTts();syncPron();$('#sAcc').value=prefs.acc;$('#sRate').value=prefs.rate;$('#sRateV').textContent=prefs.rate+'x';loadVoices()}
 const savePrefs=()=>{if(SP())prefs=SP().setPrefs(prefs);else LS.set('study.speech',prefs)};
 $('#sAcc').onchange=e=>{prefs.acc=e.target.value;prefs.voice='';savePrefs();loadVoices();render()};
 $('#sVoice').onchange=e=>{prefs.voice=e.target.value;savePrefs()};
