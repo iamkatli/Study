@@ -172,6 +172,13 @@ main{max-width:760px;margin:0 auto;padding:14px 16px 90px}
       <p>iPhone：設定 › 輔助使用 › 朗讀內容 › 聲音，可下載「增強版」英文語音，音質會更好。</p>
     </div>
     <div class="box">
+      <h2>發音檢查</h2>
+      <div class="field"><label for="sPronEng">模型</label><select id="sPronEng"></select></div>
+      <div class="field"><label><input type="checkbox" id="sPronAuto"> 錄完自動檢查</label></div>
+      <p id="sPronInfo"></p>
+      <p>模型在手機上運行，免費。第一次使用要下載，之後存在手機裡，可以離線使用。兩個模型都只辨識美式英語的音。</p>
+    </div>
+    <div class="box">
       <h2>加入新字</h2>
       <p>把其他 AI 產生的 JSON 檔匯入。相同的字會自動合併，來源標籤全部保留。</p>
       <div class="btns">
@@ -363,7 +370,9 @@ function say(text,slow,accent){
 }
 
 /* ---------- word sheet ---------- */
-let myRec=null, pronWord=null;
+let myRec=null;
+const pronPrefs=Object.assign({engine:'lapwing',auto:true},LS.get('vocab.pron',{}));
+const savePron=()=>LS.set('vocab.pron',{engine:pronPrefs.engine,auto:pronPrefs.auto});
 const RC=()=>window.StudyRecorder||null;
 const PR=()=>window.StudyPron||null;
 /* ---------- pronunciation check (shared/pron.js, lapwing model, runs on the phone) ---------- */
@@ -373,25 +382,38 @@ function pronBlock(w){
   if(w.type==='sentence'||!PR()||!pronIpas(w).length)return '';
   const ips=pronIpas(w);
   const sel=ips.length>1?`<select id="pronSense" class="pronsel">${ips.map((o,i)=>`<option value="${i}">${esc(o.pos)} ${esc(o.ipa)}</option>`).join('')}</select>`:'';
-  const first=!PR().isLoaded('lapwing');
-  return `<div class="btns" style="margin-top:8px"><button class="btn hide" id="recCheck">🔍 檢查發音${first?'（首次下載 38 MB）':''}</button></div>${sel?`<div id="pronSenseWrap" class="hide" style="margin-top:6px">按哪個讀音檢查：${sel}</div>`:''}<div id="pronRes"></div>`;
+  return `<div class="btns" style="margin-top:8px"><button class="btn hide" id="recCheck">🔍 檢查發音</button></div>${sel?`<div id="pronSenseWrap" class="hide" style="margin-top:6px">按哪個讀音檢查：${sel}</div>`:''}<div id="pronRes"></div><div class="btns hide" id="pronOtherWrap" style="margin-top:8px"><button class="btn ghost" id="pronOther"></button></div><div id="pronRes2"></div>`;
 }
-function pronCheck(w){
-  const btn=$('#recCheck'),msg=$('#recMsg'),out=$('#pronRes'),pr=PR();
+const engName=e=>e==='speako'?'speako':'lapwing';
+const otherEng=e=>e==='speako'?'lapwing':'speako';
+function engLabel(e){const E=PR()&&PR().engines[e];return E?engName(e)+'（'+E.mb+' MB）':e}
+function setCheckLabel(){ // show the download size only when the model is not on the phone yet
+  const b=$('#recCheck');if(!b||!PR())return;const e=pronPrefs.engine;
+  PR().isCached(e).then(c=>{if(b===$('#recCheck')&&!b.disabled&&!b.dataset.done)b.textContent='🔍 檢查發音'+(c?'':'（首次下載 '+PR().engines[e].mb+' MB）')});
+}
+function pronCheck(w,engine,second){
+  const pr=PR(),eng=engine||pronPrefs.engine;
+  const btn=second?$('#pronOther'):$('#recCheck'),msg=$('#recMsg'),out=second?$('#pronRes2'):$('#pronRes');
   if(!pr||!myRec||!btn)return;
   const ips=pronIpas(w),i=$('#pronSense')?+$('#pronSense').value:0,ipa=(ips[i]||ips[0]).ipa;
   btn.disabled=true;
-  const loaded=pr.isLoaded('lapwing');
-  msg.textContent=loaded?'分析中…':'準備發音模型…';
-  pr.load({engine:'lapwing',onProgress:(f,t)=>{msg.textContent=t}})
+  if(!second){$('#pronRes2').innerHTML='';$('#pronOtherWrap').classList.add('hide')}
+  msg.textContent=pr.isLoaded(eng)?'分析中…':'準備 '+engName(eng)+' 模型…';
+  pr.load({engine:eng,onProgress:(f,t)=>{msg.textContent=engName(eng)+'：'+t}})
     .then(()=>{msg.textContent='分析中…';return pr.check(myRec.blob,ipa)})
     .then(res=>{
-      if(btn!==$('#recCheck'))return; // another word opened meanwhile
-      btn.disabled=false;btn.textContent='🔍 再檢查';
+      if(btn!==(second?$('#pronOther'):$('#recCheck')))return; // another word opened meanwhile
+      btn.disabled=false;btn.dataset.done='1';
       msg.textContent='按 🔊 輪流聽標準讀音和例字，比較分別。';
-      if(window.StudyPronUI)StudyPronUI.render(out,res,{say:t=>say(t,false,'en-US')});
+      if(window.StudyPronUI){StudyPronUI.render(out,res,{say:t=>say(t,false,'en-US')});
+        const h=document.createElement('p');h.className='def';h.style.margin='10px 0 0';h.innerHTML='<b>'+esc(engName(eng))+'</b> 的結果';out.prepend(h)}
+      if(second){btn.textContent='🔁 用 '+engName(eng)+' 再檢查';return}
+      btn.textContent='🔍 再檢查';
+      const o=otherEng(eng);$('#pronOtherWrap').classList.remove('hide');$('#pronOther').disabled=false;
+      $('#pronOther').textContent='🔁 用 '+engLabel(o)+' 再檢查，對比結果';
+      pr.isCached(o).then(c=>{if(c&&$('#pronOther')&&!$('#pronOther').disabled)$('#pronOther').textContent='🔁 用 '+engName(o)+' 再檢查，對比結果'});
     })
-    .catch(e=>{if(btn===$('#recCheck')){btn.disabled=false;msg.textContent='檢查失敗：'+(e&&e.message||e)+'。請連上網絡再試，第一次要下載模型。'}});
+    .catch(e=>{if(btn===(second?$('#pronOther'):$('#recCheck'))){btn.disabled=false;msg.textContent='檢查失敗：'+(e&&e.message||e)+'。請連上網絡再試，第一次要下載模型。'}});
 }
 function openWord(w,fromHash){
   if(!w)return;
@@ -434,8 +456,9 @@ function openWord(w,fromHash){
   $('#eSave').onclick=()=>{const s=st(w);s.src=$('#eSrc').value.split(',').map(normTag).filter(Boolean);s.cefr=$('#eCefr').value.trim().toUpperCase()||undefined;save();rebuild();closeSheet();toast('已儲存')};
   $('#recBtn').onclick=()=>toggleRec(w);
   $('#recPlay').onclick=()=>{if(myRec&&RC())RC().play(myRec)};
-  if($('#recCheck'))$('#recCheck').onclick=()=>pronCheck(w);
-  if($('#pronSense'))$('#pronSense').onchange=()=>{if(myRec)pronCheck(w)};
+  if($('#recCheck')){$('#recCheck').onclick=()=>pronCheck(w);setCheckLabel()}
+  if($('#pronOther'))$('#pronOther').onclick=()=>pronCheck(w,otherEng(pronPrefs.engine),true);
+  if($('#pronSense'))$('#pronSense').onchange=()=>{if(myRec&&$('#recCheck').dataset.done)pronCheck(w)};
 }
 let pushedHash=false;
 const wordHash=w=>'#word-'+encodeURIComponent(key(w));
@@ -475,7 +498,8 @@ function toggleRec(w){
     btn.textContent='🎤 重錄';$('#recPlay').classList.remove('hide');
     msg.textContent=rec.heardSpeech?'按「標準」和「我的錄音」輪流聽，比較重音和尾音。':'好像錄不到聲音，請靠近麥克風再試。';
     if(rec.heardSpeech&&$('#recCheck')){$('#recCheck').classList.remove('hide');$('#pronSenseWrap')&&$('#pronSenseWrap').classList.remove('hide');$('#pronRes').innerHTML='';
-      if(PR().isLoaded('lapwing'))pronCheck(w)}
+      $('#recCheck').dataset.done='';setCheckLabel();$('#pronRes2').innerHTML='';$('#pronOtherWrap').classList.add('hide');
+      if(pronPrefs.auto)PR().isCached(pronPrefs.engine).then(c=>{if(c&&myRec===rec)pronCheck(w)})}
     r.play(rec);
   }).catch(e=>{lvl.classList.add('hide');msg.textContent=e&&e.code==='nomic'?'找不到麥克風。':noMic});
 }
@@ -541,7 +565,13 @@ function dCheck(){
 $('#dCheck').onclick=dCheck;$('#dIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();dCheck()}});
 
 /* ---------- settings ---------- */
-function syncSettings(){$('#sAcc').value=prefs.acc;$('#sRate').value=prefs.rate;$('#sRateV').textContent=prefs.rate+'x';loadVoices()}
+function syncPron(){const pr=PR();if(!pr||!$('#sPronEng'))return;
+  if(!$('#sPronEng').options.length)$('#sPronEng').innerHTML=Object.keys(pr.engines).map(k=>`<option value="${k}">${esc(pr.engines[k].label)}</option>`).join('');
+  $('#sPronEng').value=pronPrefs.engine;$('#sPronAuto').checked=!!pronPrefs.auto;
+  Promise.all(Object.keys(pr.engines).map(k=>pr.isCached(k).then(c=>c?engName(k):null))).then(a=>{const d=a.filter(Boolean);$('#sPronInfo').textContent='已下載：'+(d.join('、')||'未有')})}
+$('#sPronEng').onchange=e=>{pronPrefs.engine=e.target.value;savePron();syncPron()};
+$('#sPronAuto').onchange=e=>{pronPrefs.auto=e.target.checked;savePron()};
+function syncSettings(){syncPron();$('#sAcc').value=prefs.acc;$('#sRate').value=prefs.rate;$('#sRateV').textContent=prefs.rate+'x';loadVoices()}
 const savePrefs=()=>{if(SP())prefs=SP().setPrefs(prefs);else LS.set('study.speech',prefs)};
 $('#sAcc').onchange=e=>{prefs.acc=e.target.value;prefs.voice='';savePrefs();loadVoices();render()};
 $('#sVoice').onchange=e=>{prefs.voice=e.target.value;savePrefs()};

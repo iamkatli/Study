@@ -19,6 +19,7 @@
  *   StudyPron.engines             -> { lapwing: { label, repo, mb }, speako: {...} }
  *   StudyPron.engine()            -> current engine name
  *   StudyPron.isLoaded(engine?)
+ *   StudyPron.isCached(engine?)  -> Promise<boolean>  model already downloaded (no big download needed)
  *   StudyPron.check(audio, ipa)   -> Promise<Result>
  *       audio: Blob (e.g. StudyRecorder result .blob) or Float32Array @16 kHz mono
  *       ipa:   dictionary IPA such as "/ˈkæn.jən/" (Cambridge style, US preferred)
@@ -430,8 +431,26 @@
     }).then(function (res) { res.ms = Date.now() - t0; res.engine = st.engine; return res; });
   }
 
+  // has this engine's model been downloaded before? (so it can be loaded without a big download)
+  function isCached(eng) {
+    eng = eng || st.engine || 'lapwing';
+    if (st[eng]) return Promise.resolve(true);
+    if (!global.caches) return Promise.resolve(false);
+    if (eng === 'lapwing') {
+      return global.caches.open('study-pron').then(function (c) { return c.match(HF + ENGINES.lapwing.repo + '/resolve/main/model.int8.onnx'); })
+        .then(function (r) { return !!r; }).catch(function () { return false; });
+    }
+    return global.caches.has('transformers-cache').then(function (has) {
+      if (!has) return false;
+      return global.caches.open('transformers-cache').then(function (c) { return c.keys(); }).then(function (ks) {
+        return ks.some(function (r) { return r.url.indexOf(MODEL) >= 0 && /\.onnx/.test(r.url); });
+      });
+    }).catch(function () { return false; });
+  }
+
   global.StudyPron = {
     engines: ENGINES,
+    isCached: isCached,
     load: load,
     engine: function () { return st.engine; },
     isLoaded: function (eng) { return !!st[eng || st.engine]; },
