@@ -66,6 +66,7 @@ label.chk{display:flex;gap:6px;align-items:center;flex:0 0 auto}
   <div class="row"><input type="text" id="wrongIn" class="ipa" placeholder="讀錯的音標，例如 /ˈsɪn.nəl/"></div>
   <div class="row" style="margin-top:8px">
     <button class="btn" id="recBtn">🎤 錄音並檢查（用 lapwing）</button>
+    <button class="btn hide" id="myBtn">▶ 我的錄音</button>
   </div>
   <p class="mute" id="recMsg"></p>
   <div class="two">
@@ -85,7 +86,7 @@ label.chk{display:flex;gap:6px;align-items:center;flex:0 0 auto}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const T=StudyTTS, KEY='lab.tts.voice';
-let words=[];
+let words=[], myRec=null;
 $('#voiceSel').innerHTML=Object.entries(T.voices).map(([k,v])=>`<option value="${k}">${esc(v.label)}</option>`).join('');
 try{const v=localStorage.getItem(KEY);if(v&&T.voices[v])$('#voiceSel').value=v}catch(e){}
 const accent=()=>T.voices[$('#voiceSel').value].accent;
@@ -100,6 +101,7 @@ function fillWords(){const v=$('#wordSel').value||0;$('#wordSel').innerHTML=word
 function curIpa(){const t=$('#ipaIn').value.trim();if(t)return t;const w=words[+$('#wordSel').value];return w?wIpa(w):''}
 
 function play(ipa,el){
+  if(window.StudyRecorder)StudyRecorder.stopPlayback();
   if(!T.voice()){$('#loadMsg').textContent='先載入聲音。';return}
   T.unlock();document.querySelectorAll('.syl.on').forEach(x=>x.classList.remove('on'));if(el)el.classList.add('on');
   T.say(ipa,{slow:$('#slow').checked}).then(()=>{if(el)el.classList.remove('on')}).catch(e=>{$('#loadMsg').textContent='播放失敗：'+(e&&e.message||e)});
@@ -136,14 +138,17 @@ $('#loadBtn').onclick=()=>{
   .catch(e=>{$('#loadBtn').disabled=false;$('#loadMsg').textContent='載入失敗：'+(e&&e.message||e)});
 };
 
+$('#myBtn').onclick=()=>{if(myRec){T.stop();StudyRecorder.play(myRec)}};
 $('#recBtn').onclick=async()=>{
   const r=window.StudyRecorder;
   if(!r||!r.supported){$('#recMsg').textContent='這個瀏覽器不能錄音。';return}
   if(r.isRecording()){r.stop();return}
   const ipa=curIpa();if(!ipa)return;
+  T.stop();r.stopPlayback();
   r.start({maxMs:6000,silenceMs:1200,onStart:()=>{$('#recBtn').textContent='⏹ 停止';$('#recMsg').textContent='錄音中…'}})
   .then(async rec=>{
     $('#recBtn').textContent='🎤 錄音並檢查（用 lapwing）';
+    if(myRec)r.discard(myRec);myRec=rec;$('#myBtn').classList.remove('hide');
     if(!rec.heardSpeech){$('#recMsg').textContent='好像錄不到聲音，請靠近麥克風再試。';return}
     $('#recMsg').textContent=StudyPron.isLoaded('lapwing')?'分析中…':'載入 lapwing（第一次要下載 38 MB）…';
     await StudyPron.load({engine:'lapwing'});
